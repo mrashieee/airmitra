@@ -10,7 +10,7 @@ PWA with a grounded GenAI brief, not a chat-only app.
 ## Demo video
 
 [Play the 1:29 product film](https://mrashieee.github.io/airmitra-challenge6/) ·
-[MP4](https://mrashieee.github.io/airmitra-challenge6/video/AirMitra_Promo_1080p.mp4) ·
+[MP4](https://mrashieee.github.io/airmitra-challenge6/video/AirMitra_Demo_720p.mp4) ·
 [thumbnail](docs/video/Thumbnail_1280x720.jpg)
 
 [![AirMitra demo](docs/video/Thumbnail_1280x720.jpg)](https://mrashieee.github.io/airmitra-challenge6/)
