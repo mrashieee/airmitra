@@ -1,7 +1,8 @@
 # AirMitra — Household Air Coach
 
 > **Live:** https://airmitra-app.vercel.app  
-> **Built for:** PromptWars Virtual · Main Challenge 06 (Urban Air Quality Assistant)
+> **A household air-quality coach for India** — live AQI, grounded GenAI guidance, 13 languages.  
+> **Status:** portfolio project · MIT licensed
 
 AirMitra tells an Indian household what to do about the air today — for their
 people, their home, and their routine — and why it matters. It is a data-first
@@ -9,17 +10,17 @@ PWA with a grounded GenAI brief, not a chat-only app.
 
 ## Demo video
 
-[Play the 1:29 product film](https://mrashieee.github.io/airmitra-challenge6/) ·
-[MP4](https://mrashieee.github.io/airmitra-challenge6/video/AirMitra_Demo_720p.mp4) ·
+[Play the 1:29 product film](https://mrashieee.github.io/airmitra/) ·
+[MP4](https://mrashieee.github.io/airmitra/video/AirMitra_Demo_720p.mp4) ·
 [thumbnail](docs/video/Thumbnail_1280x720.jpg)
 
-[![AirMitra demo](docs/video/Thumbnail_1280x720.jpg)](https://mrashieee.github.io/airmitra-challenge6/)
+[![AirMitra demo](docs/video/Thumbnail_1280x720.jpg)](https://mrashieee.github.io/airmitra/)
 
 ## Get the app
 
-- **Android:** [signed APK 1.0.1](https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.1) — security signing-key rotation; uninstall any 1.0.0 installation before installing.
+- **Android:** [signed APK 1.0.1](https://github.com/mrashieee/airmitra/releases/tag/v1.0.1) — security signing-key rotation; uninstall any 1.0.0 installation before installing.
 - **iOS:** Add to Home Screen from Safari
-- **Desktop:** [Linux AppImage and Windows .exe](https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.0) (Electron shell; source in `packaging/desktop`)
+- **Desktop:** [Linux AppImage and Windows .exe](https://github.com/mrashieee/airmitra/releases/tag/v1.0.0) (Electron shell; source in `packaging/desktop`)
 - **Packaging notes:** [PACKAGING.md](PACKAGING.md)
 - **Security policy:** [SECURITY.md](SECURITY.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)

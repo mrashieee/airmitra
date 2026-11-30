@@ -7,7 +7,7 @@ profile on the device.
 
 ## Android — signed APK
 
-[Download AirMitra 1.0.1 APK](https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.1) (1.1 MB, GitHub release). This security release rotates the Android signing key; uninstall any 1.0.0 installation before installing because Android cannot update across signing certificates.
+[Download AirMitra 1.0.1 APK](https://github.com/mrashieee/airmitra/releases/tag/v1.0.1) (1.1 MB, GitHub release). This security release rotates the Android signing key; uninstall any 1.0.0 installation before installing because Android cannot update across signing certificates.
 
 - Trusted Web Activity (TWA) around `https://airmitra-app.vercel.app`
 - Package: `app.airmitra.twa`
@@ -43,7 +43,7 @@ The Electron shell lives in `packaging/desktop`.
 - Windows: `npm run dist:win` → `AirMitra-1.0.0-Setup.exe`
 
 Both are built and attached to the
-[v1.0.0 release](https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.0).
+[v1.0.0 release](https://github.com/mrashieee/airmitra/releases/tag/v1.0.0).
 They are intentionally **not committed** (about 120 MB each). The
 `.github/workflows/desktop.yml` workflow can rebuild them on the native GitHub
 runners.

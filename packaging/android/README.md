@@ -10,7 +10,7 @@ location is transient and never overwrites home.
 
 The signed APK is published at:
 
-[https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.1](https://github.com/mrashieee/airmitra-challenge6/releases/tag/v1.0.1)
+[https://github.com/mrashieee/airmitra/releases/tag/v1.0.1](https://github.com/mrashieee/airmitra/releases/tag/v1.0.1)
 
 Version 1.0.1 rotates the signing key after credential exposure. Existing
 1.0.0 installations must be uninstalled before installing 1.0.1.

@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report suspected vulnerabilities privately to `mrashieee@gmail.com`.
+Please use GitHub's private vulnerability reporting on this repository.
 Do not open a public issue containing credentials, personal data, exploit
 details, or live access tokens.
 
