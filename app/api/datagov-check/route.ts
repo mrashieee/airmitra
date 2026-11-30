@@ -1,7 +1,5 @@
 import type { NextRequest } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 const RESOURCE =
   "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69";
 
