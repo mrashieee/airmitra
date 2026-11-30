@@ -8,6 +8,34 @@ AirMitra tells an Indian household what to do about the air today — for their
 people, their home, and their routine — and why it matters. It is a data-first
 PWA with a grounded GenAI brief, not a chat-only app.
 
+Most AQI apps answer one question: what is the number? AirMitra answers a
+different one: what should this household do today, and why?
+
+## Highlights
+
+- **Ground-first AQI with receipts.** The headline is the median of the official
+  stations when a city has more than one, with the station range, source,
+  distance and freshness.
+- **Home vs current.** Home is saved in Settings; current is set from the header
+  or GPS and never overwrites home.
+- **Grounded GenAI.** A Gemini brief and Ask answers built on the live reading
+  and household profile, with a deterministic rule fallback.
+- **13 Indian languages.** The interface, brief and answers follow the choice.
+- **A card for the family group.** Best hours, three actions, the impact and one
+  daily give-back idea, ready for WhatsApp or Instagram.
+- **Public city pages, PWA, dark mode.** No accounts, no analytics, no PII.
+
+**Stack:** Next.js 16 · TypeScript · Tailwind CSS · Google Gemini ·
+CPCB/OpenAQ · Open-Meteo CAMS · Vercel
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" alt="AirMitra Today screen with live AQI, weather, station median and the household brief" width="760" />
+</p>
+
+<p align="center"><em>Today: the median of the official stations, with source, distance, freshness and a brief for the household.</em></p>
+
 ## Demo video
 
 [Play the 1:29 product film](https://mrashieee.github.io/airmitra/) ·
