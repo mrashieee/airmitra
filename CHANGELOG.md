@@ -13,7 +13,7 @@
   chips remain median concentrations. Nearby-monitor median is still used when
   a city has no station.
 - New 1:29 product film, new Inter thumbnail, captions and publishing copy.
-- Docs refreshed: README, PACKAGING, SECURITY, docs video page, submission pack.
+- Docs refreshed: README, PACKAGING, SECURITY, and the docs video page.
 
 ## 2026-11-27 — packaging and security
 
