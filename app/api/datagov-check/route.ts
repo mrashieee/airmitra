@@ -26,14 +26,15 @@ export async function GET(_request: NextRequest) {
       signal: AbortSignal.timeout(10_000),
     });
     const text = await res.text();
-    let data: {
+    type DataGovResponse = {
       status?: string;
       total?: number;
       records?: unknown[];
       message?: string;
-    } | null = null;
+    };
+    let data: DataGovResponse | null = null;
     try {
-      data = JSON.parse(text) as typeof data;
+      data = JSON.parse(text) as DataGovResponse;
     } catch {
       data = null;
     }
