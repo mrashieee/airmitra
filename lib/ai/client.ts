@@ -1,4 +1,5 @@
 import type { Brief } from "./types";
+import { canCallGemini } from "./budget";
 
 type AiBrief = Omit<Brief, "source" | "city" | "generatedAt">;
 
@@ -64,6 +65,7 @@ async function callModel(
 ): Promise<string | null> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
+  if (!(await canCallGemini())) return null;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);

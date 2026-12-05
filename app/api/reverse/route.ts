@@ -26,7 +26,7 @@ type NominatimResponse = {
 };
 
 export async function GET(request: NextRequest) {
-  const gate = rateLimit("reverse", request, 60, 60_000);
+  const gate = await rateLimit("reverse", request, 60, 60_000);
   if (!gate.ok) return limited(gate.retryAfter);
 
   const coords = indiaCoords(

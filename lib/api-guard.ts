@@ -1,21 +1,58 @@
 import type { NextRequest } from "next/server";
+import { Ratelimit } from "@upstash/ratelimit";
+import { redisClient } from "@/lib/redis";
 
 const MAX_BODY_BYTES = 64 * 1024;
 const BUCKETS = new Map<string, { count: number; reset: number }>();
 
+const limiters = new Map<string, Ratelimit>();
+
 function clientKey(request: NextRequest): string {
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
   const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]!.trim();
-  return request.headers.get("x-real-ip") ?? "anonymous";
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+
+  return "anonymous";
 }
 
-export function rateLimit(
+function durableLimiter(
   scope: string,
-  request: NextRequest,
+  limit: number,
+  windowMs: number,
+): Ratelimit | null {
+  const redis = redisClient();
+  if (!redis) return null;
+
+  const windowSeconds = Math.max(1, Math.ceil(windowMs / 1000));
+  const key = `${scope}:${limit}:${windowSeconds}`;
+  let instance = limiters.get(key);
+
+  if (!instance) {
+    instance = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(
+        limit,
+        `${windowSeconds} s` as `${number} s`,
+      ),
+      prefix: `airmitra:rl:${scope}`,
+      analytics: false,
+    });
+    limiters.set(key, instance);
+  }
+
+  return instance;
+}
+
+function memoryRateLimit(
+  key: string,
   limit: number,
   windowMs: number,
 ): { ok: true } | { ok: false; retryAfter: number } {
-  const key = `${scope}:${clientKey(request)}`;
   const now = Date.now();
   let bucket = BUCKETS.get(key);
 
@@ -37,7 +74,41 @@ export function rateLimit(
       retryAfter: Math.max(1, Math.ceil((bucket.reset - now) / 1000)),
     };
   }
+
   return { ok: true };
+}
+
+/**
+ * Shared sliding-window rate limit when Upstash is configured; an in-memory
+ * bucket otherwise. The fallback keeps local development working and prevents
+ * a Redis outage from taking the API down.
+ */
+export async function rateLimit(
+  scope: string,
+  request: NextRequest,
+  limit: number,
+  windowMs: number,
+): Promise<{ ok: true } | { ok: false; retryAfter: number }> {
+  const key = `${scope}:${clientKey(request)}`;
+  const limiter = durableLimiter(scope, limit, windowMs);
+
+  if (limiter) {
+    try {
+      const { success, reset } = await limiter.limit(clientKey(request));
+      if (success) return { ok: true };
+      return {
+        ok: false,
+        retryAfter: Math.max(
+          1,
+          Math.ceil(((reset ?? Date.now() + windowMs) - Date.now()) / 1000),
+        ),
+      };
+    } catch {
+      // Fall back to the local bucket if Redis is unreachable.
+    }
+  }
+
+  return memoryRateLimit(key, limit, windowMs);
 }
 
 export function limited(retryAfter: number): Response {

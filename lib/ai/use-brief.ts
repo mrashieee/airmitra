@@ -19,7 +19,6 @@ export function useBrief({ profile, state, city, lat, lon }: Args) {
   const [error, setError] = useState(false);
   const [tick, setTick] = useState(0);
   const lastFetched = useRef(0);
-  const forceNext = useRef(false);
 
   // Regenerate hourly so the GenAI advice follows the time of day.
   useEffect(() => {
@@ -42,13 +41,11 @@ export function useBrief({ profile, state, city, lat, lon }: Args) {
   useEffect(() => {
     const controller = new AbortController();
     lastFetched.current = Date.now();
-    const force = forceNext.current;
-    forceNext.current = false;
 
     fetch("/api/brief", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ profile, state, city, lat, lon, force }),
+      body: JSON.stringify({ profile, state, city, lat, lon }),
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -76,7 +73,6 @@ export function useBrief({ profile, state, city, lat, lon }: Args) {
     loading: !current && !error,
     error,
     refresh: () => {
-      forceNext.current = true;
       setTick((value) => value + 1);
     },
   };

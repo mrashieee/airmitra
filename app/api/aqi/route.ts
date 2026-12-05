@@ -10,7 +10,7 @@ import { resolveAirReading } from "@/lib/air/resolve";
 import type { Target } from "@/lib/air/types";
 
 export async function GET(request: NextRequest) {
-  const gate = rateLimit("aqi", request, 120, 60_000);
+  const gate = await rateLimit("aqi", request, 120, 60_000);
   if (!gate.ok) return limited(gate.retryAfter);
 
   const code =

@@ -27,7 +27,7 @@ type Body = {
 };
 
 export async function POST(request: NextRequest) {
-  const gate = rateLimit("ask", request, 20, 60_000);
+  const gate = await rateLimit("ask", request, 20, 60_000);
   if (!gate.ok) return limited(gate.retryAfter);
 
   const parsed = await readJson<Body>(request);

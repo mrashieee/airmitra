@@ -13,7 +13,7 @@ import {
 } from "@/lib/search-types";
 
 export async function GET(request: NextRequest) {
-  const gate = rateLimit("search", request, 120, 60_000);
+  const gate = await rateLimit("search", request, 120, 60_000);
   if (!gate.ok) return limited(gate.retryAfter);
 
   const state =

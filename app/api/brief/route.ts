@@ -23,11 +23,10 @@ type Body = {
   city?: string;
   lat?: number;
   lon?: number;
-  force?: boolean;
 };
 
 export async function POST(request: NextRequest) {
-  const gate = rateLimit("brief", request, 40, 60_000);
+  const gate = await rateLimit("brief", request, 40, 60_000);
   if (!gate.ok) return limited(gate.retryAfter);
 
   const parsed = await readJson<Body>(request);
@@ -61,7 +60,7 @@ export async function POST(request: NextRequest) {
 CURRENT PERIOD: ${context.time.part} at ${String(context.time.hour).padStart(2, "0")}:00 IST. Write advice for the next few hours, not for a period that has already passed.`;
     const key = keyFor("brief:v4", `${profile.language}::${promptContext}`);
 
-    const cached = body.force === true ? null : cacheGet<Brief>(key);
+    const cached = cacheGet<Brief>(key);
     if (cached) {
       return Response.json(cached, {
         headers: { "Cache-Control": "no-store" },

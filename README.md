@@ -76,7 +76,7 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   deterministic templates). The model writes; the data layer decides.
 - **Time-aware guidance** — the GenAI brief refreshes hourly, “Do now” and
   “If you must go out” change by morning / afternoon / evening / night, and the
-  give-back idea rotates daily. “Refresh now” regenerates the brief on demand.
+  give-back idea rotates daily. The server caches each hour's brief.
 - **Status / story cards** — high-quality story image with time windows,
   actions, the impact payoff and one give-back idea (plant a native tree,
   compost, or leave the car), shareable to WhatsApp, X, Telegram, Facebook,
@@ -158,7 +158,11 @@ scripts/
 - **Allow-listed inputs** on AI routes: profile fields are sanitised and capped
   server-side before they enter the prompt; question text is length- and
   control-character-limited.
-- **Rate limits** on AI and data routes (per IP, in-memory).
+- **Rate limits** on AI and data routes, shared across serverless instances
+  through Upstash Redis, with an in-memory fallback for local development.
+- **Cost controls:** `/api/brief` always reads its cache (no public force
+  bypass), and Gemini calls have a daily ceiling
+  (`GEMINI_DAILY_CALL_BUDGET`).
 - **CSP and security headers** in production: `default-src 'self'`,
   `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`,
   HSTS, no `X-Powered-By`.
@@ -196,6 +200,9 @@ npm run index:cities   # rebuild data/city-index.json
 | `OPEN_METEO_*` | CAMS + weather endpoints (no key) |
 | `AQI_CACHE_TTL_SECONDS` | Air cache TTL (default 900) |
 | `LLM_CACHE_TTL_SECONDS` | AI response cache TTL |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis URL for shared rate limits (Vercel KV `KV_REST_API_URL` also works) |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis token (Vercel KV `KV_REST_API_TOKEN` also works) |
+| `GEMINI_DAILY_CALL_BUDGET` | Hard daily Gemini call ceiling (default 1000) |
 
 ## Known limitations
 

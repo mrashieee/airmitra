@@ -6,6 +6,25 @@ Please use GitHub's private vulnerability reporting on this repository.
 Do not open a public issue containing credentials, personal data, exploit
 details, or live access tokens.
 
+## API abuse controls
+
+- **Rate limiting** uses a sliding window per scope and client IP. With Upstash
+  Redis configured (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`, or
+  Vercel KV `KV_REST_API_URL` / `KV_REST_API_TOKEN`) the
+  counters are shared across serverless instances; the in-memory fallback keeps
+  local development working.
+- **Client IP** comes from `x-real-ip` first, then the first `x-forwarded-for`
+  entry, then `anonymous`.
+- **Brief cache:** `/api/brief` always reads the cache. A public caller cannot
+  request a fresh Gemini call with a `force` flag.
+- **Health:** `/api/health` returns only `{ "ok": true }` and does not expose key
+  presence, model names or the environment.
+- **Gemini budget:** every model attempt consumes the daily counter
+  (`airmitra:gemini:calls:YYYY-MM-DD`). Once
+  `GEMINI_DAILY_CALL_BUDGET` is reached, calls return null and the deterministic
+  template fallback runs.
+- Keep the 429 response shape and `Retry-After` header when changing limits.
+
 ## Secret handling
 
 - `.env`, `.env.local`, and other secret environment files are ignored by Git.
