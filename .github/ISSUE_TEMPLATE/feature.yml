@@ -1,0 +1,72 @@
+name: Feature
+description: A new capability or user-visible improvement
+title: "feat: "
+labels: ["type:feature", "status:ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the outcome, not the implementation. One issue = one shippable slice.
+  - type: textarea
+    id: value
+    attributes:
+      label: User value
+      description: Who is this for, and what changes for them?
+      placeholder: "As a household user, I can ... so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included? What is explicitly out of scope?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checklist that proves the feature is done.
+      value: |
+        - [ ] 
+        - [ ] 
+        - [ ] Tests / manual verification recorded
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Today screen
+        - AQI / API
+        - GenAI brief and Ask
+        - Languages / i18n
+        - PWA / install
+        - Packaging (Android / desktop / iOS)
+        - Docs / site
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S — under half a day
+        - M — one to two days
+        - L — more than two days; split before starting
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks / dependencies
+      description: Data sources, API quotas, deployment, or anything that could block it.
