@@ -99,6 +99,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   compost, or leave the car), shareable to WhatsApp, X, Telegram, Facebook,
   LinkedIn, or Instagram (download + caption).
 - **Inline settings** — every field editable without the setup wizard.
+  Settings also carries a dated index-vs-standard note (CPCB NAQI vs India's
+  24-hour PM2.5 NAAQS vs WHO 2021) and a "Stays on your device" panel
+  grounding the no-account, local-profile and GPS behaviour.
 - **Weather-aware hero** with day/night sun, moon, stars, clouds, rain and fog,
   plus the current condition, temperature and wind speed.
 - **PWA** — installable, responsive, reduced-motion aware, true-black dark mode.
