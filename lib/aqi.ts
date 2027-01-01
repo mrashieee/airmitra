@@ -27,6 +27,8 @@ export type Reading = {
     /** ISO timestamp of the underlying station/model reading, when known. */
     observedAt?: string;
   };
+  /** True when the source did not report PM2.5 or PM10. */
+  missingPm: boolean;
   cached?: boolean;
   stale?: boolean;
   degraded?: boolean;
@@ -62,8 +64,21 @@ function hash(input: string): number {
   return h;
 }
 
-function guidelinesFor(key: BandKey, language: string): string[] {
+function guidelinesFor(
+  key: BandKey,
+  language: string,
+  missingPm = false,
+): string[] {
   const { best, avoid } = comfortWindows(key);
+
+  // Without PM2.5/PM10 the headline is built on other pollutants only. Do not
+  // show the good-band "open up and go out" copy for an incomplete reading.
+  if (missingPm && (key === "good" || key === "satisfactory")) {
+    return [
+      t(language, "r.guide.noPm.0"),
+      t(language, "r.guide.noPm.1"),
+    ];
+  }
 
   if (key === "severe" || key === "veryPoor") {
     return [
@@ -380,6 +395,59 @@ export function readingBasisFor(reading: Reading): {
   };
 }
 
+export const KEY_POLLUTANTS = ["PM2.5", "PM10", "NO₂", "O₃"] as const;
+
+/** Reported / not reported state for the four key pollutants. */
+export function completenessFor(
+  reading: Reading,
+): { label: string; present: boolean }[] {
+  const reported = new Set(reading.pollutants.map((p) => p.label));
+  return KEY_POLLUTANTS.map((label) => ({
+    label,
+    present: reported.has(label),
+  }));
+}
+
+/**
+ * How well the headline is corroborated, using only existing station count,
+ * range and model-proximity fields. No invented confidence score.
+ */
+export function confidenceFor(reading: Reading): string {
+  const language = reading.language;
+  const count = reading.stations?.length ?? 0;
+
+  if (reading.source.type === "model") {
+    const nearest = reading.nearby?.[0]?.distanceKm ?? reading.nearestStationKm;
+    if (typeof nearest === "number" && Number.isFinite(nearest)) {
+      return t(language, "ui.conf.modelNearby", {
+        km: Math.round(nearest),
+      });
+    }
+    return t(language, "ui.conf.modelOnly");
+  }
+
+  if (count > 1 && reading.aqiRange) {
+    return t(
+      language,
+      reading.source.type === "approximate"
+        ? "ui.conf.corroboratedMonitors"
+        : "ui.conf.corroboratedStations",
+      {
+        n: count,
+        min: reading.aqiRange.min,
+        max: reading.aqiRange.max,
+      },
+    );
+  }
+
+  return t(
+    language,
+    reading.source.type === "approximate"
+      ? "ui.conf.singleMonitorNear"
+      : "ui.conf.singleMonitor",
+  );
+}
+
 export function readingFromAir(
   state: StateEntry,
   air: AirReading,
@@ -393,6 +461,9 @@ export function readingFromAir(
   const high = air.aqi > 150;
   const windows = comfortWindows(band.key);
   const period = periodFor(now);
+  const missingPm = !air.pollutants.some(
+    (p) => p.key === "pm25" || p.key === "pm10",
+  );
   const hasChild = (profile?.family ?? []).some(
     (member) => Number.parseInt(member.ageBand, 10) <= 12,
   );
@@ -428,6 +499,7 @@ export function readingFromAir(
     nearby: air.nearby,
     stations: air.stations,
     aqiRange: air.aqiRange,
+    missingPm,
     windows,
     period,
     periodLabel: t(language, `ui.period.${period}`),
@@ -437,7 +509,7 @@ export function readingFromAir(
       minute: "2-digit",
     }),
     demo,
-    guidelines: guidelinesFor(air.band, language),
+    guidelines: guidelinesFor(air.band, language, missingPm),
     family: familyFor(air.aqi, air.band, profile, language),
     mustGoOut: mustGoOutFor(profile, language),
     doNow: doNowFor(state, profile, language, period, windows),

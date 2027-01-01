@@ -523,7 +523,17 @@
     "ui.basis.readAt": "reading {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB descriptor: {text}"
+    "ui.band.official": "CPCB descriptor: {text}",
+    "ui.conf.corroboratedStations": "corroborated by {n} stations ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "corroborated by {n} nearby monitors ({min}–{max})",
+    "ui.conf.singleMonitor": "single monitor — not cross-checked",
+    "ui.conf.singleMonitorNear": "one nearby monitor — not cross-checked",
+    "ui.conf.modelOnly": "model estimate — no monitor within 60 km",
+    "ui.conf.modelNearby": "model estimate — nearest monitor {km} km away",
+    "ui.complete.title": "Source reports",
+    "ui.complete.missing": "not reported",
+    "r.guide.noPm.0": "PM2.5 and PM10 are not reported by this source, so this reading is incomplete.",
+    "r.guide.noPm.1": "Check the station's full reading before opening windows or planning time outdoors."
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1049,7 +1059,17 @@
     "ui.basis.readAt": "रीडिंग {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB विवरण: {text}"
+    "ui.band.official": "CPCB विवरण: {text}",
+    "ui.conf.corroboratedStations": "{n} स्टेशनों से पुष्टि ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} निकटतम मॉनिटर से पुष्टि ({min}–{max})",
+    "ui.conf.singleMonitor": "एक ही मॉनिटर — क्रॉस-चेक नहीं",
+    "ui.conf.singleMonitorNear": "एक निकटतम मॉनिटर — क्रॉस-चेक नहीं",
+    "ui.conf.modelOnly": "मॉडल अनुमान — 60 किमी के भीतर कोई मॉनिटर नहीं",
+    "ui.conf.modelNearby": "मॉडल अनुमान — निकटतम मॉनिटर {km} किमी दूर",
+    "ui.complete.title": "स्रोत ने बताया",
+    "ui.complete.missing": "नहीं बताया गया",
+    "r.guide.noPm.0": "इस स्रोत ने PM2.5 और PM10 नहीं बताए हैं, इसलिए यह रीडिंग अधूरी है।",
+    "r.guide.noPm.1": "खिड़कियाँ खोलने या बाहर समय बिताने की योजना से पहले स्टेशन की पूरी रीडिंग देखें।"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1575,7 +1595,17 @@
     "ui.basis.readAt": "വായന {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB വിവരണം: {text}"
+    "ui.band.official": "CPCB വിവരണം: {text}",
+    "ui.conf.corroboratedStations": "{n} സ്റ്റേഷനുകളാൽ സ്ഥിരീകരിച്ചു ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} അടുത്തുള്ള മോണിറ്ററുകളാൽ സ്ഥിരീകരിച്ചു ({min}–{max})",
+    "ui.conf.singleMonitor": "ഒരൊറ്റ മോണിറ്റർ — ക്രോസ്-ചെക്ക് ചെയ്തിട്ടില്ല",
+    "ui.conf.singleMonitorNear": "അടുത്തുള്ള ഒരു മോണിറ്റർ — ക്രോസ്-ചെക്ക് ചെയ്തിട്ടില്ല",
+    "ui.conf.modelOnly": "മോഡൽ എസ്റ്റിമേറ്റ് — 60 കി.മീ. പരിധിയിൽ മോണിറ്റർ ഇല്ല",
+    "ui.conf.modelNearby": "മോഡൽ എസ്റ്റിമേറ്റ് — അടുത്തുള്ള മോണിറ്റർ {km} കി.മീ. അകലെ",
+    "ui.complete.title": "സ്രോതസ്സ് റിപ്പോർട്ട് ചെയ്തത്",
+    "ui.complete.missing": "റിപ്പോർട്ട് ചെയ്തിട്ടില്ല",
+    "r.guide.noPm.0": "ഈ സ്രോതസ്സ് PM2.5, PM10 റിപ്പോർട്ട് ചെയ്തിട്ടില്ല, അതിനാൽ ഈ വായന അപൂർണ്ണമാണ്.",
+    "r.guide.noPm.1": "ജനലുകൾ തുറക്കുകയോ പുറത്ത് സമയം ചെലവഴിക്കാൻ പ്ലാൻ ചെയ്യുകയോ ചെയ്യുന്നതിന് മുമ്പ് സ്റ്റേഷന്റെ പൂർണ്ണ വായന പരിശോധിക്കുക."
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2101,7 +2131,17 @@
     "ui.basis.readAt": "வாசிப்பு {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB விளக்கம்: {text}"
+    "ui.band.official": "CPCB விளக்கம்: {text}",
+    "ui.conf.corroboratedStations": "{n} நிலையங்களால் உறுதிப்படுத்தப்பட்டது ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} அருகிலுள்ள கண்காணிப்பாளர்களால் உறுதிப்படுத்தப்பட்டது ({min}–{max})",
+    "ui.conf.singleMonitor": "ஒரே கண்காணிப்பாளர் — சரிபார்க்கப்படவில்லை",
+    "ui.conf.singleMonitorNear": "அருகிலுள்ள ஒரு கண்காணிப்பாளர் — சரிபார்க்கப்படவில்லை",
+    "ui.conf.modelOnly": "மாதிரி மதிப்பீடு — 60 கி.மீ.க்குள் கண்காணிப்பாளர் இல்லை",
+    "ui.conf.modelNearby": "மாதிரி மதிப்பீடு — அருகிலுள்ள கண்காணிப்பாளர் {km} கி.மீ. தொலைவில்",
+    "ui.complete.title": "மூலம் தெரிவித்தது",
+    "ui.complete.missing": "தெரிவிக்கப்படவில்லை",
+    "r.guide.noPm.0": "இந்த மூலம் PM2.5 மற்றும் PM10 தெரிவிக்கவில்லை, எனவே இந்த வாசிப்பு முழுமையடையாது.",
+    "r.guide.noPm.1": "ஜன்னல்களைத் திறக்கவோ வெளியில் நேரத்தைத் திட்டமிடவோ முன் நிலையத்தின் முழு வாசிப்பைச் சரிபார்க்கவும்."
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2627,7 +2667,17 @@
     "ui.basis.readAt": "రీడింగ్ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB వివరణ: {text}"
+    "ui.band.official": "CPCB వివరణ: {text}",
+    "ui.conf.corroboratedStations": "{n} స్టేషన్ల ద్వారా నిర్ధారణ ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} సమీప మానిటర్ల ద్వారా నిర్ధారణ ({min}–{max})",
+    "ui.conf.singleMonitor": "ఒకే మానిటర్ — క్రాస్-చెక్ కాలేదు",
+    "ui.conf.singleMonitorNear": "సమీపంలోని ఒక మానిటర్ — క్రాస్-చెక్ కాలేదు",
+    "ui.conf.modelOnly": "మాదిరి అంచనా — 60 కి.మీ. లోపు మానిటర్ లేదు",
+    "ui.conf.modelNearby": "మాదిరి అంచనా — సమీప మానిటర్ {km} కి.మీ. దూరంలో",
+    "ui.complete.title": "మూలం తెలిపింది",
+    "ui.complete.missing": "తెలపలేదు",
+    "r.guide.noPm.0": "ఈ మూలం PM2.5 మరియు PM10 తెలపలేదు, కాబట్టి ఈ రీడింగ్ అసంపూర్ణం.",
+    "r.guide.noPm.1": "కిటికీలు తెరవడం లేదా బయట సమయం ప్లాన్ చేయడం ముందు స్టేషన్ పూర్తి రీడింగ్ చూడండి."
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3153,7 +3203,17 @@
     "ui.basis.readAt": "ರೀಡಿಂಗ್ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB ವಿವರಣೆ: {text}"
+    "ui.band.official": "CPCB ವಿವರಣೆ: {text}",
+    "ui.conf.corroboratedStations": "{n} ಕೇಂದ್ರಗಳಿಂದ ದೃಢೀಕರಣ ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} ಹತ್ತಿರದ ಮಾನಿಟರ್ಗಳಿಂದ ದೃಢೀಕರಣ ({min}–{max})",
+    "ui.conf.singleMonitor": "ಒಂದೇ ಮಾನಿಟರ್ — ಕ್ರಾಸ್-ಚೆಕ್ ಆಗಿಲ್ಲ",
+    "ui.conf.singleMonitorNear": "ಹತ್ತಿರದ ಒಂದು ಮಾನಿಟರ್ — ಕ್ರಾಸ್-ಚೆಕ್ ಆಗಿಲ್ಲ",
+    "ui.conf.modelOnly": "ಮಾದರಿ ಅಂದಾಜು — 60 ಕಿ.ಮೀ. ಒಳಗೆ ಮಾನಿಟರ್ ಇಲ್ಲ",
+    "ui.conf.modelNearby": "ಮಾದರಿ ಅಂದಾಜು — ಹತ್ತಿರದ ಮಾನಿಟರ್ {km} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿ",
+    "ui.complete.title": "ಮೂಲ ವರದಿ ಮಾಡಿದ್ದು",
+    "ui.complete.missing": "ವರದಿ ಆಗಿಲ್ಲ",
+    "r.guide.noPm.0": "ಈ ಮೂಲ PM2.5 ಮತ್ತು PM10 ವರದಿ ಮಾಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಓದು ಅಪೂರ್ಣವಾಗಿದೆ.",
+    "r.guide.noPm.1": "ಕಿಟಕಿ ತೆರೆಯುವ ಅಥವಾ ಹೊರಗೆ ಸಮಯ ಯೋಜಿಸುವ ಮೊದಲು ಕೇಂದ್ರದ ಪೂರ್ಣ ಓದನ್ನು ಪರಿಶೀಲಿಸಿ."
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -3679,7 +3739,17 @@
     "ui.basis.readAt": "रीडिंग {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB वर्णन: {text}"
+    "ui.band.official": "CPCB वर्णन: {text}",
+    "ui.conf.corroboratedStations": "{n} स्टेशनांकडून पुष्टी ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} जवळच्या मॉनिटरकडून पुष्टी ({min}–{max})",
+    "ui.conf.singleMonitor": "एकच मॉनिटर — क्रॉस-चेक नाही",
+    "ui.conf.singleMonitorNear": "जवळचा एक मॉनिटर — क्रॉस-चेक नाही",
+    "ui.conf.modelOnly": "मॉडेल अंदाज — 60 किमीमध्ये मॉनिटर नाही",
+    "ui.conf.modelNearby": "मॉडेल अंदाज — जवळचा मॉनिटर {km} किमी दूर",
+    "ui.complete.title": "स्रोताने सांगितले",
+    "ui.complete.missing": "सांगितलेले नाही",
+    "r.guide.noPm.0": "या स्रोताने PM2.5 आणि PM10 सांगितले नाहीत, त्यामुळे हे रीडिंग अपूर्ण आहे.",
+    "r.guide.noPm.1": "खिडक्या उघडण्यापूर्वी किंवा बाहेर वेळ ठरवण्यापूर्वी स्टेशनचे संपूर्ण रीडिंग तपासा."
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4205,7 +4275,17 @@
     "ui.basis.readAt": "রিডিং {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB বিবরণ: {text}"
+    "ui.band.official": "CPCB বিবরণ: {text}",
+    "ui.conf.corroboratedStations": "{n}টি স্টেশন দ্বারা নিশ্চিত ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n}টি নিকটতম মনিটর দ্বারা নিশ্চিত ({min}–{max})",
+    "ui.conf.singleMonitor": "একটিমাত্র মনিটর — ক্রস-চেক করা হয়নি",
+    "ui.conf.singleMonitorNear": "নিকটতম একটি মনিটর — ক্রস-চেক করা হয়নি",
+    "ui.conf.modelOnly": "মডেল অনুমান — 60 কিমির মধ্যে মনিটর নেই",
+    "ui.conf.modelNearby": "মডেল অনুমান — নিকটতম মনিটর {km} কিমি দূরে",
+    "ui.complete.title": "সূত্র জানিয়েছে",
+    "ui.complete.missing": "জানানো হয়নি",
+    "r.guide.noPm.0": "এই সূত্র PM2.5 ও PM10 জানায়নি, তাই এই রিডিং অসম্পূর্ণ।",
+    "r.guide.noPm.1": "জানালা খোলার বা বাইরে সময় কাটানোর পরিকল্পনার আগে স্টেশনের সম্পূর্ণ রিডিং দেখুন।"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -4731,7 +4811,17 @@
     "ui.basis.readAt": "રીડિંગ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB વિવરણ: {text}"
+    "ui.band.official": "CPCB વિવરણ: {text}",
+    "ui.conf.corroboratedStations": "{n} સ્ટેશનો દ્વારા પુષ્ટિ ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} નજીકના મોનિટર દ્વારા પુષ્ટિ ({min}–{max})",
+    "ui.conf.singleMonitor": "એક જ મોનિટર — ક્રોસ-ચેક નથી",
+    "ui.conf.singleMonitorNear": "નજીકનું એક મોનિટર — ક્રોસ-ચેક નથી",
+    "ui.conf.modelOnly": "મોડેલ અંદાજ — 60 કિમીમાં મોનિટર નથી",
+    "ui.conf.modelNearby": "મોડેલ અંદાજ — નજીકનું મોનિટર {km} કિમી દૂર",
+    "ui.complete.title": "સ્રોતે જણાવ્યું",
+    "ui.complete.missing": "જણાવ્યું નથી",
+    "r.guide.noPm.0": "આ સ્રોતે PM2.5 અને PM10 જણાવ્યા નથી, તેથી આ રીડિંગ અધૂરું છે.",
+    "r.guide.noPm.1": "બારી ખોલતા કે બહાર સમય ગોઠવતા પહેલાં સ્ટેશનનું પૂરું રીડિંગ તપાસો."
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5257,7 +5347,17 @@
     "ui.basis.readAt": "ਰੀਡਿੰਗ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB ਵੇਰਵਾ: {text}"
+    "ui.band.official": "CPCB ਵੇਰਵਾ: {text}",
+    "ui.conf.corroboratedStations": "{n} ਸਟੇਸ਼ਨਾਂ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} ਨਜ਼ਦੀਕੀ ਮਾਨੀਟਰਾਂ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ({min}–{max})",
+    "ui.conf.singleMonitor": "ਸਿਰਫ਼ ਇੱਕ ਮਾਨੀਟਰ — ਕਰਾਸ-ਚੈੱਕ ਨਹੀਂ",
+    "ui.conf.singleMonitorNear": "ਨਜ਼ਦੀਕੀ ਇੱਕ ਮਾਨੀਟਰ — ਕਰਾਸ-ਚੈੱਕ ਨਹੀਂ",
+    "ui.conf.modelOnly": "ਮਾਡਲ ਅਨੁਮਾਨ — 60 ਕਿਮੀ ਅੰਦਰ ਮਾਨੀਟਰ ਨਹੀਂ",
+    "ui.conf.modelNearby": "ਮਾਡਲ ਅਨੁਮਾਨ — ਨਜ਼ਦੀਕੀ ਮਾਨੀਟਰ {km} ਕਿਮੀ ਦੂਰ",
+    "ui.complete.title": "ਸਰੋਤ ਨੇ ਦੱਸਿਆ",
+    "ui.complete.missing": "ਨਹੀਂ ਦੱਸਿਆ",
+    "r.guide.noPm.0": "ਇਸ ਸਰੋਤ ਨੇ PM2.5 ਅਤੇ PM10 ਨਹੀਂ ਦੱਸੇ, ਇਸ ਲਈ ਇਹ ਰੀਡਿੰਗ ਅਧੂਰੀ ਹੈ।",
+    "r.guide.noPm.1": "ਖਿੜਕੀਆਂ ਖੋਲ੍ਹਣ ਜਾਂ ਬਾਹਰ ਸਮਾਂ ਤੈਅ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਟੇਸ਼ਨ ਦੀ ਪੂਰੀ ਰੀਡਿੰਗ ਵੇਖੋ।"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -5783,7 +5883,17 @@
     "ui.basis.readAt": "ରିଡିଂ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB ବର୍ଣ୍ଣନା: {text}"
+    "ui.band.official": "CPCB ବର୍ଣ୍ଣନା: {text}",
+    "ui.conf.corroboratedStations": "{n} ଷ୍ଟେସନ ଦ୍ୱାରା ନିଶ୍ଚିତ ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} ନିକଟତମ ମନିଟର ଦ୍ୱାରା ନିଶ୍ଚିତ ({min}–{max})",
+    "ui.conf.singleMonitor": "କେବଳ ଗୋଟିଏ ମନିଟର — କ୍ରସ୍-ଚେକ୍ ନାହିଁ",
+    "ui.conf.singleMonitorNear": "ନିକଟତମ ଗୋଟିଏ ମନିଟର — କ୍ରସ୍-ଚେକ୍ ନାହିଁ",
+    "ui.conf.modelOnly": "ମଡେଲ୍ ଅନୁମାନ — 60 କିମି ମଧ୍ୟରେ ମନିଟର ନାହିଁ",
+    "ui.conf.modelNearby": "ମଡେଲ୍ ଅନୁମାନ — ନିକଟତମ ମନିଟର {km} କିମି ଦୂରରେ",
+    "ui.complete.title": "ସ୍ରୋତ ଜଣାଇଛି",
+    "ui.complete.missing": "ଜଣାଇନାହିଁ",
+    "r.guide.noPm.0": "ଏହି ସ୍ରୋତ PM2.5 ଓ PM10 ଜଣାଇନାହିଁ, ତେଣୁ ଏହି ରିଡିଂ ଅସମ୍ପୂର୍ଣ୍ଣ।",
+    "r.guide.noPm.1": "ଝରକା ଖୋଲିବା କିମ୍ବା ବାହାରେ ସମୟ ଯୋଜନା କରିବା ପୂର୍ବରୁ ଷ୍ଟେସନର ସମ୍ପୂର୍ଣ୍ଣ ରିଡିଂ ଦେଖନ୍ତୁ।"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -6309,7 +6419,17 @@
     "ui.basis.readAt": "ریڈنگ {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB تفصیل: {text}"
+    "ui.band.official": "CPCB تفصیل: {text}",
+    "ui.conf.corroboratedStations": "{n} اسٹیشنز سے تصدیق ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} قریبی مانیٹرز سے تصدیق ({min}–{max})",
+    "ui.conf.singleMonitor": "صرف ایک مانیٹر — کراس چیک نہیں",
+    "ui.conf.singleMonitorNear": "قریبی ایک مانیٹر — کراس چیک نہیں",
+    "ui.conf.modelOnly": "ماڈل تخمینہ — 60 کلومیٹر میں کوئی مانیٹر نہیں",
+    "ui.conf.modelNearby": "ماڈل تخمینہ — قریبی مانیٹر {km} کلومیٹر دور",
+    "ui.complete.title": "ذرائع نے بتایا",
+    "ui.complete.missing": "نہیں بتایا گیا",
+    "r.guide.noPm.0": "اس ذریعے نے PM2.5 اور PM10 نہیں بتائے، اس لیے یہ ریڈنگ نامکمل ہے۔",
+    "r.guide.noPm.1": "کھڑکیاں کھولنے یا باہر وقت کا منصوبہ بنانے سے پہلے اسٹیشن کی مکمل ریڈنگ دیکھیں۔"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -6835,6 +6955,16 @@
     "ui.basis.readAt": "ৰিডিং {time}",
     "ui.basis.cpcbLink": "CPCB NAQI",
     "ui.basis.camsLink": "Open-Meteo CAMS",
-    "ui.band.official": "CPCB বিৱৰণ: {text}"
+    "ui.band.official": "CPCB বিৱৰণ: {text}",
+    "ui.conf.corroboratedStations": "{n} ষ্টেচনৰ দ্বাৰা নিশ্চিত ({min}–{max})",
+    "ui.conf.corroboratedMonitors": "{n} নিকটতম মনিটৰৰ দ্বাৰা নিশ্চিত ({min}–{max})",
+    "ui.conf.singleMonitor": "কেৱল এটা মনিটৰ — ক্ৰছ-চেক কৰা নহয়",
+    "ui.conf.singleMonitorNear": "নিকটতম এটা মনিটৰ — ক্ৰছ-চেক কৰা নহয়",
+    "ui.conf.modelOnly": "মডেল অনুমান — 60 কিমিৰ ভিতৰত মনিটৰ নাই",
+    "ui.conf.modelNearby": "মডেল অনুমান — নিকটতম মনিটৰ {km} কিমি দূৰত",
+    "ui.complete.title": "উৎসই জনাইছে",
+    "ui.complete.missing": "জনোৱা নহয়",
+    "r.guide.noPm.0": "এই উৎসই PM2.5 আৰু PM10 জনোৱা নাই, সেয়েহে এই ৰিডিং অসম্পূৰ্ণ।",
+    "r.guide.noPm.1": "খিৰিকী খোলাৰ বা বাহিৰত সময় যোজনা কৰাৰ আগতে ষ্টেচনৰ সম্পূৰ্ণ ৰিডিং চাওক।"
   }
 }
