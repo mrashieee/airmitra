@@ -2,7 +2,12 @@ import { BANDS, bandFor, comfortWindows } from "@/lib/air/naqi";
 import { bandLabel, localeTag, optionLabel, t } from "@/lib/i18n";
 import { istClock, istDayIndex, periodFor, type DayPeriod } from "@/lib/time";
 import type { Band, BandKey } from "@/lib/air/naqi";
-import type { AirReading, NearbyStation } from "@/lib/air/types";
+import type {
+  AirForecast,
+  AirReading,
+  ForecastPoint,
+  NearbyStation,
+} from "@/lib/air/types";
 import type { FamilyMember, Profile } from "./profile";
 import type { StateEntry } from "./states";
 
@@ -29,6 +34,8 @@ export type Reading = {
   };
   /** True when the source did not report PM2.5 or PM10. */
   missingPm: boolean;
+  /** Optional CAMS model forecast for planning; not used in the headline. */
+  forecast?: AirForecast;
   cached?: boolean;
   stale?: boolean;
   degraded?: boolean;
@@ -448,6 +455,126 @@ export function confidenceFor(reading: Reading): string {
   );
 }
 
+export type VentilationWindow = {
+  start: string;
+  end: string;
+  avgAqi: number;
+};
+
+/** Forecast points still relevant now, capped at the next 24 hours. */
+export function forecastPointsFor(
+  reading: Reading,
+  now: Date = new Date(),
+): ForecastPoint[] {
+  const points = reading.forecast?.points ?? [];
+  const cutoff = now.getTime() - 60 * 60 * 1000;
+  return points.filter((p) => Date.parse(p.iso) >= cutoff).slice(0, 24);
+}
+
+const DAY_START_HOUR = 6;
+const DAY_END_START_HOUR = 19;
+
+/**
+ * Lowest 3-hour modelled window in the next 24 h, preferring a daytime window
+ * (06:00–22:00 local). Returns null without a usable forecast.
+ */
+export function bestForecastWindow(
+  reading: Reading,
+  now: Date = new Date(),
+): VentilationWindow | null {
+  const points = forecastPointsFor(reading, now);
+  if (points.length < 3) return null;
+
+  const contiguous = (a: ForecastPoint, b: ForecastPoint) =>
+    Date.parse(b.iso) - Date.parse(a.iso) <= 90 * 60 * 1000;
+
+  const pick = (daytimeOnly: boolean): { i: number; avg: number } | null => {
+    let best: { i: number; avg: number } | null = null;
+    for (let i = 0; i + 2 < points.length; i += 1) {
+      const chunk = points.slice(i, i + 3);
+      if (!contiguous(chunk[0], chunk[1]) || !contiguous(chunk[1], chunk[2])) {
+        continue;
+      }
+      const startHour = Number(chunk[0].time.slice(0, 2));
+      if (
+        daytimeOnly &&
+        (startHour < DAY_START_HOUR || startHour > DAY_END_START_HOUR)
+      ) {
+        continue;
+      }
+      const avg = chunk.reduce((sum, p) => sum + p.aqi, 0) / 3;
+      if (!best || avg < best.avg) best = { i, avg };
+    }
+    return best;
+  };
+
+  const best = pick(true) ?? pick(false);
+  if (!best) return null;
+
+  const last = points[best.i + 2];
+  const endHour = (Number(last.time.slice(0, 2)) + 1) % 24;
+  return {
+    start: points[best.i].time,
+    end: `${String(endHour).padStart(2, "0")}:00`,
+    avgAqi: Math.round(best.avg),
+  };
+}
+
+export type VentilationCue = {
+  open: boolean;
+  title: string;
+  detail: string;
+};
+
+/**
+ * Deterministic window cue from current outdoor AQI, weather and the optional
+ * model forecast. Never claims indoor measurements or health guarantees.
+ */
+export function ventilationCueFor(
+  reading: Reading,
+  now: Date = new Date(),
+): VentilationCue {
+  const language = reading.language;
+  const weatherBad =
+    reading.weather.rain ||
+    ["rain", "drizzle", "thunder", "snow"].includes(reading.weather.condition) ||
+    (reading.weather.windKph ?? 0) >= 35;
+
+  if (weatherBad) {
+    return {
+      open: false,
+      title: t(language, "ui.vent.closedTitle"),
+      detail: t(language, "ui.vent.weatherDetail"),
+    };
+  }
+
+  if (reading.aqi <= 100) {
+    return {
+      open: true,
+      title: t(language, "ui.vent.openTitle"),
+      detail: t(language, "ui.vent.openDetail"),
+    };
+  }
+
+  const window = bestForecastWindow(reading, now);
+  if (window && window.avgAqi <= 100) {
+    return {
+      open: false,
+      title: t(language, "ui.vent.closedTitle"),
+      detail: t(language, "ui.vent.windowDetail", {
+        start: window.start,
+        end: window.end,
+      }),
+    };
+  }
+
+  return {
+    open: false,
+    title: t(language, "ui.vent.closedTitle"),
+    detail: t(language, "ui.vent.staleDetail"),
+  };
+}
+
 export function readingFromAir(
   state: StateEntry,
   air: AirReading,
@@ -500,6 +627,7 @@ export function readingFromAir(
     stations: air.stations,
     aqiRange: air.aqiRange,
     missingPm,
+    forecast: air.forecast,
     windows,
     period,
     periodLabel: t(language, `ui.period.${period}`),

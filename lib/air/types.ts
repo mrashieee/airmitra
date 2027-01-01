@@ -46,6 +46,24 @@ export type Target = {
   city: string;
 };
 
+export type ForecastPoint = {
+  /** Local clock label, e.g. "14:00". */
+  time: string;
+  /** ISO timestamp of the forecast hour. */
+  iso: string;
+  aqi: number;
+  band: BandKey;
+  dominant: string;
+};
+
+/** Optional CAMS model forecast. Never mixed into the measured headline. */
+export type AirForecast = {
+  points: ForecastPoint[];
+  fetchedAt: string;
+  model: "CAMS";
+  resolutionKm: number;
+};
+
 export type AirReading = AirSample & {
   state: {
     code: string;
@@ -75,6 +93,8 @@ export type AirReading = AirSample & {
   stations?: NearbyStation[];
   /** Lowest and highest station AQI in the city. */
   aqiRange?: { min: number; max: number };
+  /** Model forecast for planning; never used in the headline AQI. */
+  forecast?: AirForecast;
 };
 
 export type NearbyStation = {

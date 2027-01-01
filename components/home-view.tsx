@@ -3,9 +3,12 @@
 import { useState } from "react";
 import {
   bandFor,
+  bestForecastWindow,
   completenessFor,
   confidenceFor,
+  forecastPointsFor,
   readingBasisFor,
+  ventilationCueFor,
   type Reading,
 } from "@/lib/aqi";
 import type { Brief } from "@/lib/ai/types";
@@ -24,6 +27,7 @@ import {
 import { WeatherScene } from "./weather-scene";
 import { shortStationName } from "@/lib/format";
 import { bandLabel, localeTag, weatherLabelFor } from "@/lib/i18n";
+import { istClock } from "@/lib/time";
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
 import { stationLabel } from "@/lib/i18n";
@@ -94,6 +98,18 @@ export function HomeView({
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
   const completeness = completenessFor(reading);
+  const ventCue = ventilationCueFor(reading);
+  const forecastPoints = forecastPointsFor(reading);
+  const forecastStep = Math.max(1, Math.ceil(forecastPoints.length / 8));
+  const forecastBars = forecastPoints
+    .filter((_, index) => index % forecastStep === 0)
+    .slice(0, 8);
+  const maxForecastAqi = Math.max(
+    100,
+    ...forecastBars.map((point) => point.aqi),
+  );
+  const forecastWindow = bestForecastWindow(reading);
+  const forecastFetched = istClock(reading.forecast?.fetchedAt);
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -458,6 +474,88 @@ export function HomeView({
         ) : null}
         </div>
       </section>
+
+      <div
+        className={cn(
+          "animate-rise rounded-2xl border px-4 py-3",
+          ventCue.open
+            ? "border-emerald-200 bg-emerald-50/80"
+            : "border-line/80 bg-card",
+        )}
+      >
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <WindIcon
+            className={cn(
+              "h-4 w-4",
+              ventCue.open ? "text-emerald-700" : "text-muted",
+            )}
+          />
+          {ventCue.title}
+        </div>
+        <p className="mt-1 text-[11px] leading-5 text-muted">
+          {ventCue.detail}
+        </p>
+      </div>
+
+      {forecastBars.length >= 3 ? (
+        <SectionCard
+          icon={<SparkIcon className="h-4 w-4" />}
+          title={t("ui.forecast.title")}
+          subtitle={`${t("ui.forecast.sub")}${
+            forecastFetched
+              ? ` · ${t("ui.forecast.updated", { time: forecastFetched })}`
+              : ""
+          }`}
+          delay={25}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-ink ring-1 ring-line">
+              {t("ui.forecast.badge")}
+            </span>
+            {forecastWindow ? (
+              <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] text-muted ring-1 ring-line">
+                {t("ui.forecast.best", {
+                  start: forecastWindow.start,
+                  end: forecastWindow.end,
+                  aqi: forecastWindow.avgAqi,
+                })}
+              </span>
+            ) : null}
+          </div>
+          <div className="mt-3 flex items-end gap-1.5 sm:gap-2">
+            {forecastBars.map((point) => {
+              const pointStyle = BAND_STYLES[point.band];
+              const heightPct = Math.max(
+                10,
+                Math.round((point.aqi / maxForecastAqi) * 100),
+              );
+              return (
+                <div
+                  key={point.iso}
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                >
+                  <span className="tabular text-[10px] font-semibold text-ink">
+                    {point.aqi}
+                  </span>
+                  <div
+                    className="flex h-24 w-full items-end overflow-hidden rounded-md bg-paper ring-1 ring-line"
+                    title={`${point.time} · AQI ${point.aqi}`}
+                  >
+                    <div
+                      className={cn("w-full rounded-md", pointStyle.dot)}
+                      style={{ height: `${heightPct}%` }}
+                    />
+                  </div>
+                  <span className="text-[9px] text-muted">{point.time}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] leading-5 text-muted">
+            {t("ui.forecast.note")}
+          </p>
+        </SectionCard>
+      ) : null}
 
       {reading.source.type === "model" && reading.nearby?.length ? (
         <SectionCard
