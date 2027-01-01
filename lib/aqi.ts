@@ -1,6 +1,6 @@
 import { BANDS, bandFor, comfortWindows } from "@/lib/air/naqi";
 import { bandLabel, localeTag, optionLabel, t } from "@/lib/i18n";
-import { istDayIndex, periodFor, type DayPeriod } from "@/lib/time";
+import { istClock, istDayIndex, periodFor, type DayPeriod } from "@/lib/time";
 import type { Band, BandKey } from "@/lib/air/naqi";
 import type { AirReading, NearbyStation } from "@/lib/air/types";
 import type { FamilyMember, Profile } from "./profile";
@@ -24,6 +24,8 @@ export type Reading = {
     station: string;
     distanceKm: number;
     updated: string;
+    /** ISO timestamp of the underlying station/model reading, when known. */
+    observedAt?: string;
   };
   cached?: boolean;
   stale?: boolean;
@@ -326,6 +328,58 @@ function relativeTime(iso: string, language: string): string {
   });
 }
 
+export const CPCB_NAQI_URL = "https://airquality.cpcb.gov.in/";
+export const CAMS_DOCS_URL = "https://open-meteo.com/en/docs/air-quality-api";
+
+/**
+ * Plain-language explanation of how the headline number was produced, with
+ * the reading clock and the primary source link. Deterministic and derived
+ * only from fields already on the reading.
+ */
+export function readingBasisFor(reading: Reading): {
+  text: string;
+  time: string | null;
+  link: string;
+  href: string;
+} {
+  const language = reading.language;
+  const time = istClock(reading.source.observedAt);
+  const stationCount = reading.stations?.length ?? 0;
+
+  if (reading.source.type === "model") {
+    return {
+      text: t(language, "ui.basis.model"),
+      time,
+      link: t(language, "ui.basis.camsLink"),
+      href: CAMS_DOCS_URL,
+    };
+  }
+
+  if (reading.source.type === "approximate") {
+    return {
+      text:
+        stationCount > 1
+          ? t(language, "ui.basis.medianMonitors", { n: stationCount })
+          : t(language, "ui.basis.nearestMonitor", {
+              km: reading.source.distanceKm,
+            }),
+      time,
+      link: t(language, "ui.basis.cpcbLink"),
+      href: CPCB_NAQI_URL,
+    };
+  }
+
+  return {
+    text:
+      stationCount > 1
+        ? t(language, "ui.basis.medianStations", { n: stationCount })
+        : t(language, "ui.basis.singleStation"),
+    time,
+    link: t(language, "ui.basis.cpcbLink"),
+    href: CPCB_NAQI_URL,
+  };
+}
+
 export function readingFromAir(
   state: StateEntry,
   air: AirReading,
@@ -362,6 +416,7 @@ export function readingFromAir(
       station: air.source.station,
       distanceKm: air.source.distanceKm,
       updated: updatedLabel ?? relativeTime(air.source.updatedAt, language),
+      observedAt: air.source.updatedAt,
     },
     cached: air.cached,
     stale: air.stale,

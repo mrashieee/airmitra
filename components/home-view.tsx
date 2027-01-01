@@ -1,6 +1,6 @@
 "use client";
 
-import type { Reading } from "@/lib/aqi";
+import { readingBasisFor, type Reading } from "@/lib/aqi";
 import type { Brief } from "@/lib/ai/types";
 import { BAND_STYLES, cn } from "@/lib/ui";
 import type { Tab } from "@/lib/nav";
@@ -83,6 +83,7 @@ export function HomeView({
 }: Props) {
   const { t, language } = useT();
   const styles = BAND_STYLES[reading.band.key];
+  const basisLine = readingBasisFor(reading);
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -154,7 +155,7 @@ export function HomeView({
                   styles.ring,
                 )}
               >
-                {reading.band.label}
+                {reading.band.label} · {reading.band.min}–{reading.band.max}
               </span>
             </div>
 
@@ -166,6 +167,12 @@ export function HomeView({
                   {t("ui.hero.aqiFrom", { basis: reading.basis })}
                 </span>
               ) : null}
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              {t("ui.band.official", {
+                text: t(`band.desc.${reading.band.key}`),
+              })}
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
@@ -310,6 +317,24 @@ export function HomeView({
             </span>
           )}
         </div>
+
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-muted">
+          <span>
+            {basisLine.text}
+            {basisLine.time
+              ? ` · ${t("ui.basis.readAt", { time: basisLine.time })}`
+              : ""}
+          </span>
+          <span aria-hidden="true">·</span>
+          <a
+            href={basisLine.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {basisLine.link} ↗
+          </a>
+        </p>
 
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (

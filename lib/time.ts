@@ -13,6 +13,20 @@ export function indiaHour(now: Date = new Date()): number {
   return Number(hour) % 24;
 }
 
+/** "06:00 IST" clock label for a reading timestamp, or null if unknown. */
+export function istClock(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return null;
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+  return `${time} IST`;
+}
+
 export function periodFor(now: Date = new Date()): DayPeriod {
   const hour = indiaHour(now);
   if (hour >= 5 && hour < 11) return "morning";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolveAirReading } from "@/lib/air/resolve";
-import { readingFromAir, bandFor } from "@/lib/aqi";
+import { readingFromAir, readingBasisFor, bandFor } from "@/lib/aqi";
 import { cityBySlug, citiesForStatePage, slugify, stateBySlug } from "@/lib/city-page";
 import { createDefaultProfile } from "@/lib/profile";
 import { BAND_STYLES, cn } from "@/lib/ui";
@@ -77,6 +77,7 @@ export default async function CityPage({ params, searchParams }: Params) {
   };
 
   const reading = readingFromAir(state, air, undefined, false, profile);
+  const basisLine = readingBasisFor(reading);
   const styles = BAND_STYLES[reading.band.key];
   const usBasisValue = reading.pollutants.find(
     (p) => p.label === reading.usAqiBasis,
@@ -171,7 +172,7 @@ export default async function CityPage({ params, searchParams }: Params) {
                   styles.ring,
                 )}
               >
-                {reading.band.label}
+                {reading.band.label} · {reading.band.min}–{reading.band.max}
               </span>
             </div>
 
@@ -186,6 +187,12 @@ export default async function CityPage({ params, searchParams }: Params) {
                   {t(language, "ui.city.basis", { basis: reading.basis })}
                 </span>
               ) : null}
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              {t(language, "ui.band.official", {
+                text: t(language, `band.desc.${reading.band.key}`),
+              })}
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
@@ -285,6 +292,24 @@ export default async function CityPage({ params, searchParams }: Params) {
                 </span>
               ) : null}
             </div>
+
+            <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-muted">
+              <span>
+                {basisLine.text}
+                {basisLine.time
+                  ? ` · ${t(language, "ui.basis.readAt", { time: basisLine.time })}`
+                  : ""}
+              </span>
+              <span aria-hidden="true">·</span>
+              <a
+                href={basisLine.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+              >
+                {basisLine.link} ↗
+              </a>
+            </p>
           </div>
         </section>
 
