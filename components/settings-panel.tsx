@@ -205,6 +205,47 @@ export function SettingsPanel({
           {t("ui.settings.noAccounts")}
         </div>
       </section>
+
+      <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
+        <h2 className="text-sm font-semibold text-ink">
+          {t("ui.about.standardsTitle")}
+        </h2>
+        <p className="mt-1 text-xs leading-5 text-muted">
+          {t("ui.about.standardsBody")}
+        </p>
+        <p className="mt-2 text-[11px] leading-5 text-muted">
+          {t("ui.about.standardsNote")}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-3 text-[11px]">
+          <a
+            href="https://airquality.cpcb.gov.in/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            CPCB ↗
+          </a>
+          <a
+            href="https://www.who.int/publications/i/item/9789240034228"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            WHO 2021 ↗
+          </a>
+        </div>
+      </section>
+
+      <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
+        <h2 className="text-sm font-semibold text-ink">
+          {t("ui.about.privacyTitle")}
+        </h2>
+        <ul className="mt-2 space-y-1.5 text-xs leading-5 text-muted">
+          <li>· {t("ui.about.privacy1")}</li>
+          <li>· {t("ui.about.privacy2")}</li>
+          <li>· {t("ui.about.privacy3")}</li>
+        </ul>
+      </section>
     </div>
   );
 }
