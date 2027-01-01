@@ -7,6 +7,7 @@ import {
   type OpenAQLocation,
 } from "./providers/openaq";
 import type { NearbySampleRow } from "./providers/nearby";
+import { flagSuspectStations, type SanityStation } from "./sanity";
 
 const BASE = "https://api.openaq.org/v3";
 
@@ -27,6 +28,20 @@ function median(values: number[]): number {
     : sorted[mid];
 }
 
+
+function sanityInput(sample: AirSample): SanityStation {
+  const get = (key: PollutantKey) =>
+    sample.pollutants.find((x) => x.key === key)?.value;
+  return { aqi: sample.aqi, pm25: get('pm25'), pm10: get('pm10') };
+}
+
+function usableStations<T extends { sample: AirSample }>(items: T[]) {
+  const flags = flagSuspectStations(
+    items.map((item) => sanityInput(item.sample)),
+  );
+  const usable = items.filter((_, i) => !flags[i].excluded);
+  return { usable: usable.length >= 2 ? usable : items, flags };
+}
 /**
  * Official stations that represent the same city (within 15 km), with a
  * reading from the last 6 hours. Used to build a city median instead of
@@ -148,9 +163,10 @@ export function mergeCityStations(
   list: NearbyStation[];
 } | null {
   if (stations.length < 2) return null;
+  const { usable, flags } = usableStations(stations);
 
   const byKey = new Map<PollutantKey, number[]>();
-  for (const station of stations) {
+  for (const station of usable) {
     for (const pollutant of station.sample.pollutants) {
       const list = byKey.get(pollutant.key) ?? [];
       list.push(pollutant.value);
@@ -165,7 +181,7 @@ export function mergeCityStations(
   if (!pmKeys.length) return null;
 
   const pollutants = [...byKey.entries()].map(([key, values]) => {
-    const reference = stations
+    const reference = usable
       .flatMap((station) => station.sample.pollutants)
       .find((pollutant) => pollutant.key === key)!;
     return {
@@ -182,12 +198,12 @@ export function mergeCityStations(
   // The headline is the median of the station AQI values. The pollutant
   // chips above are median concentrations, which keeps the detail stable
   // when stations report different pollutants.
-  const medianAqi = Math.round(median(stations.map((station) => station.aqi)));
+  const medianAqi = Math.round(median(usable.map((station) => station.aqi)));
   const band = bandFor(medianAqi);
-  const nearest = stations[0];
+  const nearest = usable[0];
   const range = {
-    min: Math.min(...stations.map((station) => station.aqi)),
-    max: Math.max(...stations.map((station) => station.aqi)),
+    min: Math.min(...usable.map((station) => station.aqi)),
+    max: Math.max(...usable.map((station) => station.aqi)),
   };
 
   return {
@@ -207,7 +223,7 @@ export function mergeCityStations(
       },
     },
     range,
-    list: stations.map((station) => ({
+    list: stations.map((station, i) => ({
       name: station.name,
       distanceKm: station.distanceKm,
       aqi: station.aqi,
@@ -219,11 +235,15 @@ export function mergeCityStations(
           (Date.now() - new Date(station.updatedAt).getTime()) / 60_000,
         ),
       ),
+      ...(flags[i].flagged ? { flagged: flags[i].flagged } : {}),
     })),
   };
 }
 
-function toNearby(row: NearbySampleRow): NearbyStation {
+function toNearby(
+  row: NearbySampleRow,
+  flagged?: NearbyStation["flagged"],
+): NearbyStation {
   return {
     name: row.name,
     distanceKm: row.distanceKm,
@@ -231,6 +251,7 @@ function toNearby(row: NearbySampleRow): NearbyStation {
     bandLabel: row.sample.bandLabel,
     updatedAt: row.sample.source.updatedAt,
     ageMinutes: row.ageMinutes,
+    ...(flagged ? { flagged } : {}),
   };
 }
 
@@ -264,8 +285,9 @@ export function mergeApproxSamples(
     };
   }
 
+  const { usable, flags } = usableStations(rows);
   const byKey = new Map<PollutantKey, { values: number[]; unit: string }>();
-  for (const row of rows) {
+  for (const row of usable) {
     for (const pollutant of row.sample.pollutants) {
       const entry = byKey.get(pollutant.key) ?? {
         values: [],
@@ -291,10 +313,10 @@ export function mergeApproxSamples(
 
   // Headline = median of the monitor AQI values, not the AQI of median
   // concentrations. For two monitors this is the midpoint of the two.
-  const medianAqi = Math.round(median(rows.map((row) => row.sample.aqi)));
+  const medianAqi = Math.round(median(usable.map((row) => row.sample.aqi)));
   const band = bandFor(medianAqi);
-  const nearest = rows[0];
-  const oldest = rows.reduce(
+  const nearest = usable[0];
+  const oldest = usable.reduce(
     (current, row) =>
       new Date(row.sample.source.updatedAt) < new Date(current)
         ? row.sample.source.updatedAt
@@ -302,8 +324,8 @@ export function mergeApproxSamples(
     rows[0].sample.source.updatedAt,
   );
   const range = {
-    min: Math.min(...rows.map((row) => row.sample.aqi)),
-    max: Math.max(...rows.map((row) => row.sample.aqi)),
+    min: Math.min(...usable.map((row) => row.sample.aqi)),
+    max: Math.max(...usable.map((row) => row.sample.aqi)),
   };
 
   return {
@@ -323,6 +345,6 @@ export function mergeApproxSamples(
       },
     },
     range,
-    list: rows.map(toNearby),
+    list: rows.map((row, i) => toNearby(row, flags[i].flagged ?? undefined)),
   };
 }

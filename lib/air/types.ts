@@ -104,4 +104,6 @@ export type NearbyStation = {
   bandLabel: string;
   updatedAt: string;
   ageMinutes: number;
+  /** Set when AirMitra's sanity check flagged this station (see sanity.ts). */
+  flagged?: "impossible" | "outlier";
 };
