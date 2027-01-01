@@ -51,3 +51,6 @@ local.properties
 # Agent skills installed locally, not part of the app
 .agents/
 skills-lock.json
+
+# Local agent research reports (dated, not part of the product)
+research/

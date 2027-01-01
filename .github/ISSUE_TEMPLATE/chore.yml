@@ -1,0 +1,45 @@
+name: Chore
+description: Maintenance, CI, refactor, dependency or docs work with no new user behaviour
+title: "chore: "
+labels: ["type:chore", "status:ready"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What needs to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why now
+      description: What does this unblock, or what risk does it remove?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] 
+        - [ ] CI green
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S — under half a day
+        - M — one to two days
+        - L — more than two days; split before starting
+    validations:
+      required: true

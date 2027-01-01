@@ -1,0 +1,62 @@
+name: Bug
+description: Something is broken or behaves incorrectly
+title: "bug: "
+labels: ["type:bug", "status:ready"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the exact error, console message, or screenshot.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Live (airmitra-app.vercel.app)
+        - Local dev
+        - Android APK
+        - Desktop app
+        - iOS / Add to Home Screen
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs / network / console
+      description: Redact API keys and personal data.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S — under half a day
+        - M — one to two days
+        - L — more than two days; split before starting
+    validations:
+      required: true

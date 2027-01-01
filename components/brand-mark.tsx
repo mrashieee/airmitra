@@ -11,27 +11,27 @@ export function BrandMark({ className }: { className?: string }) {
     >
       <rect width="512" height="512" rx="112" fill="#0B3B36" />
       <path
-        d="M128 264 256 150l128 114"
+        d="M112 274 256 142l144 132"
         fill="none"
         stroke="#F3EFE5"
-        strokeWidth="30"
+        strokeWidth="34"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M168 304h176c22 0 38 16 38 35s-16 35-38 35"
+        d="M156 318h188c30 0 54 20 54 44s-24 44-54 44"
         fill="none"
         stroke="#7DD3C7"
-        strokeWidth="24"
+        strokeWidth="28"
         strokeLinecap="round"
       />
       <path
-        d="M196 348h108"
+        d="M196 360h112"
         fill="none"
         stroke="#F3EFE5"
         strokeWidth="18"
         strokeLinecap="round"
-        opacity=".75"
+        opacity=".8"
       />
     </svg>
   );

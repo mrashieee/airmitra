@@ -1,5 +1,12 @@
-const CACHE = "airmitra-v1";
-const SHELL = ["/", "/icon.svg", "/icon-maskable.svg", "/manifest.webmanifest"];
+const CACHE = "airmitra-v2";
+const SHELL = [
+  "/",
+  "/icon.svg",
+  "/icon-maskable.svg",
+  "/icon-192.png",
+  "/apple-touch-icon.png",
+  "/manifest.webmanifest",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
