@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   bandFor,
   bestForecastWindow,
@@ -33,6 +33,12 @@ import {
   weatherLabelFor,
 } from "@/lib/i18n";
 import { istClock } from "@/lib/time";
+import {
+  clearHistory,
+  historyKeyFor,
+  recordReading,
+  useReadingHistory,
+} from "@/lib/history";
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
 import { stationLabel } from "@/lib/i18n";
@@ -232,6 +238,39 @@ export function HomeView({
   );
   const forecastWindow = bestForecastWindow(reading);
   const forecastFetched = istClock(reading.forecast?.fetchedAt);
+  const history = useReadingHistory(reading);
+  useEffect(() => {
+    recordReading(reading);
+  }, [reading]);
+  const historyDays = useMemo(() => {
+    const keyFormatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const dayFormatter = new Intl.DateTimeFormat(localeTag(language), {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+    });
+    const current = new Date();
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(current.getTime() - (6 - index) * 86_400_000);
+      const key = keyFormatter.format(date);
+      const dayEntries = history.filter(
+        (item) => keyFormatter.format(new Date(item.at)) === key,
+      );
+      const latest = dayEntries.length
+        ? dayEntries[dayEntries.length - 1]
+        : null;
+      return { key, label: dayFormatter.format(date), latest };
+    });
+  }, [history, language]);
+  const historyMax = Math.max(
+    50,
+    ...historyDays.map((day) => day.latest?.aqi ?? 0),
+  );
+  const hasHistory = historyDays.some((day) => day.latest);
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -684,6 +723,72 @@ export function HomeView({
           <p className="mt-3 text-[11px] leading-5 text-muted">
             {t("ui.forecast.note")}
           </p>
+        </SectionCard>
+      ) : null}
+
+      {hasHistory ? (
+        <SectionCard
+          icon={<SparkIcon className="h-4 w-4" />}
+          title={t("ui.history.title")}
+          subtitle={t("ui.history.sub")}
+          delay={30}
+        >
+          <div
+            className="flex items-end gap-2"
+            role="img"
+            aria-label={t("ui.history.aria")}
+          >
+            {historyDays.map((day) => {
+              const entry = day.latest;
+              const pointStyle = entry ? BAND_STYLES[entry.band] : null;
+              const heightPct = entry
+                ? Math.max(12, Math.round((entry.aqi / historyMax) * 100))
+                : 0;
+              const sourceLabel = entry
+                ? t(
+                    entry.source === "ground"
+                      ? "ui.hero.ground"
+                      : entry.source === "approximate"
+                        ? "ui.hero.approx"
+                        : "ui.hero.model",
+                  )
+                : t("ui.history.gap");
+              return (
+                <div
+                  key={day.key}
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                  title={`${day.label} · ${
+                    entry ? `AQI ${entry.aqi}` : t("ui.history.gap")
+                  }${entry ? ` · ${sourceLabel}` : ""}`}
+                >
+                  <span className="tabular text-[10px] font-semibold text-ink">
+                    {entry ? entry.aqi : "–"}
+                  </span>
+                  <div className="flex h-20 w-full items-end overflow-hidden rounded-md bg-paper ring-1 ring-line">
+                    {entry && pointStyle ? (
+                      <div
+                        className={cn("w-full rounded-md", pointStyle.dot)}
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    ) : (
+                      <div className="h-full w-full border-b border-dashed border-line" />
+                    )}
+                  </div>
+                  <span className="text-[9px] text-muted">{day.label}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] leading-4 text-muted">
+            <span className="max-w-[70%]">{t("ui.history.note")}</span>
+            <button
+              type="button"
+              onClick={() => clearHistory(historyKeyFor(reading))}
+              className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
+            >
+              {t("ui.history.clear")}
+            </button>
+          </div>
         </SectionCard>
       ) : null}
 

@@ -90,7 +90,8 @@ body {
 .dark .text-red-800 { color: #fecaca; }
 .dark .ring-red-100,
 .dark .ring-red-200 { --tw-ring-color: rgb(248 113 113 / 0.28); }
-.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.13); }
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/80 { background-color: rgb(16 185 129 / 0.13); }
 .dark .text-emerald-700 { color: #6ee7b7; }
 .dark .text-emerald-800 { color: #a7f3d0; }
 .dark .ring-emerald-200 { --tw-ring-color: rgb(16 185 129 / 0.3); }
@@ -142,6 +143,14 @@ body {
 .dark .weather-hero .text-ink,
 .dark .weather-hero .text-muted {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dark .weather-hero .tabular {
+  text-shadow: none;
+}
+
+.dark .weather-hero .animate-glow {
+  display: none;
 }
 
 .sun-rays {
