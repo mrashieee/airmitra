@@ -102,6 +102,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Weather-aware hero** with day/night sun, moon, stars, clouds, rain and fog,
   plus the current condition, temperature and wind speed.
 - **PWA** — installable, responsive, reduced-motion aware, true-black dark mode.
+  The manifest declares narrow screenshots for the install prompt and app
+  shortcuts to Today (`/?tab=today`), Ask (`/?tab=ask`) and Settings
+  (`/?tab=settings`).
 
 ## Home vs current
 

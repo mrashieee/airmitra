@@ -50,6 +50,49 @@ test.describe("AirMitra smoke", () => {
     );
   });
 
+  test("PWA manifest declares screenshots and working shortcuts", async ({
+    page,
+    request,
+    consoleCapture,
+  }) => {
+    await seedProfile(page);
+
+    const manifestResponse = await request.get("/manifest.webmanifest");
+    expect(manifestResponse.ok()).toBeTruthy();
+    const manifest = (await manifestResponse.json()) as {
+      shortcuts?: Array<{ name: string; url: string }>;
+      screenshots?: Array<{
+        src: string;
+        sizes: string;
+        type: string;
+        form_factor?: string;
+      }>;
+    };
+
+    expect(manifest.shortcuts?.map((shortcut) => shortcut.name)).toEqual([
+      "Today",
+      "Ask",
+      "Settings",
+    ]);
+    expect(manifest.screenshots?.length).toBeGreaterThanOrEqual(1);
+    for (const screenshot of manifest.screenshots ?? []) {
+      expect(screenshot.form_factor).toBe("narrow");
+      expect(screenshot.type).toBe("image/jpeg");
+      expect(screenshot.sizes).toBe("780x1688");
+      const imageResponse = await request.get(screenshot.src);
+      expect(imageResponse.ok()).toBeTruthy();
+      expect(imageResponse.headers()["content-type"]).toContain("image/jpeg");
+    }
+
+    for (const shortcut of manifest.shortcuts ?? []) {
+      await page.goto(shortcut.url);
+      await expect(
+        page.getByRole("heading", { name: shortcut.name, level: 1 }),
+      ).toBeVisible();
+    }
+    expect(consoleCapture.messages).toEqual([]);
+  });
+
   test("Ask submits a question and renders an answer", async ({ page }) => {
     await seedProfile(page);
     await page.goto("/");
