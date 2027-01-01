@@ -98,6 +98,11 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Time-aware guidance** — the GenAI brief refreshes hourly, “Do now” and
   “If you must go out” change by morning / afternoon / evening / night, and the
   give-back idea rotates daily. The server caches each hour's brief.
+- **Your 7-day watch** — Today keeps one local snapshot per hour per place in
+  `localStorage` (max 7 days / 168 entries), draws 7 IST-day bars with hollow
+  slots for days without a saved reading, shows source in each bar's title
+  (ground / approximate / model), and offers Clear local history. Nothing is
+  sent to the server.
 - **Listen (on-device)** — Today's brief or guidelines card has an opt-in
   Listen/Stop button using the browser's own `speechSynthesis` voice for the
   selected language; no autoplay, no upload, text stays visible, pauses when
