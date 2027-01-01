@@ -455,6 +455,21 @@ export function confidenceFor(reading: Reading): string {
   );
 }
 
+/**
+ * Wide official-station ranges that deserve an explicit explanation. Returns
+ * null for single-station readings or tight ranges.
+ */
+export function stationSpreadFor(
+  reading: Reading,
+): { min: number; max: number; count: number } | null {
+  const stations = reading.stations;
+  const range = reading.aqiRange;
+  if (!stations || stations.length < 2 || !range) return null;
+  const spansBands = bandFor(range.min).key !== bandFor(range.max).key;
+  if (range.max - range.min < 50 && !spansBands) return null;
+  return { min: range.min, max: range.max, count: stations.length };
+}
+
 export type VentilationWindow = {
   start: string;
   end: string;

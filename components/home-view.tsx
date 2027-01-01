@@ -8,6 +8,7 @@ import {
   confidenceFor,
   forecastPointsFor,
   readingBasisFor,
+  stationSpreadFor,
   ventilationCueFor,
   type Reading,
 } from "@/lib/aqi";
@@ -225,6 +226,7 @@ export function HomeView({
   const styles = BAND_STYLES[reading.band.key];
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
+  const stationSpread = stationSpreadFor(reading);
   const completeness = completenessFor(reading);
   const ventCue = ventilationCueFor(reading);
   const forecastPoints = forecastPointsFor(reading);
@@ -548,6 +550,12 @@ export function HomeView({
         <p className="mt-1 text-[11px] leading-5 text-muted">
           {confidenceLine}
         </p>
+
+        {stationSpread ? (
+          <p className="mt-1 text-[11px] leading-5 text-muted">
+            {t("ui.stations.disagree", stationSpread)}
+          </p>
+        ) : null}
 
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (

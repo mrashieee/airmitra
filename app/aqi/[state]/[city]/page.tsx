@@ -7,6 +7,7 @@ import {
   confidenceFor,
   readingFromAir,
   readingBasisFor,
+  stationSpreadFor,
   bandFor,
 } from "@/lib/aqi";
 import { cityBySlug, citiesForStatePage, slugify, stateBySlug } from "@/lib/city-page";
@@ -93,6 +94,7 @@ export default async function CityPage({ params, searchParams }: Params) {
   const reading = readingFromAir(state, air, undefined, false, profile);
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
+  const stationSpread = stationSpreadFor(reading);
   const completeness = completenessFor(reading);
   const styles = BAND_STYLES[reading.band.key];
   const usBasisValue = reading.pollutants.find(
@@ -350,6 +352,12 @@ export default async function CityPage({ params, searchParams }: Params) {
                 </span>
               ))}
             </div>
+
+            {stationSpread ? (
+              <p className="mt-2 text-[11px] leading-5 text-muted">
+                {t(language, "ui.stations.disagree", stationSpread)}
+              </p>
+            ) : null}
           </div>
         </section>
 
