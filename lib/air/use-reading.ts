@@ -5,9 +5,12 @@ import type { AirReading } from "./types";
 
 const LAST_READING_PREFIX = "airmitra.last-reading.v1:";
 
+type StationStreak = { updatedAt: string; count: number };
+
 type SavedReading = {
   savedAt: string;
   reading: AirReading;
+  streaks?: Record<string, StationStreak>;
 };
 
 function storageKey(code: string, city: string): string {
@@ -62,7 +65,19 @@ export function useAirReading(
         return (await response.json()) as AirReading;
       })
       .then((reading) => {
-        setData(reading);
+        const previous = readSaved(key, code, city);
+        const streaks: Record<string, StationStreak> = {};
+        const stations = reading.stations?.map((station) => {
+          const prev = previous?.streaks?.[station.name];
+          const count =
+            prev && prev.updatedAt === station.updatedAt ? prev.count + 1 : 1;
+          streaks[station.name] = { updatedAt: station.updatedAt, count };
+          return !station.flagged && count >= 3
+            ? { ...station, flagged: "stuck" as const }
+            : station;
+        });
+        const shown = stations ? { ...reading, stations } : reading;
+        setData(shown);
         setError(false);
         setSavedAt(null);
         try {
@@ -70,7 +85,8 @@ export function useAirReading(
             key,
             JSON.stringify({
               savedAt: new Date().toISOString(),
-              reading,
+              reading: shown,
+              streaks,
             } satisfies SavedReading),
           );
         } catch {

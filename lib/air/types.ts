@@ -105,5 +105,5 @@ export type NearbyStation = {
   updatedAt: string;
   ageMinutes: number;
   /** Set when AirMitra's sanity check flagged this station (see sanity.ts). */
-  flagged?: "impossible" | "outlier";
+  flagged?: "impossible" | "outlier" | "stuck";
 };

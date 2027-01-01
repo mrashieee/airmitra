@@ -705,7 +705,9 @@ export function HomeView({
                           {t(
                             station.flagged === "impossible"
                               ? "ui.stations.flagImpossible"
-                              : "ui.stations.flagOutlier",
+                              : station.flagged === "stuck"
+                                ? "ui.stations.flagStuck"
+                                : "ui.stations.flagOutlier",
                           )}
                         </>
                       ) : null}

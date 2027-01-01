@@ -605,7 +605,8 @@
     "ui.stations.flaggedCount": "{n} stations · {m} flagged by AirMitra check",
     "ui.stations.flagImpossible": "flagged: impossible reading",
     "ui.stations.flagOutlier": "flagged: far from other stations",
-    "ui.grap.check": "Check today's GRAP stage at CAQM"
+    "ui.grap.check": "Check today's GRAP stage at CAQM",
+    "ui.stations.flagStuck": "flagged: same reading for 3 checks"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1213,7 +1214,8 @@
     "ui.stations.flaggedCount": "{n} स्टेशन · {m} AirMitra जाँच द्वारा चिह्नित",
     "ui.stations.flagImpossible": "चिह्नित: असंभव रीडिंग",
     "ui.stations.flagOutlier": "चिह्नित: अन्य स्टेशनों से बहुत अलग",
-    "ui.grap.check": "आज का GRAP चरण CAQM पर देखें"
+    "ui.grap.check": "आज का GRAP चरण CAQM पर देखें",
+    "ui.stations.flagStuck": "चिह्नित: 3 जाँचों तक एक ही रीडिंग"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1821,7 +1823,8 @@
     "ui.stations.flaggedCount": "{n} സ്റ്റേഷനുകൾ · {m} AirMitra പരിശോധനയിൽ ഫ്ലാഗ് ചെയ്തു",
     "ui.stations.flagImpossible": "ഫ്ലാഗ് ചെയ്തു: അസാധ്യമായ വായന",
     "ui.stations.flagOutlier": "ഫ്ലാഗ് ചെയ്തു: മറ്റ് സ്റ്റേഷനുകളിൽ നിന്ന് വളരെ അകലെ",
-    "ui.grap.check": "ഇന്നത്തെ GRAP ഘട്ടം CAQM-ൽ പരിശോധിക്കുക"
+    "ui.grap.check": "ഇന്നത്തെ GRAP ഘട്ടം CAQM-ൽ പരിശോധിക്കുക",
+    "ui.stations.flagStuck": "ഫ്ലാഗ് ചെയ്തു: 3 പരിശോധനകളിൽ ഒരേ വായന"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2429,7 +2432,8 @@
     "ui.stations.flaggedCount": "{n} நிலையங்கள் · {m} AirMitra சோதனையில் குறிக்கப்பட்டவை",
     "ui.stations.flagImpossible": "குறிக்கப்பட்டது: சாத்தியமற்ற வாசிப்பு",
     "ui.stations.flagOutlier": "குறிக்கப்பட்டது: மற்ற நிலையங்களிலிருந்து வெகு தொலைவில்",
-    "ui.grap.check": "இன்றைய GRAP நிலையை CAQM-இல் சரிபார்க்கவும்"
+    "ui.grap.check": "இன்றைய GRAP நிலையை CAQM-இல் சரிபார்க்கவும்",
+    "ui.stations.flagStuck": "குறிக்கப்பட்டது: 3 சோதனைகளில் அதே வாசிப்பு"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -3037,7 +3041,8 @@
     "ui.stations.flaggedCount": "{n} స్టేషన్లు · {m} AirMitra తనిఖీలో ఫ్లాగ్ చేయబడ్డాయి",
     "ui.stations.flagImpossible": "ఫ్లాగ్ చేయబడింది: అసాధ్యమైన రీడింగ్",
     "ui.stations.flagOutlier": "ఫ్లాగ్ చేయబడింది: ఇతర స్టేషన్ల నుండి చాలా దూరం",
-    "ui.grap.check": "నేటి GRAP దశను CAQMలో తనిఖీ చేయండి"
+    "ui.grap.check": "నేటి GRAP దశను CAQMలో తనిఖీ చేయండి",
+    "ui.stations.flagStuck": "ఫ్లాగ్ చేయబడింది: 3 తనిఖీలలో అదే రీడింగ్"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3645,7 +3650,8 @@
     "ui.stations.flaggedCount": "{n} ಕೇಂದ್ರಗಳು · {m} AirMitra ತಪಾಸಣೆಯಲ್ಲಿ ಫ್ಲಾಗ್ ಆಗಿವೆ",
     "ui.stations.flagImpossible": "ಫ್ಲಾಗ್ ಆಗಿದೆ: ಅಸಾಧ್ಯವಾದ ಓದು",
     "ui.stations.flagOutlier": "ಫ್ಲಾಗ್ ಆಗಿದೆ: ಇತರ ಕೇಂದ್ರಗಳಿಂದ ಬಹಳ ದೂರ",
-    "ui.grap.check": "ಇಂದಿನ GRAP ಹಂತವನ್ನು CAQM ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ"
+    "ui.grap.check": "ಇಂದಿನ GRAP ಹಂತವನ್ನು CAQM ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ",
+    "ui.stations.flagStuck": "ಫ್ಲಾಗ್ ಆಗಿದೆ: 3 ತಪಾಸಣೆಗಳಲ್ಲಿ ಅದೇ ಓದು"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4253,7 +4259,8 @@
     "ui.stations.flaggedCount": "{n} स्टेशन · {m} AirMitra तपासणीत फ्लॅग केले",
     "ui.stations.flagImpossible": "फ्लॅग केले: अशक्य रीडिंग",
     "ui.stations.flagOutlier": "फ्लॅग केले: इतर स्टेशनांपासून खूप दूर",
-    "ui.grap.check": "आजचा GRAP टप्पा CAQM वर तपासा"
+    "ui.grap.check": "आजचा GRAP टप्पा CAQM वर तपासा",
+    "ui.stations.flagStuck": "फ्लॅग केले: 3 तपासण्यांमध्ये तेच रीडिंग"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4861,7 +4868,8 @@
     "ui.stations.flaggedCount": "{n}টি স্টেশন · {m}টি AirMitra পরীক্ষায় চিহ্নিত",
     "ui.stations.flagImpossible": "চিহ্নিত: অসম্ভব রিডিং",
     "ui.stations.flagOutlier": "চিহ্নিত: অন্য স্টেশন থেকে অনেক দূরে",
-    "ui.grap.check": "আজকের GRAP পর্যায় CAQM-এ দেখুন"
+    "ui.grap.check": "আজকের GRAP পর্যায় CAQM-এ দেখুন",
+    "ui.stations.flagStuck": "চিহ্নিত: 3টি পরীক্ষায় একই রিডিং"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5469,7 +5477,8 @@
     "ui.stations.flaggedCount": "{n} સ્ટેશનો · {m} AirMitra તપાસમાં ફ્લેગ",
     "ui.stations.flagImpossible": "ફ્લેગ: અશક્ય રીડિંગ",
     "ui.stations.flagOutlier": "ફ્લેગ: અન્ય સ્ટેશનોથી ઘણું દૂર",
-    "ui.grap.check": "આજનો GRAP તબક્કો CAQM પર તપાસો"
+    "ui.grap.check": "આજનો GRAP તબક્કો CAQM પર તપાસો",
+    "ui.stations.flagStuck": "ફ્લેગ: 3 તપાસમાં એક જ રીડિંગ"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -6077,7 +6086,8 @@
     "ui.stations.flaggedCount": "{n} ਸਟੇਸ਼ਨ · {m} AirMitra ਜਾਂਚ ਵਿੱਚ ਫਲੈਗ ਕੀਤੇ",
     "ui.stations.flagImpossible": "ਫਲੈਗ ਕੀਤਾ: ਅਸੰਭਵ ਰੀਡਿੰਗ",
     "ui.stations.flagOutlier": "ਫਲੈਗ ਕੀਤਾ: ਹੋਰ ਸਟੇਸ਼ਨਾਂ ਤੋਂ ਬਹੁਤ ਦੂਰ",
-    "ui.grap.check": "ਅੱਜ ਦਾ GRAP ਪੜਾਅ CAQM 'ਤੇ ਵੇਖੋ"
+    "ui.grap.check": "ਅੱਜ ਦਾ GRAP ਪੜਾਅ CAQM 'ਤੇ ਵੇਖੋ",
+    "ui.stations.flagStuck": "ਫਲੈਗ ਕੀਤਾ: 3 ਜਾਂਚਾਂ ਵਿੱਚ ਇੱਕੋ ਰੀਡਿੰਗ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6685,7 +6695,8 @@
     "ui.stations.flaggedCount": "{n} ଷ୍ଟେସନ · {m} AirMitra ଯାଞ୍ଚରେ ଫ୍ଲାଗ୍",
     "ui.stations.flagImpossible": "ଫ୍ଲାଗ୍: ଅସମ୍ଭବ ରିଡିଂ",
     "ui.stations.flagOutlier": "ଫ୍ଲାଗ୍: ଅନ୍ୟ ଷ୍ଟେସନଠାରୁ ବହୁତ ଦୂର",
-    "ui.grap.check": "ଆଜିର GRAP ପର୍ଯ୍ୟାୟ CAQMରେ ଯାଞ୍ଚ କରନ୍ତୁ"
+    "ui.grap.check": "ଆଜିର GRAP ପର୍ଯ୍ୟାୟ CAQMରେ ଯାଞ୍ଚ କରନ୍ତୁ",
+    "ui.stations.flagStuck": "ଫ୍ଲାଗ୍: 3 ଯାଞ୍ଚରେ ସମାନ ରିଡିଂ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -7293,7 +7304,8 @@
     "ui.stations.flaggedCount": "{n} اسٹیشن · {m} AirMitra جانچ میں نشان زد",
     "ui.stations.flagImpossible": "نشان زد: ناممکن ریڈنگ",
     "ui.stations.flagOutlier": "نشان زد: دیگر اسٹیشنز سے بہت دور",
-    "ui.grap.check": "آج کا GRAP مرحلہ CAQM پر دیکھیں"
+    "ui.grap.check": "آج کا GRAP مرحلہ CAQM پر دیکھیں",
+    "ui.stations.flagStuck": "نشان زد: 3 جانچوں میں ایک ہی ریڈنگ"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7901,6 +7913,7 @@
     "ui.stations.flaggedCount": "{n} ষ্টেচন · {m} AirMitra পৰীক্ষাত চিহ্নিত",
     "ui.stations.flagImpossible": "চিহ্নিত: অসম্ভৱ ৰিডিং",
     "ui.stations.flagOutlier": "চিহ্নিত: আন ষ্টেচনৰ পৰা বহু দূৰত",
-    "ui.grap.check": "আজিৰ GRAP পৰ্যায় CAQMত চাওক"
+    "ui.grap.check": "আজিৰ GRAP পৰ্যায় CAQMত চাওক",
+    "ui.stations.flagStuck": "চিহ্নিত: 3 পৰীক্ষাত একে ৰিডিং"
   }
 }
