@@ -62,6 +62,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   edited in Settings; current is set from the header, the state/city search, or
   the GPS button. Switching current never overwrites home, and a badge always
   says which one is on screen.
+- **Last-known fallback** — each successful reading is saved locally per
+  place; if the live request fails, Today shows it with a
+  "Last saved · … · not live" banner and a Retry button (never sent to the
+  model as live data). Share previews carry `airmitra-app.vercel.app`.
 - **Where the data comes from** is always visible: station name, distance,
   freshness, a `ground monitor` / `model estimate` label, a plain-language
   reading basis (median of N official stations, nearest live monitor, or CAMS
