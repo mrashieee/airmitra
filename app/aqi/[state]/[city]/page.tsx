@@ -21,6 +21,7 @@ import { AqiNumber } from "@/components/aqi-number";
 import {
   bandLabel,
   languageOption,
+  loadLocale,
   reviewKeyFor,
   stationLabel,
   t,
@@ -71,6 +72,7 @@ export default async function CityPage({ params, searchParams }: Params) {
   const languageInfo = languageOption(query.lang ?? "English");
   const language = languageInfo.name;
   const locale = languageInfo.code;
+  await loadLocale(locale);
   const state = stateBySlug(stateSlug);
   if (!state) notFound();
 

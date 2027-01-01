@@ -5,10 +5,12 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useState,
   type ReactNode,
 } from "react";
 import {
   directionFor,
+  loadLocale,
   localeFor,
   nativeFor,
   t as translate,
@@ -42,8 +44,23 @@ export function LanguageProvider({
   language: string;
   children: ReactNode;
 }) {
+  const locale = localeFor(language);
+  const [loadedTick, setLoadedTick] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadLocale(locale)
+      .then(() => {
+        if (!cancelled) setLoadedTick((tick) => tick + 1);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
   const value = useMemo<LanguageContextValue>(() => {
-    const locale = localeFor(language);
+    void loadedTick;
     return {
       language,
       locale,
@@ -51,7 +68,8 @@ export function LanguageProvider({
       dir: directionFor(language),
       t: (key, vars) => translate(language, key, vars),
     };
-  }, [language]);
+    // Recompute after the locale pack finishes loading.
+  }, [language, locale, loadedTick]);
 
   useEffect(() => {
     const root = document.documentElement;

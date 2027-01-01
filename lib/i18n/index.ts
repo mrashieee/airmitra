@@ -1,4 +1,4 @@
-import messages from "./messages.json";
+import enMessages from "./locales/en.json";
 
 export type Locale =
   | "en"
@@ -87,8 +87,34 @@ export function directionFor(language: string): "ltr" | "rtl" {
   return languageOption(language).dir;
 }
 
-type Messages = Record<string, Record<string, string>>;
-const DICT = messages as Messages;
+type Messages = Record<string, string>;
+const DICT: Partial<Record<Locale, Messages>> = {
+  en: enMessages as Messages,
+};
+
+const LOADERS: Record<Locale, () => Promise<{ default: Messages }>> = {
+  en: () => import("./locales/en.json"),
+  hi: () => import("./locales/hi.json"),
+  ml: () => import("./locales/ml.json"),
+  ta: () => import("./locales/ta.json"),
+  te: () => import("./locales/te.json"),
+  kn: () => import("./locales/kn.json"),
+  mr: () => import("./locales/mr.json"),
+  bn: () => import("./locales/bn.json"),
+  gu: () => import("./locales/gu.json"),
+  pa: () => import("./locales/pa.json"),
+  or: () => import("./locales/or.json"),
+  ur: () => import("./locales/ur.json"),
+  as: () => import("./locales/as.json"),
+};
+
+/** Loads one locale pack on demand (one network chunk per language). */
+export async function loadLocale(code: Locale): Promise<void> {
+  if (DICT[code]) return;
+  const mod = await LOADERS[code]();
+  DICT[code] = mod.default;
+}
+
 
 /**
  * Look up a UI or reading string in the chosen language.
