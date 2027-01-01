@@ -82,7 +82,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
   Hindi and Malayalam are hand-checked; the other packs are machine-assisted.
-  The interface, the brief and the answers follow the choice.
+  Each pack's status (source / reviewed by a person / machine-assisted) is
+  shown in the onboarding language cards, the Settings picker and the footer,
+  with a "Suggest a correction" link to a prefilled GitHub issue. The
+  interface, the brief and the answers follow the choice.
 - **Household profile** — you, family, conditions, home inventory, routine.
   Starts with **You**; no invented family members. The last setup step is
   **Accessibility**: text size and light / dark / system theme.

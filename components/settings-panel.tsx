@@ -1,7 +1,11 @@
 "use client";
 
 import type { Profile } from "@/lib/profile";
-import { LANGUAGES as LANGUAGE_OPTIONS } from "@/lib/i18n";
+import {
+  LANGUAGES as LANGUAGE_OPTIONS,
+  reviewKeyFor,
+  TRANSLATION_FEEDBACK_URL,
+} from "@/lib/i18n";
 import { useT } from "./language-provider";
 import { cn } from "@/lib/ui";
 import {
@@ -35,6 +39,9 @@ export function SettingsPanel({
   onEdit: () => void;
 }) {
   const { t } = useT();
+  const selectedLanguage =
+    LANGUAGE_OPTIONS.find((entry) => entry.name === language) ??
+    LANGUAGE_OPTIONS[0];
   const motion = useMotionPreference();
   const systemReduced = useSystemReducedMotion();
   const darkReader = useDarkReaderDetected();
@@ -64,10 +71,32 @@ export function SettingsPanel({
         >
           {LANGUAGE_OPTIONS.map((l) => (
             <option key={l.code} value={l.name}>
-              {l.native} · {l.name}
+              {l.native} · {l.name} — {t(reviewKeyFor(l.name))}
             </option>
           ))}
         </select>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+          <span
+            className={cn(
+              "rounded-full px-2 py-0.5 text-[10px] font-medium ring-1",
+              selectedLanguage.review === "reviewed"
+                ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                : selectedLanguage.review === "source"
+                  ? "bg-teal-50 text-teal-700 ring-teal-200"
+                  : "bg-amber-50 text-amber-800 ring-amber-200",
+            )}
+          >
+            {t(reviewKeyFor(selectedLanguage.name))}
+          </span>
+          <a
+            href={TRANSLATION_FEEDBACK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {t("lang.fix")} ↗
+          </a>
+        </div>
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
