@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import {
+  bandFor,
   completenessFor,
   confidenceFor,
   readingBasisFor,
@@ -21,7 +23,7 @@ import {
 } from "./icons";
 import { WeatherScene } from "./weather-scene";
 import { shortStationName } from "@/lib/format";
-import { localeTag, weatherLabelFor } from "@/lib/i18n";
+import { bandLabel, localeTag, weatherLabelFor } from "@/lib/i18n";
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
 import { stationLabel } from "@/lib/i18n";
@@ -87,6 +89,7 @@ export function HomeView({
   isHome = true,
 }: Props) {
   const { t, language } = useT();
+  const [showStations, setShowStations] = useState(false);
   const styles = BAND_STYLES[reading.band.key];
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
@@ -287,9 +290,23 @@ export function HomeView({
               {reading.usAqiBasis ? ` · ${reading.usAqiBasis}` : ""}
             </span>
           ) : null}
-          {reading.aqiRange ? (
+          {reading.aqiRange && reading.stations?.length ? (
+            <button
+              type="button"
+              onClick={() => setShowStations((open) => !open)}
+              aria-expanded={showStations}
+              aria-controls="stations-behind-median"
+              title={t("ui.stations.pillTitle")}
+              className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm underline decoration-dotted underline-offset-2 transition-colors hover:bg-white/80"
+            >
+              {reading.source.type === "approximate"
+                ? t("ui.hero.monitors")
+                : t("ui.hero.stations")}{" "}
+              {reading.aqiRange.min}–{reading.aqiRange.max}
+            </button>
+          ) : reading.aqiRange ? (
             <span
-              title="Lowest and highest AQI among official stations in this city"
+              title={t("ui.stations.pillTitle")}
               className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm"
             >
               {reading.source.type === "approximate"
@@ -385,6 +402,60 @@ export function HomeView({
             </span>
           ))}
         </div>
+
+        {showStations && reading.stations?.length ? (
+          <div
+            id="stations-behind-median"
+            className="mt-4 rounded-2xl bg-white/70 p-3 ring-1 ring-white/70 backdrop-blur-sm"
+          >
+            <div className="text-[11px] font-medium text-ink">
+              {t(
+                reading.source.type === "approximate"
+                  ? "ui.stations.titleMonitors"
+                  : "ui.stations.titleStations",
+              )}
+            </div>
+            <p className="mt-0.5 text-[10px] leading-4 text-muted">
+              {t("ui.stations.note")}
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {reading.stations.map((station) => (
+                <li
+                  key={station.name}
+                  className="flex items-start justify-between gap-3 rounded-xl bg-white/65 px-2.5 py-1.5 ring-1 ring-white/60"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-[11px] font-medium text-ink">
+                      {station.name}
+                    </div>
+                    <div className="text-[10px] leading-4 text-muted">
+                      {t("ui.city.kmAway", { km: station.distanceKm })} ·{" "}
+                      {station.ageMinutes < 60
+                        ? t("time.minAgo", { n: station.ageMinutes })
+                        : t("time.hoursAgo", {
+                            n: Math.round(station.ageMinutes / 60),
+                          })}{" "}
+                      ·{" "}
+                      {t(
+                        reading.source.type === "approximate"
+                          ? "ui.stations.kindNearby"
+                          : "ui.stations.kindOfficial",
+                      )}
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="tabular text-[12px] font-semibold text-ink">
+                      {station.aqi}
+                    </div>
+                    <div className="text-[10px] text-muted">
+                      {bandLabel(language, bandFor(station.aqi).key)}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         </div>
       </section>
 
