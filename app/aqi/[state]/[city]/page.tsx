@@ -488,6 +488,14 @@ export default async function CityPage({ params, searchParams }: Params) {
                 : t(language, "ui.city.headlineMedian")}{" "}
               {t(language, "ui.stations.note")}
             </p>
+            {reading.stations.some((s) => s.flagged) ? (
+              <p className="mt-1 text-[10px] leading-4 text-muted">
+                {t(language, "ui.stations.flaggedCount", {
+                  n: reading.stations.length,
+                  m: reading.stations.filter((s) => s.flagged).length,
+                })}
+              </p>
+            ) : null}
             {stationCounts.length ? (
               <p className="mt-1 text-[10px] leading-4 text-muted">
                 {t(language, "ui.stations.split", {
@@ -513,7 +521,18 @@ export default async function CityPage({ params, searchParams }: Params) {
                     <div className="text-[10px] text-muted">
                       {t(language, "ui.city.kmAway", {
                         km: station.distanceKm,
-                      })}{" "}
+                      })}
+                      {station.flagged ? (
+                        <>
+                          {" "}·{" "}
+                          {t(
+                            language,
+                            station.flagged === "impossible"
+                              ? "ui.stations.flagImpossible"
+                              : "ui.stations.flagOutlier",
+                          )}
+                        </>
+                      ) : null}{" "}
                       ·{" "}
                       {t(language, "ui.city.updated", {
                         time:

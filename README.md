@@ -85,7 +85,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   Poor · 1 Moderate"); thinner data falls back to the range alone. When the station
   range is wide (≥50 AQI or spanning two CPCB bands), Today and city pages say
   so explicitly: "Stations disagree: min–max across N monitors. The median is
-  shown; this reflects local variation."
+  shown; this reflects local variation. A conservative sanity check flags
+  physically impossible readings (zero/negative PM or AQI) and consensus
+  outliers (>=150 AQI from the median of 3+ agreeing stations), holds only those
+  out of the median, and always shows them with raw value and reason.
 - **Planning (model, clearly separate)** — Today adds a deterministic
   ventilation cue ("Windows: open now" / "Windows: keep closed" with reason and
   "based on outdoor data — no indoor sensor") and a next-24-hour CAMS forecast
