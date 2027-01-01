@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/mrashieee/airmitra/compare/v1.5.0...v1.6.0) (2027-01-01)
+
+
+### Features
+
+* add 24-hour hourly history strip and best/worst hour on share cards ([#72](https://github.com/mrashieee/airmitra/issues/72)) ([46b1c77](https://github.com/mrashieee/airmitra/commit/46b1c772f83c59f3fe9c29197ee918fa7cd9a1aa))
+* flag stations stuck across three consecutive saved readings ([#74](https://github.com/mrashieee/airmitra/issues/74)) ([8fef4db](https://github.com/mrashieee/airmitra/commit/8fef4db75925d493f7fc6f86f44addcaf43d845f))
+
 ## [1.5.0](https://github.com/mrashieee/airmitra/compare/v1.4.0...v1.5.0) (2027-01-01)
 
 
