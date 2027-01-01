@@ -98,6 +98,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Time-aware guidance** — the GenAI brief refreshes hourly, “Do now” and
   “If you must go out” change by morning / afternoon / evening / night, and the
   give-back idea rotates daily. The server caches each hour's brief.
+- **Listen (on-device)** — Today's brief or guidelines card has an opt-in
+  Listen/Stop button using the browser's own `speechSynthesis` voice for the
+  selected language; no autoplay, no upload, text stays visible, pauses when
+  the tab is hidden, and shows a plain message when no voice is installed.
 - **Status / story cards** — high-quality story image with time windows,
   actions, the impact payoff and one give-back idea (plant a native tree,
   compost, or leave the car), shareable to WhatsApp, X, Telegram, Facebook,
