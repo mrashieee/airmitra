@@ -37,7 +37,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: airmitra-ios-simulator
           path: packaging/ios/build/Build/Products/Debug-iphonesimulator/App.app
