@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/mrashieee/airmitra/compare/v1.2.0...v1.3.0) (2027-01-01)
+
+
+### Features
+
+* add local-only saved places list for family cities ([#37](https://github.com/mrashieee/airmitra/issues/37)) ([52beb68](https://github.com/mrashieee/airmitra/commit/52beb68cb86de98e547ff05f7acc59d07e380aa9))
+* add Not here nearby place correction for Current location ([#35](https://github.com/mrashieee/airmitra/issues/35)) ([6abdc1b](https://github.com/mrashieee/airmitra/commit/6abdc1b1fa9f450cf936d25464b09c17c4e1240d))
+* add on-device 7-day reading history strip on Today ([#32](https://github.com/mrashieee/airmitra/issues/32)) ([3a4280f](https://github.com/mrashieee/airmitra/commit/3a4280fa92f40016bc345783b8ddc645788eced8))
+
 ## [1.2.0](https://github.com/mrashieee/airmitra/compare/v1.1.0...v1.2.0) (2027-01-01)
 
 
