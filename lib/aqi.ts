@@ -470,6 +470,27 @@ export function stationSpreadFor(
   return { min: range.min, max: range.max, count: stations.length };
 }
 
+/**
+ * Counts of reporting stations per CPCB band, in band order. Returns an empty
+ * list when station data is thin (<3 stations) so the range remains the only
+ * summary.
+ */
+export function stationCategoryCounts(
+  reading: Reading,
+): { key: BandKey; count: number }[] {
+  const stations = reading.stations;
+  if (!stations || stations.length < 3) return [];
+  const counts = new Map<BandKey, number>();
+  for (const station of stations) {
+    const key = bandFor(station.aqi).key;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return BANDS.flatMap((band) => {
+    const count = counts.get(band.key) ?? 0;
+    return count > 0 ? [{ key: band.key, count }] : [];
+  });
+}
+
 export type VentilationWindow = {
   start: string;
   end: string;

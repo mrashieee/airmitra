@@ -80,7 +80,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   reported or not reported. A reading without PM2.5/PM10 never shows good-band
   "open up" advice. The station range pill on Today opens the stations behind
   the median (name, AQI, distance, age, monitor type) with a "not your exact
-  address" note; city pages list the same stations in full. When the station
+  address" note; city pages list the same stations in full. With 3+ stations,
+  the sheet and city list also show per-category counts ("Reporting now: 3
+  Poor · 1 Moderate"); thinner data falls back to the range alone. When the station
   range is wide (≥50 AQI or spanning two CPCB bands), Today and city pages say
   so explicitly: "Stations disagree: min–max across N monitors. The median is
   shown; this reflects local variation."

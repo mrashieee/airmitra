@@ -9,6 +9,7 @@ import {
   CPCB_NAQI_URL,
   forecastPointsFor,
   readingBasisFor,
+  stationCategoryCounts,
   stationSpreadFor,
   ventilationCueFor,
   type Reading,
@@ -243,6 +244,7 @@ export function HomeView({
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
   const stationSpread = stationSpreadFor(reading);
+  const stationCounts = stationCategoryCounts(reading);
   const completeness = completenessFor(reading);
   const ventCue = ventilationCueFor(reading);
   const forecastPoints = forecastPointsFor(reading);
@@ -653,6 +655,18 @@ export function HomeView({
             <p className="mt-0.5 text-[10px] leading-4 text-muted">
               {t("ui.stations.note")}
             </p>
+            {stationCounts.length ? (
+              <p className="mt-0.5 text-[10px] leading-4 text-muted">
+                {t("ui.stations.split", {
+                  list: stationCounts
+                    .map(
+                      (entry) =>
+                        `${entry.count} ${bandLabel(language, entry.key)}`,
+                    )
+                    .join(" · "),
+                })}
+              </p>
+            ) : null}
             <ul className="mt-2 space-y-1.5">
               {reading.stations.map((station) => (
                 <li
