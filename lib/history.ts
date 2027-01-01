@@ -109,6 +109,8 @@ export function recordReading(reading: Reading): void {
 export type WeeklySummary = {
   best: { date: Date; aqi: number };
   worst: { date: Date; aqi: number };
+  bestHour: { date: Date; aqi: number };
+  worstHour: { date: Date; aqi: number };
   avg: number;
   prevAvg: number | null;
   days: number;
@@ -156,13 +158,67 @@ export function weeklySummary(
     if (row.aqi < best.aqi) best = row;
     if (row.aqi > worst.aqi) worst = row;
   }
+  const weekStartMs = now.getTime() - 7 * 86400000;
+  const weekEntries = entries.filter((entry) => {
+    const time = Date.parse(entry.at);
+    return Number.isFinite(time) && time >= weekStartMs && time <= now.getTime();
+  });
+  let bestHour = weekEntries[0];
+  let worstHour = weekEntries[0];
+  for (const row of weekEntries) {
+    if (row.aqi < bestHour.aqi) bestHour = row;
+    if (row.aqi > worstHour.aqi) worstHour = row;
+  }
   return {
     best: { date: new Date(best.at), aqi: best.aqi },
     worst: { date: new Date(worst.at), aqi: worst.aqi },
+    bestHour: { date: new Date(bestHour.at), aqi: bestHour.aqi },
+    worstHour: { date: new Date(worstHour.at), aqi: worstHour.aqi },
     avg: average(thisWeek),
     prevAvg: lastWeek.length ? average(lastWeek) : null,
     days: thisWeek.length,
   };
+}
+
+export type HourlySlot = {
+  hourStart: Date;
+  label: string;
+  entry: HistoryEntry | null;
+};
+
+const IST_HOUR = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+/** Latest saved entry per IST clock hour for the last 24 hours. */
+export function hourlySeries(
+  entries: HistoryEntry[],
+  now: Date = new Date(),
+): HourlySlot[] {
+  const istHourStart = (ms: number) =>
+    Math.floor((ms + 19800000) / 3600000) * 3600000 - 19800000;
+  const currentHourMs = istHourStart(now.getTime());
+  const latestByHour = new Map<number, HistoryEntry>();
+  for (const entry of entries) {
+    const time = Date.parse(entry.at);
+    if (!Number.isFinite(time)) continue;
+    const hour = istHourStart(time);
+    if (hour < currentHourMs - 23 * 3600000 || hour > currentHourMs) continue;
+    const previous = latestByHour.get(hour);
+    if (!previous || Date.parse(previous.at) <= time) latestByHour.set(hour, entry);
+  }
+  return Array.from({ length: 24 }, (_, i) => {
+    const hourStart = new Date(currentHourMs - (23 - i) * 3600000);
+    const entry = latestByHour.get(hourStart.getTime()) ?? null;
+    return {
+      hourStart,
+      label: IST_HOUR.format(hourStart),
+      entry,
+    };
+  });
 }
 
 export function clearHistory(key: string): void {
