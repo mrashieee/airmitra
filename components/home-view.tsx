@@ -1,6 +1,11 @@
 "use client";
 
-import { readingBasisFor, type Reading } from "@/lib/aqi";
+import {
+  completenessFor,
+  confidenceFor,
+  readingBasisFor,
+  type Reading,
+} from "@/lib/aqi";
 import type { Brief } from "@/lib/ai/types";
 import { BAND_STYLES, cn } from "@/lib/ui";
 import type { Tab } from "@/lib/nav";
@@ -84,6 +89,8 @@ export function HomeView({
   const { t, language } = useT();
   const styles = BAND_STYLES[reading.band.key];
   const basisLine = readingBasisFor(reading);
+  const confidenceLine = confidenceFor(reading);
+  const completeness = completenessFor(reading);
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -336,6 +343,10 @@ export function HomeView({
           </a>
         </p>
 
+        <p className="mt-1 text-[11px] leading-5 text-muted">
+          {confidenceLine}
+        </p>
+
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (
             <div
@@ -353,6 +364,25 @@ export function HomeView({
                 <span className="ml-1 text-[9px] font-normal text-muted">{p.unit}</span>
               </div>
             </div>
+          ))}
+        </div>
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted">
+          <span className="font-medium text-ink">
+            {t("ui.complete.title")}:
+          </span>
+          {completeness.map((item) => (
+            <span
+              key={item.label}
+              className={cn(
+                "rounded-full px-1.5 py-0.5 ring-1",
+                item.present
+                  ? "bg-white/55 ring-white/60"
+                  : "bg-amber-50/80 text-amber-800 ring-amber-200",
+              )}
+            >
+              {item.label} {item.present ? "✓" : t("ui.complete.missing")}
+            </span>
           ))}
         </div>
         </div>

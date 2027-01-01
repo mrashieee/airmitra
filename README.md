@@ -66,7 +66,11 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   freshness, a `ground monitor` / `model estimate` label, a plain-language
   reading basis (median of N official stations, nearest live monitor, or CAMS
   model estimate) with the reading time in IST and a link to CPCB NAQI, plus
-  the CPCB category range and its official descriptor.
+  the CPCB category range and its official descriptor. A confidence label says
+  whether the number is corroborated by several stations, a single monitor or
+  a model estimate, and a completeness row marks PM2.5, PM10, NO₂ and O₃ as
+  reported or not reported. A reading without PM2.5/PM10 never shows good-band
+  "open up" advice.
 - **City pages** at `/aqi/<state>/<city>` with canonical metadata and a sitemap.
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
