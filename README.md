@@ -205,6 +205,18 @@ npm run build
 npm run index:cities   # rebuild data/city-index.json
 ```
 
+### Browser smoke test
+
+Playwright drives a production build through Today, the Settings language switch and one Ask round-trip.
+
+```bash
+npx playwright install chromium   # once per machine
+npm run build
+npm run test:smoke                # starts `next start -p 3100` automatically
+```
+
+Set `BASE_URL=https://airmitra-app.vercel.app npm run test:smoke` to run the same checks against a deployed URL. On failure, screenshots, traces and the attached console log stay in `test-results/`; CI uploads them as the `playwright-artifacts` artifact.
+
 ## Environment
 
 | Variable | Purpose |
