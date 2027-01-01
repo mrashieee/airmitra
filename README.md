@@ -212,7 +212,8 @@ Playwright drives a production build through Today, the Settings language switch
 ```bash
 npx playwright install chromium   # once per machine
 npm run build
-npm run test:smoke                # starts `next start -p 3100` automatically
+npm run test:smoke                # Today, language switch, Ask
+npm run test:a11y                 # axe audit on Today + keyboard-only setup
 ```
 
 Set `BASE_URL=https://airmitra-app.vercel.app npm run test:smoke` to run the same checks against a deployed URL. On failure, screenshots, traces and the attached console log stay in `test-results/`; CI uploads them as the `playwright-artifacts` artifact.

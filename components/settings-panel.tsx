@@ -58,13 +58,14 @@ export function SettingsPanel({
         {t("ui.settings.guided")}
       </button>
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">
+        <h2 className="text-sm font-semibold text-ink">
           {t("ui.settings.language")}
-        </h3>
+        </h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.languageHint")}
         </p>
         <select
+          aria-label={t("ui.settings.language")}
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
           className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm outline-none"
@@ -100,7 +101,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.textSize")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.textSize")}</h2>
         <button
           type="button"
           onClick={() => setLargeText(!largeText)}
@@ -127,7 +128,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.appearance")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.appearance")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.appearanceHint")}
         </p>
@@ -155,7 +156,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.animations")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.animations")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.animationsHint")}
         </p>
@@ -195,7 +196,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.data")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.data")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.dataHint")}
         </p>
