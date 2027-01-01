@@ -747,6 +747,18 @@ export function HomeView({
         <p className="mt-1 text-[11px] leading-5 text-muted">
           {ventCue.detail}
         </p>
+        {reading.state.code === "DL" ? (
+          <p className="mt-1 text-[11px]">
+            <a
+              href="https://caqm.nic.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+            >
+              {t("ui.grap.check")} ↗
+            </a>
+          </p>
+        ) : null}
       </div>
 
       {forecastBars.length >= 3 ? (

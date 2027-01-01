@@ -120,6 +120,7 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   dialog with the full pollutant name, measured/modelled concentration,
   CPCB NAQI sub-index band, official CPCB category descriptor, the 24-hour
   breakpoint caveat and a CPCB link. No AI, no extra network call.
+- **GRAP check (Delhi)** — Delhi readings link out to CAQM (“Check today's GRAP stage at CAQM”) rather than stating a stage AirMitra cannot verify: the CAQM site has no structured stage feed, so the link is the honest path.
 - **Listen (on-device)** — Today's brief or guidelines card has an opt-in
   Listen/Stop button using the browser's own `speechSynthesis` voice for the
   selected language; no autoplay, no upload, text stays visible, pauses when
