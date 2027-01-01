@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/mrashieee/airmitra/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+
+### Features
+
+* add index-vs-standard and on-device privacy notes in Settings ([#26](https://github.com/mrashieee/airmitra/issues/26)) ([c3c03ce](https://github.com/mrashieee/airmitra/commit/c3c03cef03b677ef397084643e251ec6f13d8ec9))
+* add last-known offline reading fallback and share-card URL ([#28](https://github.com/mrashieee/airmitra/issues/28)) ([040c015](https://github.com/mrashieee/airmitra/commit/040c01540c985e8622a93c5f018720647dda0644))
+* add opt-in on-device Listen button for today's brief ([#30](https://github.com/mrashieee/airmitra/issues/30)) ([126adb4](https://github.com/mrashieee/airmitra/commit/126adb4024cf0bac2ec35e5540fa18f2e087776f))
+* add PWA manifest screenshots and Today/Ask/Settings shortcuts ([#24](https://github.com/mrashieee/airmitra/issues/24)) ([d16a11d](https://github.com/mrashieee/airmitra/commit/d16a11d0c690619241339361d2b1751e3476a83c))
+
+
+### Bug Fixes
+
+* resolve accessibility audit findings and add axe/keyboard checks ([#22](https://github.com/mrashieee/airmitra/issues/22)) ([d9406a0](https://github.com/mrashieee/airmitra/commit/d9406a098bf4078b02985c227e4bdf7e69701fe9))
+
 ## [1.1.0](https://github.com/mrashieee/airmitra/compare/v1.0.1...v1.1.0) (2027-01-01)
 
 
