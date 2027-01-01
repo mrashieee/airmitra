@@ -7,6 +7,7 @@ import {
   confidenceFor,
   readingFromAir,
   readingBasisFor,
+  stationCategoryCounts,
   stationSpreadFor,
   bandFor,
 } from "@/lib/aqi";
@@ -95,6 +96,7 @@ export default async function CityPage({ params, searchParams }: Params) {
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
   const stationSpread = stationSpreadFor(reading);
+  const stationCounts = stationCategoryCounts(reading);
   const completeness = completenessFor(reading);
   const styles = BAND_STYLES[reading.band.key];
   const usBasisValue = reading.pollutants.find(
@@ -486,6 +488,18 @@ export default async function CityPage({ params, searchParams }: Params) {
                 : t(language, "ui.city.headlineMedian")}{" "}
               {t(language, "ui.stations.note")}
             </p>
+            {stationCounts.length ? (
+              <p className="mt-1 text-[10px] leading-4 text-muted">
+                {t(language, "ui.stations.split", {
+                  list: stationCounts
+                    .map(
+                      (entry) =>
+                        `${entry.count} ${bandLabel(language, entry.key)}`,
+                    )
+                    .join(" · "),
+                })}
+              </p>
+            ) : null}
             <div className="mt-3 space-y-2">
               {reading.stations.map((station) => (
                 <div
