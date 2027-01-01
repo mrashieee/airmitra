@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { slugify } from "@/lib/slug";
 import { mockReading, readingFromAir } from "@/lib/aqi";
 import { useAirReading } from "@/lib/air/use-reading";
+import {
+  addSavedPlace,
+  MAX_SAVED_PLACES,
+  removeSavedPlace,
+  useSavedPlaces,
+} from "@/lib/saved-places";
 import { useBrief } from "@/lib/ai/use-brief";
 import { citiesFor, findState, ALL_STATES } from "@/lib/states";
 import { distanceKm } from "@/lib/air/geo";
@@ -18,12 +25,22 @@ import {
 } from "@/lib/profile";
 import { Onboarding } from "./onboarding";
 import { LanguageProvider, useT } from "./language-provider";
-import { optionLabel, stationLabel } from "@/lib/i18n";
+import {
+  localeTag,
+  optionLabel,
+  reviewKeyFor,
+  stationLabel,
+  TRANSLATION_FEEDBACK_URL,
+} from "@/lib/i18n";
 import type { Tab } from "@/lib/nav";
 import { cn } from "@/lib/ui";
 import { BrandMark } from "./brand-mark";
 import { HomeView, TodaySkeleton } from "./home-view";
-import { LocationBar, type LocationPoint } from "./location-bar";
+import {
+  LocationBar,
+  type LocationPoint,
+  type NearbyPlace,
+} from "./location-bar";
 import { AskPanel, CardsPanel } from "./panels";
 import { SettingsPanel } from "./settings-panel";
 import { ShareCardPreview } from "./share-cards";
@@ -128,8 +145,19 @@ function AppShellInner({
   onLanguageChange: (language: string) => void;
 }) {
   const { t, language, native, locale } = useT();
+  const searchParams = useSearchParams();
+  // PWA shortcuts and shared links can open a specific panel.
+  const requestedTab = searchParams.get("tab");
+  const initialTab: Tab =
+    requestedTab === "today" ||
+    requestedTab === "ask" ||
+    requestedTab === "cards" ||
+    requestedTab === "settings"
+      ? requestedTab
+      : "today";
   const [target, setTarget] = useState(profile.location);
-  const [tab, setTab] = useState<Tab>("today");
+  const savedPlaces = useSavedPlaces();
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [largeText, setLargeText] = useState(profile.largeText);
   const [now, setNow] = useState(() => new Date());
   const [locating, setLocating] = useState(false);
@@ -150,13 +178,56 @@ function AppShellInner({
   const code = target.stateCode;
   const city = { name: target.city, lat: target.lat, lon: target.lon };
   const state = useMemo(() => findState(code), [code]);
+  const nearbyPlaces = useMemo<NearbyPlace[]>(() => {
+    const rows: NearbyPlace[] = [];
+    for (const entry of ALL_STATES) {
+      for (const candidate of citiesFor(entry.code)) {
+        if (entry.code === code && candidate.name === city.name) continue;
+        const distance = distanceKm(
+          { lat: target.lat, lon: target.lon },
+          { lat: candidate.lat, lon: candidate.lon },
+        );
+        if (distance > 0 && distance <= 60) {
+          rows.push({
+            point: {
+              stateCode: entry.code,
+              city: candidate.name,
+              lat: candidate.lat,
+              lon: candidate.lon,
+            },
+            stateName: entry.name,
+            km: Math.round(distance * 10) / 10,
+          });
+        }
+      }
+    }
+    return rows.sort((a, b) => a.km - b.km).slice(0, 3);
+  }, [code, city.name, target.lat, target.lon]);
 
-  const { data, error, loading } = useAirReading(
+  const { data, error, loading, savedAt, retry } = useAirReading(
     code,
     city.lat,
     city.lon,
     city.name,
   );
+  const savedAgo = savedAt
+    ? (() => {
+        const savedTime = Date.parse(savedAt);
+        if (!Number.isFinite(savedTime)) return null;
+        const minutes = Math.max(
+          0,
+          Math.round((now.getTime() - savedTime) / 60_000),
+        );
+        if (minutes < 1) return t("time.justNow");
+        if (minutes < 60) return t("time.minAgo", { n: minutes });
+        const hours = Math.round(minutes / 60);
+        if (hours < 24) return t("time.hoursAgo", { n: hours });
+        return new Date(savedAt).toLocaleDateString(localeTag(language), {
+          day: "numeric",
+          month: "short",
+        });
+      })()
+    : null;
   const reading = useMemo(
     () =>
       data
@@ -283,6 +354,13 @@ function AppShellInner({
   const isHome =
     target.stateCode === profile.location.stateCode &&
     target.city === profile.location.city;
+  const canSaveCurrent =
+    !isHome &&
+    savedPlaces.length < MAX_SAVED_PLACES &&
+    !savedPlaces.some(
+      (place) =>
+        place.stateCode === target.stateCode && place.city === target.city,
+    );
 
   function changeLanguage(next: string) {
     onLanguageChange(next);
@@ -406,7 +484,10 @@ function AppShellInner({
   return (
     <div className="min-h-dvh bg-paper">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-line bg-[color:var(--sidebar)] px-5 py-6 backdrop-blur lg:flex">
+      <aside
+        aria-label={t("a11y.sidebar")}
+        className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-line bg-[color:var(--sidebar)] px-5 py-6 backdrop-blur lg:flex"
+      >
         <Brand />
         <LocationBar
           home={profile.location}
@@ -417,9 +498,18 @@ function AppShellInner({
           onSelectLocation={changeTarget}
           onHome={goHome}
           onLocate={useCurrentLocation}
+          nearbyPlaces={nearbyPlaces}
+          savedPlaces={savedPlaces}
+          canSaveCurrent={canSaveCurrent}
+          onSaveCurrent={() => addSavedPlace(target)}
+          onSelectSaved={(place) => setCurrent(place)}
+          onRemoveSaved={(place) => removeSavedPlace(place)}
         />
 
-        <nav className="mt-6 space-y-1">
+        <nav
+          aria-label={t("a11y.primaryNav")}
+          className="mt-6 space-y-1"
+        >
           {NAV.map((item) => (
             <button
               key={item.tab}
@@ -474,6 +564,12 @@ function AppShellInner({
             onSelectLocation={changeTarget}
             onHome={goHome}
             onLocate={useCurrentLocation}
+            nearbyPlaces={nearbyPlaces}
+            savedPlaces={savedPlaces}
+            canSaveCurrent={canSaveCurrent}
+            onSaveCurrent={() => addSavedPlace(target)}
+            onSelectSaved={(place) => setCurrent(place)}
+            onRemoveSaved={(place) => removeSavedPlace(place)}
             compact
           />
         </header>
@@ -493,9 +589,11 @@ function AppShellInner({
                 <p className="text-xs text-muted">
                   {loading && !error
                     ? t("ui.header.loading")
-                    : reading.demo
-                      ? t("ui.header.demo")
-                      : t("ui.header.live")}
+                    : reading.stale
+                      ? t("ui.status.cached")
+                      : reading.demo
+                        ? t("ui.header.demo")
+                        : t("ui.header.live")}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -513,10 +611,44 @@ function AppShellInner({
               </div>
             </div>
 
+            {savedAt && error ? (
+              <div
+                role="status"
+                className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800"
+              >
+                <span>
+                  {t("ui.offline.saved", {
+                    time: savedAgo ?? t("time.recently"),
+                  })}
+                </span>
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="rounded-full bg-card px-3 py-1.5 text-[11px] font-medium text-ink ring-1 ring-line transition hover:bg-white"
+                >
+                  {t("ui.offline.retry")}
+                </button>
+              </div>
+            ) : null}
+
             {content}
 
             <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
-              <span>{t("ui.footer.disclaimer")}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>{t("ui.footer.disclaimer")}</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {native} · {t(reviewKeyFor(language))} ·{" "}
+                  <a
+                    href={TRANSLATION_FEEDBACK_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                  >
+                    {t("lang.fix")} ↗
+                  </a>
+                </span>
+              </span>
               <Link
                 href={`/aqi/${slugify(state.name)}/${slugify(city.name)}?lang=${locale}`}
                 className="font-medium text-brand hover:underline"
@@ -527,7 +659,10 @@ function AppShellInner({
           </main>
 
           {/* Right rail */}
-          <aside className="hidden w-80 shrink-0 space-y-4 xl:block">
+          <aside
+            aria-label={t("a11y.rail")}
+            className="hidden w-80 shrink-0 space-y-4 xl:block"
+          >
             <div>
               <div className="mb-2 flex items-center gap-2 px-1 text-[11px] font-medium text-muted">
                 <ShareIcon className="h-3.5 w-3.5" />
@@ -570,7 +705,10 @@ function AppShellInner({
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav
+        aria-label={t("a11y.mobileNav")}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      >
         <div className="mx-auto grid max-w-lg grid-cols-4">
           {NAV.map((item) => (
             <button

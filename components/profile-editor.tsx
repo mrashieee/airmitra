@@ -321,9 +321,9 @@ export function ProfileEditor({ profile, onSave }: Props) {
     <div className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-ink">
+          <h2 className="text-sm font-semibold text-ink">
             {t("ui.editor.title")}
-          </h3>
+          </h2>
           <p className="mt-0.5 text-[11px] leading-5 text-muted">
             {t("ui.editor.sub")}
           </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/ui";
+import { MAX_SAVED_PLACES } from "@/lib/saved-places";
 import { useT } from "./language-provider";
 import { HomeIcon, LocateIcon, PinIcon } from "./icons";
 import { LocationSelect } from "./location-picker";
@@ -12,6 +13,12 @@ export type LocationPoint = {
   lon: number;
 };
 
+export type NearbyPlace = {
+  point: LocationPoint;
+  stateName: string;
+  km: number;
+};
+
 export function LocationBar({
   home,
   current,
@@ -21,6 +28,12 @@ export function LocationBar({
   onSelectLocation,
   onHome,
   onLocate,
+  nearbyPlaces = [],
+  savedPlaces = [],
+  canSaveCurrent = false,
+  onSaveCurrent,
+  onSelectSaved,
+  onRemoveSaved,
   compact = false,
 }: {
   home: LocationPoint;
@@ -31,6 +44,12 @@ export function LocationBar({
   onSelectLocation: (location: LocationPoint) => void;
   onHome: () => void;
   onLocate: () => void;
+  nearbyPlaces?: NearbyPlace[];
+  savedPlaces?: LocationPoint[];
+  canSaveCurrent?: boolean;
+  onSaveCurrent?: () => void;
+  onSelectSaved?: (location: LocationPoint) => void;
+  onRemoveSaved?: (location: LocationPoint) => void;
   compact?: boolean;
 }) {
   const { t } = useT();
@@ -95,6 +114,79 @@ export function LocationBar({
         onSelectLocation={onSelectLocation}
         className="mt-2"
       />
+
+      {nearbyPlaces.length ? (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-muted">
+          <span className="font-medium text-ink">
+            {t("ui.places.notHere")}:
+          </span>
+          {nearbyPlaces.map((place) => (
+            <button
+              key={`${place.point.stateCode}:${place.point.city}`}
+              type="button"
+              onClick={() => onSelectLocation(place.point)}
+              title={`${place.point.city}, ${place.stateName}`}
+              className="rounded-full bg-card px-2 py-0.5 ring-1 ring-line transition hover:text-ink"
+            >
+              {place.point.city} · {place.km} km
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      {savedPlaces.length || canSaveCurrent ? (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-muted">
+          <span className="font-medium text-ink">
+            {t("ui.places.saved")}:
+          </span>
+          {savedPlaces.map((place) => {
+            const active =
+              place.stateCode === current.stateCode &&
+              place.city === current.city;
+            return (
+              <span
+                key={`${place.stateCode}:${place.city}`}
+                className={cn(
+                  "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 ring-1",
+                  active
+                    ? "bg-brand text-white ring-brand"
+                    : "bg-card ring-line",
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectSaved?.(place)}
+                  aria-current={active ? "true" : undefined}
+                  className={cn("font-medium", !active && "hover:text-ink")}
+                >
+                  {place.city}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRemoveSaved?.(place)}
+                  aria-label={t("ui.places.remove", { city: place.city })}
+                  title={t("ui.places.remove", { city: place.city })}
+                  className="px-0.5 text-[11px] leading-none opacity-75 hover:opacity-100"
+                >
+                  ×
+                </button>
+              </span>
+            );
+          })}
+          {canSaveCurrent && onSaveCurrent ? (
+            <button
+              type="button"
+              onClick={onSaveCurrent}
+              className="rounded-full bg-card px-2 py-0.5 font-medium ring-1 ring-line transition hover:text-ink"
+            >
+              {t("ui.places.save", { city: current.city })}
+            </button>
+          ) : null}
+          {savedPlaces.length >= MAX_SAVED_PLACES ? (
+            <span>· {t("ui.places.limit")}</span>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

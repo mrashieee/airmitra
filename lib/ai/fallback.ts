@@ -13,9 +13,12 @@ export function templateBrief(
   const reading = readingFromAir(state, air, undefined, false, profile);
   const key = reading.band.key;
   const language = profile.language;
+  const incompleteGood =
+    reading.missingPm && (key === "good" || key === "satisfactory");
 
-  const directive =
-    key === "severe" || key === "veryPoor"
+  const directive = incompleteGood
+    ? (reading.guidelines[0] ?? t(language, "r.guide.noPm.0"))
+    : key === "severe" || key === "veryPoor"
       ? t(language, "r.brief.severe")
       : key === "poor" || key === "moderate"
         ? t(language, "r.brief.limit")

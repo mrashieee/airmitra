@@ -46,6 +46,11 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 body {
   background-color: var(--paper);
   background-image:
@@ -71,6 +76,7 @@ body {
 .dark .ring-white\/60 { --tw-ring-color: rgb(255 255 255 / 0.16); }
 .dark .bg-teal-50 { background-color: rgb(94 211 182 / 0.12); }
 .dark .text-teal-700 { color: #7fe6cb; }
+.dark .text-teal-800 { color: #7fe6cb; }
 .dark .text-teal-900 { color: #d9fff4; }
 .dark .ring-teal-100,
 .dark .ring-teal-200 { --tw-ring-color: rgb(94 211 182 / 0.26); }
@@ -84,7 +90,8 @@ body {
 .dark .text-red-800 { color: #fecaca; }
 .dark .ring-red-100,
 .dark .ring-red-200 { --tw-ring-color: rgb(248 113 113 / 0.28); }
-.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.13); }
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/80 { background-color: rgb(16 185 129 / 0.13); }
 .dark .text-emerald-700 { color: #6ee7b7; }
 .dark .text-emerald-800 { color: #a7f3d0; }
 .dark .ring-emerald-200 { --tw-ring-color: rgb(16 185 129 / 0.3); }
@@ -136,6 +143,14 @@ body {
 .dark .weather-hero .text-ink,
 .dark .weather-hero .text-muted {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dark .weather-hero .tabular {
+  text-shadow: none;
+}
+
+.dark .weather-hero .animate-glow {
+  display: none;
 }
 
 .sun-rays {

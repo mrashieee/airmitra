@@ -8,7 +8,13 @@ import {
   type PollutantKey,
   type PollutantValue,
 } from "../naqi";
-import type { AirSample, AirWeather, WeatherCondition } from "../types";
+import type {
+  AirForecast,
+  AirSample,
+  AirWeather,
+  ForecastPoint,
+  WeatherCondition,
+} from "../types";
 
 const AIR_URL = "https://air-quality-api.open-meteo.com/v1/air-quality";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
@@ -139,6 +145,100 @@ export async function fetchOpenMeteoAir(
         distanceKm: 0,
         updatedAt: new Date(timestamp).toISOString(),
       },
+    };
+  } catch {
+    return null;
+  }
+}
+
+type OpenMeteoHourlyResponse = {
+  hourly?: {
+    time?: string[];
+    pm2_5?: Array<number | null>;
+    pm10?: Array<number | null>;
+  };
+  utc_offset_seconds?: number;
+  error?: boolean;
+};
+
+/**
+ * Next-24-hour CAMS model forecast of PM2.5/PM10 converted with CPCB NAQI
+ * breakpoints. Labelled as a model forecast everywhere; never a measurement.
+ */
+export async function fetchOpenMeteoForecast(
+  target: Target,
+): Promise<AirForecast | null> {
+  const url = new URL(AIR_URL);
+  url.searchParams.set("latitude", String(target.lat));
+  url.searchParams.set("longitude", String(target.lon));
+  url.searchParams.set("hourly", "pm2_5,pm10");
+  url.searchParams.set("forecast_days", "2");
+  url.searchParams.set("timezone", "auto");
+
+  try {
+    const res = await fetch(url, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+
+    const json = (await res.json()) as OpenMeteoHourlyResponse;
+    const hourly = json.hourly;
+    const times = hourly?.time ?? [];
+    const pm25List = hourly?.pm2_5 ?? [];
+    const pm10List = hourly?.pm10 ?? [];
+    if (!times.length) return null;
+
+    const offsetMs = (json.utc_offset_seconds ?? 0) * 1000;
+    const cutoff = Date.now() - 60 * 60 * 1000;
+    const points: ForecastPoint[] = [];
+
+    for (let i = 0; i < times.length && points.length < 24; i += 1) {
+      const rawTime = times[i];
+      if (!rawTime) continue;
+      const timestamp = Date.parse(`${rawTime}Z`) - offsetMs;
+      if (!Number.isFinite(timestamp) || timestamp < cutoff) continue;
+
+      const pollutants: PollutantValue[] = [];
+      const pm25 = pm25List[i];
+      const pm10 = pm10List[i];
+      if (typeof pm25 === "number" && Number.isFinite(pm25) && pm25 >= 0) {
+        pollutants.push({
+          key: "pm25",
+          label: POLLUTANT_LABELS.pm25,
+          value: pm25,
+          unit: POLLUTANT_UNITS.pm25,
+        });
+      }
+      if (typeof pm10 === "number" && Number.isFinite(pm10) && pm10 >= 0) {
+        pollutants.push({
+          key: "pm10",
+          label: POLLUTANT_LABELS.pm10,
+          value: pm10,
+          unit: POLLUTANT_UNITS.pm10,
+        });
+      }
+      if (!pollutants.length) continue;
+
+      const result = computeAqi(pollutants);
+      if (!result) continue;
+
+      points.push({
+        time: rawTime.slice(11, 16),
+        iso: new Date(timestamp).toISOString(),
+        aqi: result.aqi,
+        band: bandFor(result.aqi).key,
+        dominant: result.dominant,
+      });
+    }
+
+    if (points.length < 3) return null;
+
+    return {
+      points,
+      fetchedAt: new Date().toISOString(),
+      model: "CAMS",
+      resolutionKm: 45,
     };
   } catch {
     return null;

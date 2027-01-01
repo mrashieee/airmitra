@@ -1,5 +1,41 @@
 # Changelog
 
+## [1.3.0](https://github.com/mrashieee/airmitra/compare/v1.2.0...v1.3.0) (2027-01-01)
+
+
+### Features
+
+* add local-only saved places list for family cities ([#37](https://github.com/mrashieee/airmitra/issues/37)) ([52beb68](https://github.com/mrashieee/airmitra/commit/52beb68cb86de98e547ff05f7acc59d07e380aa9))
+* add Not here nearby place correction for Current location ([#35](https://github.com/mrashieee/airmitra/issues/35)) ([6abdc1b](https://github.com/mrashieee/airmitra/commit/6abdc1b1fa9f450cf936d25464b09c17c4e1240d))
+* add on-device 7-day reading history strip on Today ([#32](https://github.com/mrashieee/airmitra/issues/32)) ([3a4280f](https://github.com/mrashieee/airmitra/commit/3a4280fa92f40016bc345783b8ddc645788eced8))
+
+## [1.2.0](https://github.com/mrashieee/airmitra/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+
+### Features
+
+* add index-vs-standard and on-device privacy notes in Settings ([#26](https://github.com/mrashieee/airmitra/issues/26)) ([c3c03ce](https://github.com/mrashieee/airmitra/commit/c3c03cef03b677ef397084643e251ec6f13d8ec9))
+* add last-known offline reading fallback and share-card URL ([#28](https://github.com/mrashieee/airmitra/issues/28)) ([040c015](https://github.com/mrashieee/airmitra/commit/040c01540c985e8622a93c5f018720647dda0644))
+* add opt-in on-device Listen button for today's brief ([#30](https://github.com/mrashieee/airmitra/issues/30)) ([126adb4](https://github.com/mrashieee/airmitra/commit/126adb4024cf0bac2ec35e5540fa18f2e087776f))
+* add PWA manifest screenshots and Today/Ask/Settings shortcuts ([#24](https://github.com/mrashieee/airmitra/issues/24)) ([d16a11d](https://github.com/mrashieee/airmitra/commit/d16a11d0c690619241339361d2b1751e3476a83c))
+
+
+### Bug Fixes
+
+* resolve accessibility audit findings and add axe/keyboard checks ([#22](https://github.com/mrashieee/airmitra/issues/22)) ([d9406a0](https://github.com/mrashieee/airmitra/commit/d9406a098bf4078b02985c227e4bdf7e69701fe9))
+
+## [1.1.0](https://github.com/mrashieee/airmitra/compare/v1.0.1...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* add 24-hour CAMS forecast strip and ventilation cue on Today ([#15](https://github.com/mrashieee/airmitra/issues/15)) ([593ae3c](https://github.com/mrashieee/airmitra/commit/593ae3cef3b55265abd039b5924ce51dfb7a2f07))
+* add reading confidence badge and pollutant completeness row ([#11](https://github.com/mrashieee/airmitra/issues/11)) ([1b74c02](https://github.com/mrashieee/airmitra/commit/1b74c0299193a5332323d84101173db0c6b273fb))
+* add root OpenGraph and Twitter metadata ([#5](https://github.com/mrashieee/airmitra/issues/5)) ([0822f67](https://github.com/mrashieee/airmitra/commit/0822f67bb0d4134694346c66e227e47777b93944))
+* open stations behind the median from the Today range pill ([#13](https://github.com/mrashieee/airmitra/issues/13)) ([b23a039](https://github.com/mrashieee/airmitra/commit/b23a039d469f178f28bc138cfe5548cbddfd61b0))
+* show reading basis and CPCB category band on headlines ([#7](https://github.com/mrashieee/airmitra/issues/7)) ([0f3de67](https://github.com/mrashieee/airmitra/commit/0f3de67e4700caf25b18678d08bd2b84c4639a6d))
+* show translation provenance in picker, onboarding and footer ([#17](https://github.com/mrashieee/airmitra/issues/17)) ([fa07f08](https://github.com/mrashieee/airmitra/commit/fa07f087a190618145b8c6929af99884bc9e72fb))
+
 ## 2026-11-28 — web release
 
 - **Home and current location are separate.** Home is saved in the profile and

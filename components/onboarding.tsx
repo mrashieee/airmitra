@@ -29,6 +29,7 @@ import {
 import {
   choiceLabel,
   LANGUAGES as LANGUAGE_OPTIONS,
+  reviewKeyFor,
   t as translate,
 } from "@/lib/i18n";
 import {
@@ -158,7 +159,7 @@ function LanguageGate({
   onEnglish: () => void;
 }) {
   return (
-    <div className="min-h-dvh bg-paper">
+    <main className="min-h-dvh bg-paper">
       <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pb-6 pt-5">
         <div className="flex items-center gap-2.5">
           <BrandMark className="h-8 w-8" />
@@ -206,10 +207,18 @@ function LanguageGate({
                 <div
                   className={cn(
                     "mt-0.5 text-[11px]",
-                    active ? "text-white/65" : "text-muted",
+                    active ? "text-white" : "text-muted",
                   )}
                 >
                   {language.name}
+                </div>
+                <div
+                  className={cn(
+                    "mt-1 text-[10px]",
+                    active ? "text-white" : "text-muted",
+                  )}
+                >
+                  {translate(language.name, reviewKeyFor(language.name))}
                 </div>
               </button>
             );
@@ -233,7 +242,7 @@ function LanguageGate({
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -600,7 +609,7 @@ export function Onboarding({
   }
 
   return (
-    <div className="min-h-dvh bg-paper">
+    <main className="min-h-dvh bg-paper">
       <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 pb-6 pt-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -1360,6 +1369,6 @@ export function Onboarding({
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

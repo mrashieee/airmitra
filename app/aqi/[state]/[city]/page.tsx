@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolveAirReading } from "@/lib/air/resolve";
-import { readingFromAir, bandFor } from "@/lib/aqi";
+import {
+  completenessFor,
+  confidenceFor,
+  readingFromAir,
+  readingBasisFor,
+  bandFor,
+} from "@/lib/aqi";
 import { cityBySlug, citiesForStatePage, slugify, stateBySlug } from "@/lib/city-page";
 import { createDefaultProfile } from "@/lib/profile";
 import { BAND_STYLES, cn } from "@/lib/ui";
@@ -10,7 +16,15 @@ import { PinIcon, SparkIcon, WindIcon } from "@/components/icons";
 import { BrandMark } from "@/components/brand-mark";
 import { WeatherScene } from "@/components/weather-scene";
 import { AqiNumber } from "@/components/aqi-number";
-import { bandLabel, languageOption, stationLabel, t, weatherLabelFor } from "@/lib/i18n";
+import {
+  bandLabel,
+  languageOption,
+  reviewKeyFor,
+  stationLabel,
+  t,
+  TRANSLATION_FEEDBACK_URL,
+  weatherLabelFor,
+} from "@/lib/i18n";
 
 type Params = {
   params: Promise<{ state: string; city: string }>;
@@ -77,6 +91,9 @@ export default async function CityPage({ params, searchParams }: Params) {
   };
 
   const reading = readingFromAir(state, air, undefined, false, profile);
+  const basisLine = readingBasisFor(reading);
+  const confidenceLine = confidenceFor(reading);
+  const completeness = completenessFor(reading);
   const styles = BAND_STYLES[reading.band.key];
   const usBasisValue = reading.pollutants.find(
     (p) => p.label === reading.usAqiBasis,
@@ -171,7 +188,7 @@ export default async function CityPage({ params, searchParams }: Params) {
                   styles.ring,
                 )}
               >
-                {reading.band.label}
+                {reading.band.label} · {reading.band.min}–{reading.band.max}
               </span>
             </div>
 
@@ -186,6 +203,12 @@ export default async function CityPage({ params, searchParams }: Params) {
                   {t(language, "ui.city.basis", { basis: reading.basis })}
                 </span>
               ) : null}
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              {t(language, "ui.band.official", {
+                text: t(language, `band.desc.${reading.band.key}`),
+              })}
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
@@ -275,7 +298,7 @@ export default async function CityPage({ params, searchParams }: Params) {
               ) : null}
               {reading.aqiRange ? (
                 <span
-                  title="Lowest and highest AQI among official stations in this city"
+                  title={t(language, "ui.stations.pillTitle")}
                   className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm"
                 >
                   {reading.source.type === "approximate"
@@ -284,6 +307,48 @@ export default async function CityPage({ params, searchParams }: Params) {
                   {reading.aqiRange.min}–{reading.aqiRange.max}
                 </span>
               ) : null}
+            </div>
+
+            <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-muted">
+              <span>
+                {basisLine.text}
+                {basisLine.time
+                  ? ` · ${t(language, "ui.basis.readAt", { time: basisLine.time })}`
+                  : ""}
+              </span>
+              <span aria-hidden="true">·</span>
+              <a
+                href={basisLine.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+              >
+                {basisLine.link} ↗
+              </a>
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              {confidenceLine}
+            </p>
+
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted">
+              <span className="font-medium text-ink">
+                {t(language, "ui.complete.title")}:
+              </span>
+              {completeness.map((item) => (
+                <span
+                  key={item.label}
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 ring-1",
+                    item.present
+                      ? "bg-white/55 ring-white/60"
+                      : "bg-amber-50/80 text-amber-800 ring-amber-200",
+                  )}
+                >
+                  {item.label}{" "}
+                  {item.present ? "✓" : t(language, "ui.complete.missing")}
+                </span>
+              ))}
             </div>
           </div>
         </section>
@@ -410,7 +475,8 @@ export default async function CityPage({ params, searchParams }: Params) {
             <p className="mt-1 text-xs leading-5 text-muted">
               {reading.source.type === "approximate"
                 ? t(language, "ui.city.noLocalMonitor", { city: city.name })
-                : t(language, "ui.city.headlineMedian")}
+                : t(language, "ui.city.headlineMedian")}{" "}
+              {t(language, "ui.stations.note")}
             </p>
             <div className="mt-3 space-y-2">
               {reading.stations.map((station) => (
@@ -534,7 +600,16 @@ export default async function CityPage({ params, searchParams }: Params) {
                   km: reading.source.distanceKm,
                 })
               : t(language, "ui.city.measured")}{" "}
-          {t(language, "ui.city.notMedical")}
+          {t(language, "ui.city.notMedical")}{" "}
+          {languageInfo.native} · {t(language, reviewKeyFor(language))} ·{" "}
+          <a
+            href={TRANSLATION_FEEDBACK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {t(language, "lang.fix")} ↗
+          </a>
         </p>
       </main>
     </div>

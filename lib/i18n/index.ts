@@ -15,6 +15,8 @@ export type Locale =
   | "ur"
   | "as";
 
+export type TranslationReview = "source" | "reviewed" | "machine";
+
 export type LanguageOption = {
   code: Locale;
   /** Stored value in the profile. */
@@ -23,23 +25,39 @@ export type LanguageOption = {
   native: string;
   tag: string;
   dir: "ltr" | "rtl";
+  /** Provenance of this language pack's reviewed strings. */
+  review: TranslationReview;
 };
 
+/** Prefilled GitHub new-issue link for translation corrections. */
+export const TRANSLATION_FEEDBACK_URL =
+  "https://github.com/mrashieee/airmitra/issues/new?title=Translation%20correction";
+
 export const LANGUAGES: LanguageOption[] = [
-  { code: "en", name: "English", native: "English", tag: "en-IN", dir: "ltr" },
-  { code: "hi", name: "Hindi", native: "हिन्दी", tag: "hi-IN", dir: "ltr" },
-  { code: "ml", name: "Malayalam", native: "മലയാളം", tag: "ml-IN", dir: "ltr" },
-  { code: "ta", name: "Tamil", native: "தமிழ்", tag: "ta-IN", dir: "ltr" },
-  { code: "te", name: "Telugu", native: "తెలుగు", tag: "te-IN", dir: "ltr" },
-  { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", tag: "kn-IN", dir: "ltr" },
-  { code: "mr", name: "Marathi", native: "मराठी", tag: "mr-IN", dir: "ltr" },
-  { code: "bn", name: "Bengali", native: "বাংলা", tag: "bn-IN", dir: "ltr" },
-  { code: "gu", name: "Gujarati", native: "ગુજરાતી", tag: "gu-IN", dir: "ltr" },
-  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", tag: "pa-IN", dir: "ltr" },
-  { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", tag: "or-IN", dir: "ltr" },
-  { code: "ur", name: "Urdu", native: "اردو", tag: "ur-IN", dir: "rtl" },
-  { code: "as", name: "Assamese", native: "অসমীয়া", tag: "as-IN", dir: "ltr" },
+  { code: "en", name: "English", native: "English", tag: "en-IN", dir: "ltr", review: "source" },
+  { code: "hi", name: "Hindi", native: "हिन्दी", tag: "hi-IN", dir: "ltr", review: "reviewed" },
+  { code: "ml", name: "Malayalam", native: "മലയാളം", tag: "ml-IN", dir: "ltr", review: "reviewed" },
+  { code: "ta", name: "Tamil", native: "தமிழ்", tag: "ta-IN", dir: "ltr", review: "machine" },
+  { code: "te", name: "Telugu", native: "తెలుగు", tag: "te-IN", dir: "ltr", review: "machine" },
+  { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", tag: "kn-IN", dir: "ltr", review: "machine" },
+  { code: "mr", name: "Marathi", native: "मराठी", tag: "mr-IN", dir: "ltr", review: "machine" },
+  { code: "bn", name: "Bengali", native: "বাংলা", tag: "bn-IN", dir: "ltr", review: "machine" },
+  { code: "gu", name: "Gujarati", native: "ગુજરાતી", tag: "gu-IN", dir: "ltr", review: "machine" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", tag: "pa-IN", dir: "ltr", review: "machine" },
+  { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", tag: "or-IN", dir: "ltr", review: "machine" },
+  { code: "ur", name: "Urdu", native: "اردو", tag: "ur-IN", dir: "rtl", review: "machine" },
+  { code: "as", name: "Assamese", native: "অসমীয়া", tag: "as-IN", dir: "ltr", review: "machine" },
 ];
+
+/** UI key for a language pack's provenance label. */
+export function reviewKeyFor(language: string): string {
+  const review = languageOption(language).review;
+  return review === "source"
+    ? "lang.source"
+    : review === "reviewed"
+      ? "lang.reviewed"
+      : "lang.machine";
+}
 
 const BY_NAME = new Map(
   LANGUAGES.flatMap((entry) => [

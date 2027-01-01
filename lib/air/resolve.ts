@@ -9,7 +9,11 @@ import {
   mergeApproxSamples,
   mergeCityStations,
 } from "./aggregate";
-import { fetchOpenMeteoAir, fetchWeather } from "./providers/openmeteo";
+import {
+  fetchOpenMeteoAir,
+  fetchOpenMeteoForecast,
+  fetchWeather,
+} from "./providers/openmeteo";
 import type { AirReading, Target } from "./types";
 
 const TTL_SECONDS = Math.max(60, Number(process.env.AQI_CACHE_TTL_SECONDS ?? 900));
@@ -55,8 +59,9 @@ export async function resolveAirReading(
     }
   }
 
-  // Ground station + weather in parallel. Weather never blocks the reading.
-  const [cpcb, openaq, weather] = await Promise.all([
+  // Ground station + weather + optional model forecast in parallel. Weather
+  // and forecast never block or alter the measured reading.
+  const [cpcb, openaq, weather, forecast] = await Promise.all([
     withTimeout(fetchCpcb(state, process.env.DATA_GOV_API_KEY, place), 6500, {
       sample: null,
       failed: true,
@@ -66,6 +71,7 @@ export async function resolveAirReading(
       failed: true,
     }),
     fetchWeather(place),
+    withTimeout(fetchOpenMeteoForecast(place), 5000, null),
   ]);
 
   let sample = cpcb.sample ?? openaq.sample;
@@ -167,6 +173,7 @@ export async function resolveAirReading(
     nearby: modelNearby,
     stations: cityStations,
     aqiRange,
+    forecast: forecast ?? undefined,
   };
 
   cacheSet(cacheKey, reading, CACHE_TTL_MS);

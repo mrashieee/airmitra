@@ -61,14 +61,39 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Home and current location are separate.** Home is saved in the profile and
   edited in Settings; current is set from the header, the state/city search, or
   the GPS button. Switching current never overwrites home, and a badge always
-  says which one is on screen.
+  says which one is on screen. When other cities are within 60 km, a compact
+  "Not here? Nearby" row lets you correct Current to one of the three closest
+  places (with distance) without touching Home. Up to three other places can
+  be saved locally ("Save {city}"); saved chips switch Current and can be
+  removed, stored only in this browser (`airmitra.saved-places.v1`).
+- **Last-known fallback** — each successful reading is saved locally per
+  place; if the live request fails, Today shows it with a
+  "Last saved · … · not live" banner and a Retry button (never sent to the
+  model as live data). Share previews carry `airmitra-app.vercel.app`.
 - **Where the data comes from** is always visible: station name, distance,
-  freshness, and a `ground monitor` / `model estimate` label.
+  freshness, a `ground monitor` / `model estimate` label, a plain-language
+  reading basis (median of N official stations, nearest live monitor, or CAMS
+  model estimate) with the reading time in IST and a link to CPCB NAQI, plus
+  the CPCB category range and its official descriptor. A confidence label says
+  whether the number is corroborated by several stations, a single monitor or
+  a model estimate, and a completeness row marks PM2.5, PM10, NO₂ and O₃ as
+  reported or not reported. A reading without PM2.5/PM10 never shows good-band
+  "open up" advice. The station range pill on Today opens the stations behind
+  the median (name, AQI, distance, age, monitor type) with a "not your exact
+  address" note; city pages list the same stations in full.
+- **Planning (model, clearly separate)** — Today adds a deterministic
+  ventilation cue ("Windows: open now" / "Windows: keep closed" with reason and
+  "based on outdoor data — no indoor sensor") and a next-24-hour CAMS forecast
+  strip (CAMS ~45 km model, hourly-interpolated, best 3-hour daytime window,
+  never mixed into or used for the measured headline AQI).
 - **City pages** at `/aqi/<state>/<city>` with canonical metadata and a sitemap.
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
   Hindi and Malayalam are hand-checked; the other packs are machine-assisted.
-  The interface, the brief and the answers follow the choice.
+  Each pack's status (source / reviewed by a person / machine-assisted) is
+  shown in the onboarding language cards, the Settings picker and the footer,
+  with a "Suggest a correction" link to a prefilled GitHub issue. The
+  interface, the brief and the answers follow the choice.
 - **Household profile** — you, family, conditions, home inventory, routine.
   Starts with **You**; no invented family members. The last setup step is
   **Accessibility**: text size and light / dark / system theme.
@@ -77,14 +102,29 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Time-aware guidance** — the GenAI brief refreshes hourly, “Do now” and
   “If you must go out” change by morning / afternoon / evening / night, and the
   give-back idea rotates daily. The server caches each hour's brief.
+- **Your 7-day watch** — Today keeps one local snapshot per hour per place in
+  `localStorage` (max 7 days / 168 entries), draws 7 IST-day bars with hollow
+  slots for days without a saved reading, shows source in each bar's title
+  (ground / approximate / model), and offers Clear local history. Nothing is
+  sent to the server.
+- **Listen (on-device)** — Today's brief or guidelines card has an opt-in
+  Listen/Stop button using the browser's own `speechSynthesis` voice for the
+  selected language; no autoplay, no upload, text stays visible, pauses when
+  the tab is hidden, and shows a plain message when no voice is installed.
 - **Status / story cards** — high-quality story image with time windows,
   actions, the impact payoff and one give-back idea (plant a native tree,
   compost, or leave the car), shareable to WhatsApp, X, Telegram, Facebook,
   LinkedIn, or Instagram (download + caption).
 - **Inline settings** — every field editable without the setup wizard.
+  Settings also carries a dated index-vs-standard note (CPCB NAQI vs India's
+  24-hour PM2.5 NAAQS vs WHO 2021) and a "Stays on your device" panel
+  grounding the no-account, local-profile and GPS behaviour.
 - **Weather-aware hero** with day/night sun, moon, stars, clouds, rain and fog,
   plus the current condition, temperature and wind speed.
 - **PWA** — installable, responsive, reduced-motion aware, true-black dark mode.
+  The manifest declares narrow screenshots for the install prompt and app
+  shortcuts to Today (`/?tab=today`), Ask (`/?tab=ask`) and Settings
+  (`/?tab=settings`).
 
 ## Home vs current
 
@@ -187,6 +227,19 @@ npm run lint
 npm run build
 npm run index:cities   # rebuild data/city-index.json
 ```
+
+### Browser smoke test
+
+Playwright drives a production build through Today, the Settings language switch and one Ask round-trip.
+
+```bash
+npx playwright install chromium   # once per machine
+npm run build
+npm run test:smoke                # Today, language switch, Ask
+npm run test:a11y                 # axe audit on Today + keyboard-only setup
+```
+
+Set `BASE_URL=https://airmitra-app.vercel.app npm run test:smoke` to run the same checks against a deployed URL. On failure, screenshots, traces and the attached console log stay in `test-results/`; CI uploads them as the `playwright-artifacts` artifact.
 
 ## Environment
 

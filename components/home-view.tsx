@@ -1,6 +1,16 @@
 "use client";
 
-import type { Reading } from "@/lib/aqi";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  bandFor,
+  bestForecastWindow,
+  completenessFor,
+  confidenceFor,
+  forecastPointsFor,
+  readingBasisFor,
+  ventilationCueFor,
+  type Reading,
+} from "@/lib/aqi";
 import type { Brief } from "@/lib/ai/types";
 import { BAND_STYLES, cn } from "@/lib/ui";
 import type { Tab } from "@/lib/nav";
@@ -16,7 +26,19 @@ import {
 } from "./icons";
 import { WeatherScene } from "./weather-scene";
 import { shortStationName } from "@/lib/format";
-import { localeTag, weatherLabelFor } from "@/lib/i18n";
+import {
+  bandLabel,
+  languageOption,
+  localeTag,
+  weatherLabelFor,
+} from "@/lib/i18n";
+import { istClock } from "@/lib/time";
+import {
+  clearHistory,
+  historyKeyFor,
+  recordReading,
+  useReadingHistory,
+} from "@/lib/history";
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
 import { stationLabel } from "@/lib/i18n";
@@ -73,6 +95,123 @@ function SectionCard({
   );
 }
 
+function speechText(parts: string[]): string {
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => (/[.!?।]$/.test(part) ? part : `${part}.`))
+    .join(" ");
+}
+
+function ListenButton({ text }: { text: string }) {
+  const { t, language } = useT();
+  const [speaking, setSpeaking] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+  useEffect(() => {
+    return () => {
+      utteranceRef.current = null;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (
+        typeof window === "undefined" ||
+        !("speechSynthesis" in window) ||
+        !utteranceRef.current
+      ) {
+        return;
+      }
+      if (document.hidden) window.speechSynthesis.pause();
+      else window.speechSynthesis.resume();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  function toggle() {
+    setNotice(null);
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window) ||
+      typeof SpeechSynthesisUtterance === "undefined"
+    ) {
+      setNotice(t("ui.listen.unsupported"));
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    if (speaking) {
+      synth.cancel();
+      utteranceRef.current = null;
+      setSpeaking(false);
+      return;
+    }
+
+    if (!text.trim()) return;
+
+    const option = languageOption(language);
+    const prefix = option.code.toLowerCase();
+    const voices = synth.getVoices();
+    const voice =
+      voices.find((entry) => entry.lang.toLowerCase() === option.tag.toLowerCase()) ??
+      voices.find((entry) => {
+        const lang = entry.lang.toLowerCase().replace("_", "-");
+        return lang === prefix || lang.startsWith(`${prefix}-`);
+      });
+
+    if (!voice) {
+      setNotice(t("ui.listen.noVoice"));
+      return;
+    }
+
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = option.tag;
+    utterance.voice = voice;
+    utterance.onend = () => {
+      utteranceRef.current = null;
+      setSpeaking(false);
+    };
+    utterance.onerror = () => {
+      utteranceRef.current = null;
+      setSpeaking(false);
+      setNotice(t("ui.listen.noVoice"));
+    };
+    utteranceRef.current = utterance;
+    setSpeaking(true);
+    synth.speak(utterance);
+  }
+
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={speaking}
+        className={cn(
+          "rounded-full px-2.5 py-1 text-[10px] font-medium ring-1 transition",
+          speaking
+            ? "bg-ink text-white ring-ink"
+            : "bg-paper text-muted ring-line hover:text-ink",
+        )}
+      >
+        {speaking ? t("ui.listen.stop") : t("ui.listen.button")}
+      </button>
+      {notice ? (
+        <span role="status" className="text-[10px] leading-4 text-muted">
+          {notice}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function HomeView({
   reading,
   onNavigate,
@@ -82,7 +221,56 @@ export function HomeView({
   isHome = true,
 }: Props) {
   const { t, language } = useT();
+  const [showStations, setShowStations] = useState(false);
   const styles = BAND_STYLES[reading.band.key];
+  const basisLine = readingBasisFor(reading);
+  const confidenceLine = confidenceFor(reading);
+  const completeness = completenessFor(reading);
+  const ventCue = ventilationCueFor(reading);
+  const forecastPoints = forecastPointsFor(reading);
+  const forecastStep = Math.max(1, Math.ceil(forecastPoints.length / 8));
+  const forecastBars = forecastPoints
+    .filter((_, index) => index % forecastStep === 0)
+    .slice(0, 8);
+  const maxForecastAqi = Math.max(
+    100,
+    ...forecastBars.map((point) => point.aqi),
+  );
+  const forecastWindow = bestForecastWindow(reading);
+  const forecastFetched = istClock(reading.forecast?.fetchedAt);
+  const history = useReadingHistory(reading);
+  useEffect(() => {
+    recordReading(reading);
+  }, [reading]);
+  const historyDays = useMemo(() => {
+    const keyFormatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const dayFormatter = new Intl.DateTimeFormat(localeTag(language), {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+    });
+    const current = new Date();
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(current.getTime() - (6 - index) * 86_400_000);
+      const key = keyFormatter.format(date);
+      const dayEntries = history.filter(
+        (item) => keyFormatter.format(new Date(item.at)) === key,
+      );
+      const latest = dayEntries.length
+        ? dayEntries[dayEntries.length - 1]
+        : null;
+      return { key, label: dayFormatter.format(date), latest };
+    });
+  }, [history, language]);
+  const historyMax = Math.max(
+    50,
+    ...historyDays.map((day) => day.latest?.aqi ?? 0),
+  );
+  const hasHistory = historyDays.some((day) => day.latest);
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -97,6 +285,14 @@ export function HomeView({
         minute: "2-digit",
       })
     : null;
+  const briefSpeech = brief
+    ? speechText([
+        brief.directive,
+        brief.why,
+        `${t("ui.brief.mustGoLabel")} ${brief.mustGoOut}`,
+        ...brief.doNow.slice(0, 3),
+      ])
+    : "";
 
   return (
     <div className="space-y-6">
@@ -154,7 +350,7 @@ export function HomeView({
                   styles.ring,
                 )}
               >
-                {reading.band.label}
+                {reading.band.label} · {reading.band.min}–{reading.band.max}
               </span>
             </div>
 
@@ -166,6 +362,12 @@ export function HomeView({
                   {t("ui.hero.aqiFrom", { basis: reading.basis })}
                 </span>
               ) : null}
+            </p>
+
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              {t("ui.band.official", {
+                text: t(`band.desc.${reading.band.key}`),
+              })}
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
@@ -273,9 +475,23 @@ export function HomeView({
               {reading.usAqiBasis ? ` · ${reading.usAqiBasis}` : ""}
             </span>
           ) : null}
-          {reading.aqiRange ? (
+          {reading.aqiRange && reading.stations?.length ? (
+            <button
+              type="button"
+              onClick={() => setShowStations((open) => !open)}
+              aria-expanded={showStations}
+              aria-controls="stations-behind-median"
+              title={t("ui.stations.pillTitle")}
+              className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm underline decoration-dotted underline-offset-2 transition-colors hover:bg-white/80"
+            >
+              {reading.source.type === "approximate"
+                ? t("ui.hero.monitors")
+                : t("ui.hero.stations")}{" "}
+              {reading.aqiRange.min}–{reading.aqiRange.max}
+            </button>
+          ) : reading.aqiRange ? (
             <span
-              title="Lowest and highest AQI among official stations in this city"
+              title={t("ui.stations.pillTitle")}
               className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm"
             >
               {reading.source.type === "approximate"
@@ -311,6 +527,28 @@ export function HomeView({
           )}
         </div>
 
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-muted">
+          <span>
+            {basisLine.text}
+            {basisLine.time
+              ? ` · ${t("ui.basis.readAt", { time: basisLine.time })}`
+              : ""}
+          </span>
+          <span aria-hidden="true">·</span>
+          <a
+            href={basisLine.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {basisLine.link} ↗
+          </a>
+        </p>
+
+        <p className="mt-1 text-[11px] leading-5 text-muted">
+          {confidenceLine}
+        </p>
+
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (
             <div
@@ -330,8 +568,229 @@ export function HomeView({
             </div>
           ))}
         </div>
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted">
+          <span className="font-medium text-ink">
+            {t("ui.complete.title")}:
+          </span>
+          {completeness.map((item) => (
+            <span
+              key={item.label}
+              className={cn(
+                "rounded-full px-1.5 py-0.5 ring-1",
+                item.present
+                  ? "bg-white/55 ring-white/60"
+                  : "bg-amber-50/80 text-amber-800 ring-amber-200",
+              )}
+            >
+              {item.label} {item.present ? "✓" : t("ui.complete.missing")}
+            </span>
+          ))}
+        </div>
+
+        {showStations && reading.stations?.length ? (
+          <div
+            id="stations-behind-median"
+            className="mt-4 rounded-2xl bg-white/70 p-3 ring-1 ring-white/70 backdrop-blur-sm"
+          >
+            <div className="text-[11px] font-medium text-ink">
+              {t(
+                reading.source.type === "approximate"
+                  ? "ui.stations.titleMonitors"
+                  : "ui.stations.titleStations",
+              )}
+            </div>
+            <p className="mt-0.5 text-[10px] leading-4 text-muted">
+              {t("ui.stations.note")}
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {reading.stations.map((station) => (
+                <li
+                  key={station.name}
+                  className="flex items-start justify-between gap-3 rounded-xl bg-white/65 px-2.5 py-1.5 ring-1 ring-white/60"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-[11px] font-medium text-ink">
+                      {station.name}
+                    </div>
+                    <div className="text-[10px] leading-4 text-muted">
+                      {t("ui.city.kmAway", { km: station.distanceKm })} ·{" "}
+                      {station.ageMinutes < 60
+                        ? t("time.minAgo", { n: station.ageMinutes })
+                        : t("time.hoursAgo", {
+                            n: Math.round(station.ageMinutes / 60),
+                          })}{" "}
+                      ·{" "}
+                      {t(
+                        reading.source.type === "approximate"
+                          ? "ui.stations.kindNearby"
+                          : "ui.stations.kindOfficial",
+                      )}
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="tabular text-[12px] font-semibold text-ink">
+                      {station.aqi}
+                    </div>
+                    <div className="text-[10px] text-muted">
+                      {bandLabel(language, bandFor(station.aqi).key)}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         </div>
       </section>
+
+      <div
+        className={cn(
+          "animate-rise rounded-2xl border px-4 py-3",
+          ventCue.open
+            ? "border-emerald-200 bg-emerald-50/80"
+            : "border-line/80 bg-card",
+        )}
+      >
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <WindIcon
+            className={cn(
+              "h-4 w-4",
+              ventCue.open ? "text-emerald-700" : "text-muted",
+            )}
+          />
+          {ventCue.title}
+        </div>
+        <p className="mt-1 text-[11px] leading-5 text-muted">
+          {ventCue.detail}
+        </p>
+      </div>
+
+      {forecastBars.length >= 3 ? (
+        <SectionCard
+          icon={<SparkIcon className="h-4 w-4" />}
+          title={t("ui.forecast.title")}
+          subtitle={`${t("ui.forecast.sub")}${
+            forecastFetched
+              ? ` · ${t("ui.forecast.updated", { time: forecastFetched })}`
+              : ""
+          }`}
+          delay={25}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-ink ring-1 ring-line">
+              {t("ui.forecast.badge")}
+            </span>
+            {forecastWindow ? (
+              <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] text-muted ring-1 ring-line">
+                {t("ui.forecast.best", {
+                  start: forecastWindow.start,
+                  end: forecastWindow.end,
+                  aqi: forecastWindow.avgAqi,
+                })}
+              </span>
+            ) : null}
+          </div>
+          <div className="mt-3 flex items-end gap-1.5 sm:gap-2">
+            {forecastBars.map((point) => {
+              const pointStyle = BAND_STYLES[point.band];
+              const heightPct = Math.max(
+                10,
+                Math.round((point.aqi / maxForecastAqi) * 100),
+              );
+              return (
+                <div
+                  key={point.iso}
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                >
+                  <span className="tabular text-[10px] font-semibold text-ink">
+                    {point.aqi}
+                  </span>
+                  <div
+                    className="flex h-24 w-full items-end overflow-hidden rounded-md bg-paper ring-1 ring-line"
+                    title={`${point.time} · AQI ${point.aqi}`}
+                  >
+                    <div
+                      className={cn("w-full rounded-md", pointStyle.dot)}
+                      style={{ height: `${heightPct}%` }}
+                    />
+                  </div>
+                  <span className="text-[9px] text-muted">{point.time}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] leading-5 text-muted">
+            {t("ui.forecast.note")}
+          </p>
+        </SectionCard>
+      ) : null}
+
+      {hasHistory ? (
+        <SectionCard
+          icon={<SparkIcon className="h-4 w-4" />}
+          title={t("ui.history.title")}
+          subtitle={t("ui.history.sub")}
+          delay={30}
+        >
+          <div
+            className="flex items-end gap-2"
+            role="img"
+            aria-label={t("ui.history.aria")}
+          >
+            {historyDays.map((day) => {
+              const entry = day.latest;
+              const pointStyle = entry ? BAND_STYLES[entry.band] : null;
+              const heightPct = entry
+                ? Math.max(12, Math.round((entry.aqi / historyMax) * 100))
+                : 0;
+              const sourceLabel = entry
+                ? t(
+                    entry.source === "ground"
+                      ? "ui.hero.ground"
+                      : entry.source === "approximate"
+                        ? "ui.hero.approx"
+                        : "ui.hero.model",
+                  )
+                : t("ui.history.gap");
+              return (
+                <div
+                  key={day.key}
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                  title={`${day.label} · ${
+                    entry ? `AQI ${entry.aqi}` : t("ui.history.gap")
+                  }${entry ? ` · ${sourceLabel}` : ""}`}
+                >
+                  <span className="tabular text-[10px] font-semibold text-ink">
+                    {entry ? entry.aqi : "–"}
+                  </span>
+                  <div className="flex h-20 w-full items-end overflow-hidden rounded-md bg-paper ring-1 ring-line">
+                    {entry && pointStyle ? (
+                      <div
+                        className={cn("w-full rounded-md", pointStyle.dot)}
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    ) : (
+                      <div className="h-full w-full border-b border-dashed border-line" />
+                    )}
+                  </div>
+                  <span className="text-[9px] text-muted">{day.label}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] leading-4 text-muted">
+            <span className="max-w-[70%]">{t("ui.history.note")}</span>
+            <button
+              type="button"
+              onClick={() => clearHistory(historyKeyFor(reading))}
+              className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
+            >
+              {t("ui.history.clear")}
+            </button>
+          </div>
+        </SectionCard>
+      ) : null}
 
       {reading.source.type === "model" && reading.nearby?.length ? (
         <SectionCard
@@ -415,15 +874,18 @@ export function HomeView({
                 ? t("ui.brief.updated", { time: briefTime })
                 : null}
             </span>
-            {onRefreshBrief ? (
-              <button
-                type="button"
-                onClick={onRefreshBrief}
-                className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
-              >
-                {t("ui.brief.refresh")}
-              </button>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              <ListenButton text={briefSpeech} />
+              {onRefreshBrief ? (
+                <button
+                  type="button"
+                  onClick={onRefreshBrief}
+                  className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
+                >
+                  {t("ui.brief.refresh")}
+                </button>
+              ) : null}
+            </div>
           </div>
         </SectionCard>
       ) : (
@@ -445,9 +907,12 @@ export function HomeView({
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11px] text-muted">
-            {t("ui.guideline.disclaimer")}
-          </p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
+            <p className="text-[11px] text-muted">
+              {t("ui.guideline.disclaimer")}
+            </p>
+            <ListenButton text={speechText(reading.guidelines.slice(0, 3))} />
+          </div>
         </SectionCard>
       )}
 
@@ -605,7 +1070,7 @@ export function HomeView({
             <SparkIcon className="h-4 w-4" />
             {t("ui.section.impact")}
           </div>
-          <span className="text-[10px] text-teal-100/60">
+          <span className="text-[10px] text-teal-100/85">
             {reading.area} · AQI {reading.aqi}
           </span>
         </div>
@@ -637,7 +1102,7 @@ export function HomeView({
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] leading-5 text-teal-100/70">
+        <p className="mt-3 text-[11px] leading-5 text-teal-100/85">
           {reading.impact.title}. {reading.impact.note}
         </p>
 

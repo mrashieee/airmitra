@@ -1,8 +1,13 @@
 import { BANDS, bandFor, comfortWindows } from "@/lib/air/naqi";
 import { bandLabel, localeTag, optionLabel, t } from "@/lib/i18n";
-import { istDayIndex, periodFor, type DayPeriod } from "@/lib/time";
+import { istClock, istDayIndex, periodFor, type DayPeriod } from "@/lib/time";
 import type { Band, BandKey } from "@/lib/air/naqi";
-import type { AirReading, NearbyStation } from "@/lib/air/types";
+import type {
+  AirForecast,
+  AirReading,
+  ForecastPoint,
+  NearbyStation,
+} from "@/lib/air/types";
 import type { FamilyMember, Profile } from "./profile";
 import type { StateEntry } from "./states";
 
@@ -24,7 +29,13 @@ export type Reading = {
     station: string;
     distanceKm: number;
     updated: string;
+    /** ISO timestamp of the underlying station/model reading, when known. */
+    observedAt?: string;
   };
+  /** True when the source did not report PM2.5 or PM10. */
+  missingPm: boolean;
+  /** Optional CAMS model forecast for planning; not used in the headline. */
+  forecast?: AirForecast;
   cached?: boolean;
   stale?: boolean;
   degraded?: boolean;
@@ -60,8 +71,21 @@ function hash(input: string): number {
   return h;
 }
 
-function guidelinesFor(key: BandKey, language: string): string[] {
+function guidelinesFor(
+  key: BandKey,
+  language: string,
+  missingPm = false,
+): string[] {
   const { best, avoid } = comfortWindows(key);
+
+  // Without PM2.5/PM10 the headline is built on other pollutants only. Do not
+  // show the good-band "open up and go out" copy for an incomplete reading.
+  if (missingPm && (key === "good" || key === "satisfactory")) {
+    return [
+      t(language, "r.guide.noPm.0"),
+      t(language, "r.guide.noPm.1"),
+    ];
+  }
 
   if (key === "severe" || key === "veryPoor") {
     return [
@@ -326,6 +350,231 @@ function relativeTime(iso: string, language: string): string {
   });
 }
 
+export const CPCB_NAQI_URL = "https://airquality.cpcb.gov.in/";
+export const CAMS_DOCS_URL = "https://open-meteo.com/en/docs/air-quality-api";
+
+/**
+ * Plain-language explanation of how the headline number was produced, with
+ * the reading clock and the primary source link. Deterministic and derived
+ * only from fields already on the reading.
+ */
+export function readingBasisFor(reading: Reading): {
+  text: string;
+  time: string | null;
+  link: string;
+  href: string;
+} {
+  const language = reading.language;
+  const time = istClock(reading.source.observedAt);
+  const stationCount = reading.stations?.length ?? 0;
+
+  if (reading.source.type === "model") {
+    return {
+      text: t(language, "ui.basis.model"),
+      time,
+      link: t(language, "ui.basis.camsLink"),
+      href: CAMS_DOCS_URL,
+    };
+  }
+
+  if (reading.source.type === "approximate") {
+    return {
+      text:
+        stationCount > 1
+          ? t(language, "ui.basis.medianMonitors", { n: stationCount })
+          : t(language, "ui.basis.nearestMonitor", {
+              km: reading.source.distanceKm,
+            }),
+      time,
+      link: t(language, "ui.basis.cpcbLink"),
+      href: CPCB_NAQI_URL,
+    };
+  }
+
+  return {
+    text:
+      stationCount > 1
+        ? t(language, "ui.basis.medianStations", { n: stationCount })
+        : t(language, "ui.basis.singleStation"),
+    time,
+    link: t(language, "ui.basis.cpcbLink"),
+    href: CPCB_NAQI_URL,
+  };
+}
+
+export const KEY_POLLUTANTS = ["PM2.5", "PM10", "NO₂", "O₃"] as const;
+
+/** Reported / not reported state for the four key pollutants. */
+export function completenessFor(
+  reading: Reading,
+): { label: string; present: boolean }[] {
+  const reported = new Set(reading.pollutants.map((p) => p.label));
+  return KEY_POLLUTANTS.map((label) => ({
+    label,
+    present: reported.has(label),
+  }));
+}
+
+/**
+ * How well the headline is corroborated, using only existing station count,
+ * range and model-proximity fields. No invented confidence score.
+ */
+export function confidenceFor(reading: Reading): string {
+  const language = reading.language;
+  const count = reading.stations?.length ?? 0;
+
+  if (reading.source.type === "model") {
+    const nearest = reading.nearby?.[0]?.distanceKm ?? reading.nearestStationKm;
+    if (typeof nearest === "number" && Number.isFinite(nearest)) {
+      return t(language, "ui.conf.modelNearby", {
+        km: Math.round(nearest),
+      });
+    }
+    return t(language, "ui.conf.modelOnly");
+  }
+
+  if (count > 1 && reading.aqiRange) {
+    return t(
+      language,
+      reading.source.type === "approximate"
+        ? "ui.conf.corroboratedMonitors"
+        : "ui.conf.corroboratedStations",
+      {
+        n: count,
+        min: reading.aqiRange.min,
+        max: reading.aqiRange.max,
+      },
+    );
+  }
+
+  return t(
+    language,
+    reading.source.type === "approximate"
+      ? "ui.conf.singleMonitorNear"
+      : "ui.conf.singleMonitor",
+  );
+}
+
+export type VentilationWindow = {
+  start: string;
+  end: string;
+  avgAqi: number;
+};
+
+/** Forecast points still relevant now, capped at the next 24 hours. */
+export function forecastPointsFor(
+  reading: Reading,
+  now: Date = new Date(),
+): ForecastPoint[] {
+  const points = reading.forecast?.points ?? [];
+  const cutoff = now.getTime() - 60 * 60 * 1000;
+  return points.filter((p) => Date.parse(p.iso) >= cutoff).slice(0, 24);
+}
+
+const DAY_START_HOUR = 6;
+const DAY_END_START_HOUR = 19;
+
+/**
+ * Lowest 3-hour modelled window in the next 24 h, preferring a daytime window
+ * (06:00–22:00 local). Returns null without a usable forecast.
+ */
+export function bestForecastWindow(
+  reading: Reading,
+  now: Date = new Date(),
+): VentilationWindow | null {
+  const points = forecastPointsFor(reading, now);
+  if (points.length < 3) return null;
+
+  const contiguous = (a: ForecastPoint, b: ForecastPoint) =>
+    Date.parse(b.iso) - Date.parse(a.iso) <= 90 * 60 * 1000;
+
+  const pick = (daytimeOnly: boolean): { i: number; avg: number } | null => {
+    let best: { i: number; avg: number } | null = null;
+    for (let i = 0; i + 2 < points.length; i += 1) {
+      const chunk = points.slice(i, i + 3);
+      if (!contiguous(chunk[0], chunk[1]) || !contiguous(chunk[1], chunk[2])) {
+        continue;
+      }
+      const startHour = Number(chunk[0].time.slice(0, 2));
+      if (
+        daytimeOnly &&
+        (startHour < DAY_START_HOUR || startHour > DAY_END_START_HOUR)
+      ) {
+        continue;
+      }
+      const avg = chunk.reduce((sum, p) => sum + p.aqi, 0) / 3;
+      if (!best || avg < best.avg) best = { i, avg };
+    }
+    return best;
+  };
+
+  const best = pick(true) ?? pick(false);
+  if (!best) return null;
+
+  const last = points[best.i + 2];
+  const endHour = (Number(last.time.slice(0, 2)) + 1) % 24;
+  return {
+    start: points[best.i].time,
+    end: `${String(endHour).padStart(2, "0")}:00`,
+    avgAqi: Math.round(best.avg),
+  };
+}
+
+export type VentilationCue = {
+  open: boolean;
+  title: string;
+  detail: string;
+};
+
+/**
+ * Deterministic window cue from current outdoor AQI, weather and the optional
+ * model forecast. Never claims indoor measurements or health guarantees.
+ */
+export function ventilationCueFor(
+  reading: Reading,
+  now: Date = new Date(),
+): VentilationCue {
+  const language = reading.language;
+  const weatherBad =
+    reading.weather.rain ||
+    ["rain", "drizzle", "thunder", "snow"].includes(reading.weather.condition) ||
+    (reading.weather.windKph ?? 0) >= 35;
+
+  if (weatherBad) {
+    return {
+      open: false,
+      title: t(language, "ui.vent.closedTitle"),
+      detail: t(language, "ui.vent.weatherDetail"),
+    };
+  }
+
+  if (reading.aqi <= 100) {
+    return {
+      open: true,
+      title: t(language, "ui.vent.openTitle"),
+      detail: t(language, "ui.vent.openDetail"),
+    };
+  }
+
+  const window = bestForecastWindow(reading, now);
+  if (window && window.avgAqi <= 100) {
+    return {
+      open: false,
+      title: t(language, "ui.vent.closedTitle"),
+      detail: t(language, "ui.vent.windowDetail", {
+        start: window.start,
+        end: window.end,
+      }),
+    };
+  }
+
+  return {
+    open: false,
+    title: t(language, "ui.vent.closedTitle"),
+    detail: t(language, "ui.vent.staleDetail"),
+  };
+}
+
 export function readingFromAir(
   state: StateEntry,
   air: AirReading,
@@ -339,6 +588,9 @@ export function readingFromAir(
   const high = air.aqi > 150;
   const windows = comfortWindows(band.key);
   const period = periodFor(now);
+  const missingPm = !air.pollutants.some(
+    (p) => p.key === "pm25" || p.key === "pm10",
+  );
   const hasChild = (profile?.family ?? []).some(
     (member) => Number.parseInt(member.ageBand, 10) <= 12,
   );
@@ -362,6 +614,7 @@ export function readingFromAir(
       station: air.source.station,
       distanceKm: air.source.distanceKm,
       updated: updatedLabel ?? relativeTime(air.source.updatedAt, language),
+      observedAt: air.source.updatedAt,
     },
     cached: air.cached,
     stale: air.stale,
@@ -373,6 +626,8 @@ export function readingFromAir(
     nearby: air.nearby,
     stations: air.stations,
     aqiRange: air.aqiRange,
+    missingPm,
+    forecast: air.forecast,
     windows,
     period,
     periodLabel: t(language, `ui.period.${period}`),
@@ -382,7 +637,7 @@ export function readingFromAir(
       minute: "2-digit",
     }),
     demo,
-    guidelines: guidelinesFor(air.band, language),
+    guidelines: guidelinesFor(air.band, language, missingPm),
     family: familyFor(air.aqi, air.band, profile, language),
     mustGoOut: mustGoOutFor(profile, language),
     doNow: doNowFor(state, profile, language, period, windows),

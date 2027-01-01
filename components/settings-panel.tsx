@@ -1,7 +1,11 @@
 "use client";
 
 import type { Profile } from "@/lib/profile";
-import { LANGUAGES as LANGUAGE_OPTIONS } from "@/lib/i18n";
+import {
+  LANGUAGES as LANGUAGE_OPTIONS,
+  reviewKeyFor,
+  TRANSLATION_FEEDBACK_URL,
+} from "@/lib/i18n";
 import { useT } from "./language-provider";
 import { cn } from "@/lib/ui";
 import {
@@ -35,6 +39,9 @@ export function SettingsPanel({
   onEdit: () => void;
 }) {
   const { t } = useT();
+  const selectedLanguage =
+    LANGUAGE_OPTIONS.find((entry) => entry.name === language) ??
+    LANGUAGE_OPTIONS[0];
   const motion = useMotionPreference();
   const systemReduced = useSystemReducedMotion();
   const darkReader = useDarkReaderDetected();
@@ -51,27 +58,50 @@ export function SettingsPanel({
         {t("ui.settings.guided")}
       </button>
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">
+        <h2 className="text-sm font-semibold text-ink">
           {t("ui.settings.language")}
-        </h3>
+        </h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.languageHint")}
         </p>
         <select
+          aria-label={t("ui.settings.language")}
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
           className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm outline-none"
         >
           {LANGUAGE_OPTIONS.map((l) => (
             <option key={l.code} value={l.name}>
-              {l.native} · {l.name}
+              {l.native} · {l.name} — {t(reviewKeyFor(l.name))}
             </option>
           ))}
         </select>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+          <span
+            className={cn(
+              "rounded-full px-2 py-0.5 text-[10px] font-medium ring-1",
+              selectedLanguage.review === "reviewed"
+                ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                : selectedLanguage.review === "source"
+                  ? "bg-teal-50 text-teal-700 ring-teal-200"
+                  : "bg-amber-50 text-amber-800 ring-amber-200",
+            )}
+          >
+            {t(reviewKeyFor(selectedLanguage.name))}
+          </span>
+          <a
+            href={TRANSLATION_FEEDBACK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {t("lang.fix")} ↗
+          </a>
+        </div>
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.textSize")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.textSize")}</h2>
         <button
           type="button"
           onClick={() => setLargeText(!largeText)}
@@ -98,7 +128,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.appearance")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.appearance")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.appearanceHint")}
         </p>
@@ -126,7 +156,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.animations")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.animations")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.animationsHint")}
         </p>
@@ -166,7 +196,7 @@ export function SettingsPanel({
       </section>
 
       <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
-        <h3 className="text-sm font-semibold text-ink">{t("ui.settings.data")}</h3>
+        <h2 className="text-sm font-semibold text-ink">{t("ui.settings.data")}</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           {t("ui.settings.dataHint")}
         </p>
@@ -174,6 +204,47 @@ export function SettingsPanel({
           <WindIcon className="h-3.5 w-3.5" />
           {t("ui.settings.noAccounts")}
         </div>
+      </section>
+
+      <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
+        <h2 className="text-sm font-semibold text-ink">
+          {t("ui.about.standardsTitle")}
+        </h2>
+        <p className="mt-1 text-xs leading-5 text-muted">
+          {t("ui.about.standardsBody")}
+        </p>
+        <p className="mt-2 text-[11px] leading-5 text-muted">
+          {t("ui.about.standardsNote")}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-3 text-[11px]">
+          <a
+            href="https://airquality.cpcb.gov.in/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            CPCB ↗
+          </a>
+          <a
+            href="https://www.who.int/publications/i/item/9789240034228"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            WHO 2021 ↗
+          </a>
+        </div>
+      </section>
+
+      <section className="rounded-2xl bg-card p-4 ring-1 ring-black/5">
+        <h2 className="text-sm font-semibold text-ink">
+          {t("ui.about.privacyTitle")}
+        </h2>
+        <ul className="mt-2 space-y-1.5 text-xs leading-5 text-muted">
+          <li>· {t("ui.about.privacy1")}</li>
+          <li>· {t("ui.about.privacy2")}</li>
+          <li>· {t("ui.about.privacy3")}</li>
+        </ul>
       </section>
     </div>
   );
