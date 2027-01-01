@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/mrashieee/airmitra/compare/v1.3.0...v1.4.0) (2027-01-01)
+
+
+### Features
+
+* adopt agile workflow, agent roster and refreshed branding ([#39](https://github.com/mrashieee/airmitra/issues/39)) ([dc76cf4](https://github.com/mrashieee/airmitra/commit/dc76cf483c739ee40482708160985d60dcf1f3a0))
+
 ## [1.3.0](https://github.com/mrashieee/airmitra/compare/v1.2.0...v1.3.0) (2027-01-01)
 
 
