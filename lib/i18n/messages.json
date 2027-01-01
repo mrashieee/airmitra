@@ -601,7 +601,8 @@
     "ui.stations.split": "Reporting now: {list}",
     "ui.onboarding.whySource": "With two or more monitors, the headline is their median, with the range shown. Every reading labels its source — ground monitor, nearest monitors, or CAMS model estimate — and how fresh it is.",
     "ui.share.weekRange": "7-day watch: best {best} · worst {worst}",
-    "ui.share.weekCompare": "This week avg {avg} vs last week {prev}"
+    "ui.share.weekCompare": "This week avg {avg} vs last week {prev}",
+    "ui.grap.check": "Check today's GRAP stage at CAQM"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1205,7 +1206,8 @@
     "ui.stations.split": "अभी रिपोर्ट कर रहे हैं: {list}",
     "ui.onboarding.whySource": "दो या अधिक मॉनिटर होने पर मुख्य आंकड़ा उनका माध्यक होता है, साथ में रेंज दिखाई जाती है। हर रीडिंग में उसका स्रोत — ग्राउंड मॉनिटर, निकटतम मॉनिटर, या CAMS मॉडल अनुमान — और ताज़गी दिखाई जाती है।",
     "ui.share.weekRange": "7-दिन की नज़र: सर्वोत्तम {best} · सबसे खराब {worst}",
-    "ui.share.weekCompare": "इस सप्ताह का औसत {avg}, पिछले सप्ताह {prev}"
+    "ui.share.weekCompare": "इस सप्ताह का औसत {avg}, पिछले सप्ताह {prev}",
+    "ui.grap.check": "आज का GRAP चरण CAQM पर देखें"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1809,7 +1811,8 @@
     "ui.stations.split": "ഇപ്പോൾ റിപ്പോർട്ട് ചെയ്യുന്നത്: {list}",
     "ui.onboarding.whySource": "രണ്ടോ അതിലധികമോ മോണിറ്ററുകൾ ഉള്ളപ്പോൾ പ്രധാന സംഖ്യ അവയുടെ മീഡിയനാണ്, ഒപ്പം ശ്രേണിയും കാണിക്കും. ഓരോ വായനയിലും അതിന്റെ സ്രോതസ്സ് — ഗ്രൗണ്ട് മോണിറ്റർ, അടുത്തുള്ള മോണിറ്ററുകൾ, അല്ലെങ്കിൽ CAMS മോഡൽ എസ്റ്റിമേറ്റ് — പുതുമയും കാണിക്കും.",
     "ui.share.weekRange": "7-ദിവസ നിരീക്ഷണം: മികച്ചത് {best} · മോശം {worst}",
-    "ui.share.weekCompare": "ഈ ആഴ്ച ശരാശരി {avg}, കഴിഞ്ഞ ആഴ്ച {prev}"
+    "ui.share.weekCompare": "ഈ ആഴ്ച ശരാശരി {avg}, കഴിഞ്ഞ ആഴ്ച {prev}",
+    "ui.grap.check": "ഇന്നത്തെ GRAP ഘട്ടം CAQM-ൽ പരിശോധിക്കുക"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2413,7 +2416,8 @@
     "ui.stations.split": "இப்போது தெரிவிப்பவை: {list}",
     "ui.onboarding.whySource": "இரண்டு அல்லது மேற்பட்ட கண்காணிப்பாளர்கள் இருக்கும்போது தலைப்பு எண் அவற்றின் இடைநிலையாகும், வரம்பும் காட்டப்படும். ஒவ்வொரு வாசிப்பும் அதன் மூலத்தை — தரை கண்காணிப்பாளர், அருகிலுள்ள கண்காணிப்பாளர்கள், அல்லது CAMS மாதிரி மதிப்பீடு — மற்றும் புதுமையையும் காட்டும்.",
     "ui.share.weekRange": "7-நாள் கண்காணிப்பு: சிறந்தது {best} · மோசமானது {worst}",
-    "ui.share.weekCompare": "இந்த வார சராசரி {avg}, கடந்த வாரம் {prev}"
+    "ui.share.weekCompare": "இந்த வார சராசரி {avg}, கடந்த வாரம் {prev}",
+    "ui.grap.check": "இன்றைய GRAP நிலையை CAQM-இல் சரிபார்க்கவும்"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -3017,7 +3021,8 @@
     "ui.stations.split": "ఇప్పుడు నివేదిస్తున్నవి: {list}",
     "ui.onboarding.whySource": "రెండు లేదా అంతకంటే ఎక్కువ మానిటర్లు ఉన్నప్పుడు ప్రధాన సంఖ్య వాటి మధ్యగతం, శ్రేణితో చూపబడుతుంది. ప్రతి రీడింగ్ దాని మూలాన్ని — గ్రౌండ్ మానిటర్, సమీప మానిటర్లు, లేదా CAMS మాదిరి అంచనా — మరియు తాజాదనాన్ని చూపుతుంది.",
     "ui.share.weekRange": "7-రోజుల పర్యవేక్షణ: ఉత్తమం {best} · చెడ్డది {worst}",
-    "ui.share.weekCompare": "ఈ వారం సగటు {avg}, గత వారం {prev}"
+    "ui.share.weekCompare": "ఈ వారం సగటు {avg}, గత వారం {prev}",
+    "ui.grap.check": "నేటి GRAP దశను CAQMలో తనిఖీ చేయండి"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3621,7 +3626,8 @@
     "ui.stations.split": "ಈಗ ವರದಿ ಮಾಡುತ್ತಿರುವುದು: {list}",
     "ui.onboarding.whySource": "ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಮಾನಿಟರ್ಗಳಿದ್ದಾಗ ಮುಖ್ಯ ಸಂಖ್ಯೆ ಅವುಗಳ ಮಧ್ಯಮವಾಗಿದ್ದು, ವ್ಯಾಪ್ತಿಯನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿ ಓದು ಅದರ ಮೂಲವನ್ನು — ನೆಲದ ಮಾನಿಟರ್, ಹತ್ತಿರದ ಮಾನಿಟರ್ಗಳು, ಅಥವಾ CAMS ಮಾದರಿ ಅಂದಾಜು — ಮತ್ತು ತಾಜಾತನವನ್ನು ತೋರಿಸುತ್ತದೆ.",
     "ui.share.weekRange": "7-ದಿನದ ವೀಕ್ಷಣೆ: ಉತ್ತಮ {best} · ಕೆಟ್ಟದ್ದು {worst}",
-    "ui.share.weekCompare": "ಈ ವಾರದ ಸರಾಸರಿ {avg}, ಕಳೆದ ವಾರ {prev}"
+    "ui.share.weekCompare": "ಈ ವಾರದ ಸರಾಸರಿ {avg}, ಕಳೆದ ವಾರ {prev}",
+    "ui.grap.check": "ಇಂದಿನ GRAP ಹಂತವನ್ನು CAQM ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4225,7 +4231,8 @@
     "ui.stations.split": "आता अहवाल देत आहेत: {list}",
     "ui.onboarding.whySource": "दोन किंवा अधिक मॉनिटर असल्यास मुख्य अंक त्यांचा मध्यक असतो, श्रेणीसह दाखवला जातो. प्रत्येक रीडिंगमध्ये त्याचा स्रोत — ग्राउंड मॉनिटर, जवळचे मॉनिटर, किंवा CAMS मॉडेल अंदाज — आणि ताजेपणा दाखवला जातो.",
     "ui.share.weekRange": "7-दिवसांचे निरीक्षण: सर्वोत्तम {best} · सर्वात वाईट {worst}",
-    "ui.share.weekCompare": "या आठवड्याची सरासरी {avg}, मागील आठवडा {prev}"
+    "ui.share.weekCompare": "या आठवड्याची सरासरी {avg}, मागील आठवडा {prev}",
+    "ui.grap.check": "आजचा GRAP टप्पा CAQM वर तपासा"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4829,7 +4836,8 @@
     "ui.stations.split": "এখন রিপোর্ট করছে: {list}",
     "ui.onboarding.whySource": "দুই বা তার বেশি মনিটর থাকলে প্রধান সংখ্যা তাদের মধ্যক, সীমাসহ দেখানো হয়। প্রতিটি রিডিংয়ে তার উৎস — গ্রাউন্ড মনিটর, নিকটতম মনিটর, বা CAMS মডেল অনুমান — এবং সতেজতা দেখানো হয়।",
     "ui.share.weekRange": "7 দিনের নজর: সেরা {best} · সবচেয়ে খারাপ {worst}",
-    "ui.share.weekCompare": "এই সপ্তাহের গড় {avg}, গত সপ্তাহ {prev}"
+    "ui.share.weekCompare": "এই সপ্তাহের গড় {avg}, গত সপ্তাহ {prev}",
+    "ui.grap.check": "আজকের GRAP পর্যায় CAQM-এ দেখুন"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5433,7 +5441,8 @@
     "ui.stations.split": "હમણાં રિપોર્ટ કરે છે: {list}",
     "ui.onboarding.whySource": "બે કે વધુ મોનિટર હોય ત્યારે મુખ્ય આંકડો તેમનો મધ્યક હોય છે, શ્રેણી સાથે બતાવવામાં આવે છે. દરેક રીડિંગમાં તેનો સ્રોત — ગ્રાઉન્ડ મોનિટર, નજીકના મોનિટર, અથવા CAMS મોડેલ અંદાજ — અને તાજગી બતાવવામાં આવે છે.",
     "ui.share.weekRange": "7-દિવસનું નિરીક્ષણ: શ્રેષ્ઠ {best} · સૌથી ખરાબ {worst}",
-    "ui.share.weekCompare": "આ અઠવાડિયાની સરેરાશ {avg}, ગયો અઠવાડિયો {prev}"
+    "ui.share.weekCompare": "આ અઠવાડિયાની સરેરાશ {avg}, ગયો અઠવાડિયો {prev}",
+    "ui.grap.check": "આજનો GRAP તબક્કો CAQM પર તપાસો"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -6037,7 +6046,8 @@
     "ui.stations.split": "ਹੁਣ ਰਿਪੋਰਟ ਕਰ ਰਹੇ ਹਨ: {list}",
     "ui.onboarding.whySource": "ਦੋ ਜਾਂ ਵੱਧ ਮਾਨੀਟਰ ਹੋਣ 'ਤੇ ਮੁੱਖ ਅੰਕ ਉਨ੍ਹਾਂ ਦਾ ਮੱਧਕ ਹੁੰਦਾ ਹੈ, ਰੇਂਜ ਨਾਲ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ। ਹਰ ਰੀਡਿੰਗ ਵਿੱਚ ਇਸਦਾ ਸਰੋਤ — ਗ੍ਰਾਊਂਡ ਮਾਨੀਟਰ, ਨਜ਼ਦੀਕੀ ਮਾਨੀਟਰ, ਜਾਂ CAMS ਮਾਡਲ ਅਨੁਮਾਨ — ਅਤੇ ਤਾਜ਼ਗੀ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ।",
     "ui.share.weekRange": "7-ਦਿਨਾਂ ਦੀ ਨਜ਼ਰ: ਵਧੀਆ {best} · ਸਭ ਤੋਂ ਮਾੜਾ {worst}",
-    "ui.share.weekCompare": "ਇਸ ਹਫ਼ਤੇ ਦੀ ਔਸਤ {avg}, ਪਿਛਲਾ ਹਫ਼ਤਾ {prev}"
+    "ui.share.weekCompare": "ਇਸ ਹਫ਼ਤੇ ਦੀ ਔਸਤ {avg}, ਪਿਛਲਾ ਹਫ਼ਤਾ {prev}",
+    "ui.grap.check": "ਅੱਜ ਦਾ GRAP ਪੜਾਅ CAQM 'ਤੇ ਵੇਖੋ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6641,7 +6651,8 @@
     "ui.stations.split": "ବର୍ତ୍ତମାନ ରିପୋର୍ଟ କରୁଛନ୍ତି: {list}",
     "ui.onboarding.whySource": "ଦୁଇ କିମ୍ବା ଅଧିକ ମନିଟର ଥିଲେ ମୁଖ୍ୟ ସଂଖ୍ୟା ସେମାନଙ୍କ ମଧ୍ୟମାନ, ପରିସର ସହିତ ଦେଖାଯାଏ। ପ୍ରତ୍ୟେକ ରିଡିଂରେ ତାହାର ଉତ୍ସ — ଭୂମି ମନିଟର, ନିକଟତମ ମନିଟର, କିମ୍ବା CAMS ମଡେଲ୍ ଅନୁମାନ — ଏବଂ ତାଜାପଣ ଦେଖାଯାଏ।",
     "ui.share.weekRange": "7-ଦିନ ଦେଖାଣି: ସର୍ବୋତ୍ତମ {best} · ସର୍ବାଧିକ ଖରାପ {worst}",
-    "ui.share.weekCompare": "ଏହି ସପ୍ତାହ ହାରାହାରି {avg}, ଗତ ସପ୍ତାହ {prev}"
+    "ui.share.weekCompare": "ଏହି ସପ୍ତାହ ହାରାହାରି {avg}, ଗତ ସପ୍ତାହ {prev}",
+    "ui.grap.check": "ଆଜିର GRAP ପର୍ଯ୍ୟାୟ CAQMରେ ଯାଞ୍ଚ କରନ୍ତୁ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -7245,7 +7256,8 @@
     "ui.stations.split": "ابھی رپورٹ کر رہے ہیں: {list}",
     "ui.onboarding.whySource": "دو یا زیادہ مانیٹرز ہونے پر اہم عدد ان کا وسطانیہ ہوتا ہے، رینج کے ساتھ دکھایا جاتا ہے۔ ہر ریڈنگ میں اس کا ذریعہ — گراؤنڈ مانیٹر، قریبی مانیٹرز، یا CAMS ماڈل تخمینہ — اور تازگی دکھائی جاتی ہے۔",
     "ui.share.weekRange": "7 دن کی نظر: بہترین {best} · بدترین {worst}",
-    "ui.share.weekCompare": "اس ہفتے کی اوسط {avg}، پچھلا ہفتہ {prev}"
+    "ui.share.weekCompare": "اس ہفتے کی اوسط {avg}، پچھلا ہفتہ {prev}",
+    "ui.grap.check": "آج کا GRAP مرحلہ CAQM پر دیکھیں"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7849,6 +7861,7 @@
     "ui.stations.split": "এতিয়া ৰিপৰ্ট কৰি আছে: {list}",
     "ui.onboarding.whySource": "দুটা বা অধিক মনিটৰ থাকিলে মুখ্য সংখ্যা সিহঁতৰ মধ্যক, পৰিসৰসহ দেখুওৱা হয়। প্ৰতিটো ৰিডিঙত ইয়াৰ উৎস — ভূমি মনিটৰ, নিকটতম মনিটৰ, বা CAMS মডেল অনুমান — আৰু সতেজতা দেখুওৱা হয়।",
     "ui.share.weekRange": "7-দিনীয়া নিৰীক্ষণ: শ্ৰেষ্ঠ {best} · সৰ্ববেয়া {worst}",
-    "ui.share.weekCompare": "এই সপ্তাহৰ গড় {avg}, যোৱা সপ্তাহ {prev}"
+    "ui.share.weekCompare": "এই সপ্তাহৰ গড় {avg}, যোৱা সপ্তাহ {prev}",
+    "ui.grap.check": "আজিৰ GRAP পৰ্যায় CAQMত চাওক"
   }
 }

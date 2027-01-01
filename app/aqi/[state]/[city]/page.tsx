@@ -623,6 +623,18 @@ export default async function CityPage({ params, searchParams }: Params) {
                 })
               : t(language, "ui.city.measured")}{" "}
           {t(language, "ui.city.notMedical")}{" "}
+          {state.code === "DL" ? (
+            <>
+              <a
+                href="https://caqm.nic.in/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+              >
+                {t(language, "ui.grap.check")} ↗
+              </a>{" "}
+            </>
+          ) : null}
           {languageInfo.native} · {t(language, reviewKeyFor(language))} ·{" "}
           <a
             href={TRANSLATION_FEEDBACK_URL}
