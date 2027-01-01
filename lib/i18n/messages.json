@@ -598,7 +598,9 @@
     "ui.pollutant.modeled": "Model estimate",
     "ui.pollutant.breakpointNote": "CPCB NAQI breakpoints use 24-hour average concentrations; an hourly value is not a 24-hour average.",
     "ui.pollutant.close": "Close",
-    "ui.stations.split": "Reporting now: {list}"
+    "ui.stations.split": "Reporting now: {list}",
+    "ui.share.weekRange": "7-day watch: best {best} · worst {worst}",
+    "ui.share.weekCompare": "This week avg {avg} vs last week {prev}"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1199,7 +1201,9 @@
     "ui.pollutant.modeled": "मॉडल अनुमान",
     "ui.pollutant.breakpointNote": "CPCB NAQI ब्रेकपॉइंट 24-घंटे की औसत सांद्रता पर आधारित हैं; घंटेवार मान 24-घंटे का औसत नहीं है।",
     "ui.pollutant.close": "बंद करें",
-    "ui.stations.split": "अभी रिपोर्ट कर रहे हैं: {list}"
+    "ui.stations.split": "अभी रिपोर्ट कर रहे हैं: {list}",
+    "ui.share.weekRange": "7-दिन की नज़र: सर्वोत्तम {best} · सबसे खराब {worst}",
+    "ui.share.weekCompare": "इस सप्ताह का औसत {avg}, पिछले सप्ताह {prev}"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1800,7 +1804,9 @@
     "ui.pollutant.modeled": "മോഡൽ എസ്റ്റിമേറ്റ്",
     "ui.pollutant.breakpointNote": "CPCB NAQI ബ്രേക്ക്പോയിന്റുകൾ 24-മണിക്കൂർ ശരാശരി സാന്ദ്രതയെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്; മണിക്കൂർ മൂല്യം 24-മണിക്കൂർ ശരാശരിയല്ല.",
     "ui.pollutant.close": "അടയ്ക്കുക",
-    "ui.stations.split": "ഇപ്പോൾ റിപ്പോർട്ട് ചെയ്യുന്നത്: {list}"
+    "ui.stations.split": "ഇപ്പോൾ റിപ്പോർട്ട് ചെയ്യുന്നത്: {list}",
+    "ui.share.weekRange": "7-ദിവസ നിരീക്ഷണം: മികച്ചത് {best} · മോശം {worst}",
+    "ui.share.weekCompare": "ഈ ആഴ്ച ശരാശരി {avg}, കഴിഞ്ഞ ആഴ്ച {prev}"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2401,7 +2407,9 @@
     "ui.pollutant.modeled": "மாதிரி மதிப்பீடு",
     "ui.pollutant.breakpointNote": "CPCB NAQI பிரேக்பாயின்ட்கள் 24-மணி நேர சராசரி செறிவை அடிப்படையாகக் கொண்டவை; மணிநேர மதிப்பு 24-மணி சராசரி அல்ல.",
     "ui.pollutant.close": "மூடு",
-    "ui.stations.split": "இப்போது தெரிவிப்பவை: {list}"
+    "ui.stations.split": "இப்போது தெரிவிப்பவை: {list}",
+    "ui.share.weekRange": "7-நாள் கண்காணிப்பு: சிறந்தது {best} · மோசமானது {worst}",
+    "ui.share.weekCompare": "இந்த வார சராசரி {avg}, கடந்த வாரம் {prev}"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -3002,7 +3010,9 @@
     "ui.pollutant.modeled": "మాదిరి అంచనా",
     "ui.pollutant.breakpointNote": "CPCB NAQI బ్రేక్‌పాయింట్లు 24-గంటల సగటు సాంద్రత ఆధారంగా ఉంటాయి; గంటవారీ విలువ 24-గంటల సగటు కాదు.",
     "ui.pollutant.close": "మూసివేయండి",
-    "ui.stations.split": "ఇప్పుడు నివేదిస్తున్నవి: {list}"
+    "ui.stations.split": "ఇప్పుడు నివేదిస్తున్నవి: {list}",
+    "ui.share.weekRange": "7-రోజుల పర్యవేక్షణ: ఉత్తమం {best} · చెడ్డది {worst}",
+    "ui.share.weekCompare": "ఈ వారం సగటు {avg}, గత వారం {prev}"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3603,7 +3613,9 @@
     "ui.pollutant.modeled": "ಮಾದರಿ ಅಂದಾಜು",
     "ui.pollutant.breakpointNote": "CPCB NAQI ಬ್ರೇಕ್ಪಾಯಿಂಟ್‌ಗಳು 24-ಗಂಟೆ ಸರಾಸರಿ ಸಾಂದ್ರತೆಯನ್ನು ಆಧರಿಸಿವೆ; ಗಂಟೆವಾರು ಮೌಲ್ಯ 24-ಗಂಟೆ ಸರಾಸರಿಯಲ್ಲ.",
     "ui.pollutant.close": "ಮುಚ್ಚಿ",
-    "ui.stations.split": "ಈಗ ವರದಿ ಮಾಡುತ್ತಿರುವುದು: {list}"
+    "ui.stations.split": "ಈಗ ವರದಿ ಮಾಡುತ್ತಿರುವುದು: {list}",
+    "ui.share.weekRange": "7-ದಿನದ ವೀಕ್ಷಣೆ: ಉತ್ತಮ {best} · ಕೆಟ್ಟದ್ದು {worst}",
+    "ui.share.weekCompare": "ಈ ವಾರದ ಸರಾಸರಿ {avg}, ಕಳೆದ ವಾರ {prev}"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4204,7 +4216,9 @@
     "ui.pollutant.modeled": "मॉडेल अंदाज",
     "ui.pollutant.breakpointNote": "CPCB NAQI ब्रेकपॉइंट 24-तासांच्या सरासरी एकाग्रतेवर आधारित आहेत; तासावार मूल्य 24-तासांची सरासरी नाही.",
     "ui.pollutant.close": "बंद करा",
-    "ui.stations.split": "आता अहवाल देत आहेत: {list}"
+    "ui.stations.split": "आता अहवाल देत आहेत: {list}",
+    "ui.share.weekRange": "7-दिवसांचे निरीक्षण: सर्वोत्तम {best} · सर्वात वाईट {worst}",
+    "ui.share.weekCompare": "या आठवड्याची सरासरी {avg}, मागील आठवडा {prev}"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4805,7 +4819,9 @@
     "ui.pollutant.modeled": "মডেল অনুমান",
     "ui.pollutant.breakpointNote": "CPCB NAQI ব্রেকপয়েন্ট 24-ঘণ্টার গড় ঘনত্বের ভিত্তিতে; ঘণ্টাভিত্তিক মান 24-ঘণ্টার গড় নয়।",
     "ui.pollutant.close": "বন্ধ করুন",
-    "ui.stations.split": "এখন রিপোর্ট করছে: {list}"
+    "ui.stations.split": "এখন রিপোর্ট করছে: {list}",
+    "ui.share.weekRange": "7 দিনের নজর: সেরা {best} · সবচেয়ে খারাপ {worst}",
+    "ui.share.weekCompare": "এই সপ্তাহের গড় {avg}, গত সপ্তাহ {prev}"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5406,7 +5422,9 @@
     "ui.pollutant.modeled": "મોડેલ અંદાજ",
     "ui.pollutant.breakpointNote": "CPCB NAQI બ્રેકપોઇન્ટ 24-કલાકની સરેરાશ સાંદ્રતા પર આધારિત છે; કલાકવાર મૂલ્ય 24-કલાકની સરેરાશ નથી.",
     "ui.pollutant.close": "બંધ કરો",
-    "ui.stations.split": "હમણાં રિપોર્ટ કરે છે: {list}"
+    "ui.stations.split": "હમણાં રિપોર્ટ કરે છે: {list}",
+    "ui.share.weekRange": "7-દિવસનું નિરીક્ષણ: શ્રેષ્ઠ {best} · સૌથી ખરાબ {worst}",
+    "ui.share.weekCompare": "આ અઠવાડિયાની સરેરાશ {avg}, ગયો અઠવાડિયો {prev}"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -6007,7 +6025,9 @@
     "ui.pollutant.modeled": "ਮਾਡਲ ਅਨੁਮਾਨ",
     "ui.pollutant.breakpointNote": "CPCB NAQI ਬ੍ਰੇਕਪੁਆਇੰਟ 24-ਘੰਟਿਆਂ ਦੀ ਔਸਤ ਸੰਘਣਤਾ 'ਤੇ ਆਧਾਰਿਤ ਹਨ; ਘੰਟੇਵਾਰ ਮੁੱਲ 24-ਘੰਟਿਆਂ ਦੀ ਔਸਤ ਨਹੀਂ।",
     "ui.pollutant.close": "ਬੰਦ ਕਰੋ",
-    "ui.stations.split": "ਹੁਣ ਰਿਪੋਰਟ ਕਰ ਰਹੇ ਹਨ: {list}"
+    "ui.stations.split": "ਹੁਣ ਰਿਪੋਰਟ ਕਰ ਰਹੇ ਹਨ: {list}",
+    "ui.share.weekRange": "7-ਦਿਨਾਂ ਦੀ ਨਜ਼ਰ: ਵਧੀਆ {best} · ਸਭ ਤੋਂ ਮਾੜਾ {worst}",
+    "ui.share.weekCompare": "ਇਸ ਹਫ਼ਤੇ ਦੀ ਔਸਤ {avg}, ਪਿਛਲਾ ਹਫ਼ਤਾ {prev}"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6608,7 +6628,9 @@
     "ui.pollutant.modeled": "ମଡେଲ୍ ଅନୁମାନ",
     "ui.pollutant.breakpointNote": "CPCB NAQI ବ୍ରେକପଏଣ୍ଟ 24-ଘଣ୍ଟା ହାରାହାରି ଘନତା ଉପରେ ଆଧାରିତ; ଘଣ୍ଟାଭିତ୍ତିକ ମୂଲ୍ୟ 24-ଘଣ୍ଟା ହାରାହାରି ନୁହେଁ।",
     "ui.pollutant.close": "ବନ୍ଦ କରନ୍ତୁ",
-    "ui.stations.split": "ବର୍ତ୍ତମାନ ରିପୋର୍ଟ କରୁଛନ୍ତି: {list}"
+    "ui.stations.split": "ବର୍ତ୍ତମାନ ରିପୋର୍ଟ କରୁଛନ୍ତି: {list}",
+    "ui.share.weekRange": "7-ଦିନ ଦେଖାଣି: ସର୍ବୋତ୍ତମ {best} · ସର୍ବାଧିକ ଖରାପ {worst}",
+    "ui.share.weekCompare": "ଏହି ସପ୍ତାହ ହାରାହାରି {avg}, ଗତ ସପ୍ତାହ {prev}"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -7209,7 +7231,9 @@
     "ui.pollutant.modeled": "ماڈل تخمینہ",
     "ui.pollutant.breakpointNote": "CPCB NAQI بریک پوائنٹس 24 گھنٹے کی اوسط کثافت پر مبنی ہیں؛ گھنٹہ وار قدر 24 گھنٹے کی اوسط نہیں۔",
     "ui.pollutant.close": "بند کریں",
-    "ui.stations.split": "ابھی رپورٹ کر رہے ہیں: {list}"
+    "ui.stations.split": "ابھی رپورٹ کر رہے ہیں: {list}",
+    "ui.share.weekRange": "7 دن کی نظر: بہترین {best} · بدترین {worst}",
+    "ui.share.weekCompare": "اس ہفتے کی اوسط {avg}، پچھلا ہفتہ {prev}"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7810,6 +7834,8 @@
     "ui.pollutant.modeled": "মডেল অনুমান",
     "ui.pollutant.breakpointNote": "CPCB NAQI ব্ৰেকপইণ্টসমূহ 24-ঘণ্টাৰ গড় ঘনত্বৰ ওপৰত ভিত্তি কৰি; ঘণ্টাভিত্তিক মান 24-ঘণ্টাৰ গড় নহয়।",
     "ui.pollutant.close": "বন্ধ কৰক",
-    "ui.stations.split": "এতিয়া ৰিপৰ্ট কৰি আছে: {list}"
+    "ui.stations.split": "এতিয়া ৰিপৰ্ট কৰি আছে: {list}",
+    "ui.share.weekRange": "7-দিনীয়া নিৰীক্ষণ: শ্ৰেষ্ঠ {best} · সৰ্ববেয়া {worst}",
+    "ui.share.weekCompare": "এই সপ্তাহৰ গড় {avg}, যোৱা সপ্তাহ {prev}"
   }
 }

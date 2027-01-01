@@ -5,10 +5,32 @@ import { BAND_STYLES, cn } from "@/lib/ui";
 import { slugify } from "@/lib/slug";
 import { shortStationName } from "@/lib/format";
 import { useT } from "./language-provider";
-import { stationLabel } from "@/lib/i18n";
+import { localeTag, stationLabel } from "@/lib/i18n";
+import { useReadingHistory, weeklySummary } from "@/lib/history";
+
+function useWeekLine(reading: Reading): string | null {
+  const { t, language } = useT();
+  const history = useReadingHistory(reading);
+  const summary = weeklySummary(history);
+  if (!summary) return null;
+  const fmt = (d: Date) =>
+    new Intl.DateTimeFormat(localeTag(language), {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      day: "numeric",
+    }).format(d);
+  const range = t("ui.share.weekRange", {
+    best: `${fmt(summary.best.date)} ${summary.best.aqi}`,
+    worst: `${fmt(summary.worst.date)} ${summary.worst.aqi}`,
+  });
+  return summary.prevAvg !== null
+    ? `${range} · ${t("ui.share.weekCompare", { avg: summary.avg, prev: summary.prevAvg })}`
+    : range;
+}
 
 export function ShareCardPreview({ reading }: { reading: Reading }) {
   const { t, language } = useT();
+  const weekLine = useWeekLine(reading);
   const styles = BAND_STYLES[reading.band.key];
   return (
     <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 shadow-sm">
@@ -58,6 +80,10 @@ export function ShareCardPreview({ reading }: { reading: Reading }) {
           </p>
         ) : null}
 
+        {weekLine ? (
+          <p className="mt-2 text-[10px] leading-4 text-muted">{weekLine}</p>
+        ) : null}
+
         <div className="mt-3 flex items-center justify-between text-[10px] text-muted">
           <span>
             {reading.source.type === "ground"
@@ -86,6 +112,7 @@ export function ShareCardPreview({ reading }: { reading: Reading }) {
 
 export function StoryPreview({ reading }: { reading: Reading }) {
   const { t } = useT();
+  const weekLine = useWeekLine(reading);
   const styles = BAND_STYLES[reading.band.key];
   const date = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
@@ -222,6 +249,9 @@ export function StoryPreview({ reading }: { reading: Reading }) {
                 )
                 .join(" · ")}
             </div>
+          ) : null}
+          {weekLine ? (
+            <div className="mt-1 text-[7px] leading-4 text-teal-100/85">{weekLine}</div>
           ) : null}
           <div className="mt-1 border-t border-white/15 pt-2">
             <div className="text-[9px] font-medium">
