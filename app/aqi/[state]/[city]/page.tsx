@@ -290,7 +290,7 @@ export default async function CityPage({ params, searchParams }: Params) {
               ) : null}
               {reading.aqiRange ? (
                 <span
-                  title="Lowest and highest AQI among official stations in this city"
+                  title={t(language, "ui.stations.pillTitle")}
                   className="rounded-full bg-white/55 px-2 py-0.5 ring-1 ring-white/60 backdrop-blur-sm"
                 >
                   {reading.source.type === "approximate"
@@ -467,7 +467,8 @@ export default async function CityPage({ params, searchParams }: Params) {
             <p className="mt-1 text-xs leading-5 text-muted">
               {reading.source.type === "approximate"
                 ? t(language, "ui.city.noLocalMonitor", { city: city.name })
-                : t(language, "ui.city.headlineMedian")}
+                : t(language, "ui.city.headlineMedian")}{" "}
+              {t(language, "ui.stations.note")}
             </p>
             <div className="mt-3 space-y-2">
               {reading.stations.map((station) => (

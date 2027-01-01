@@ -533,7 +533,13 @@
     "ui.complete.title": "Source reports",
     "ui.complete.missing": "not reported",
     "r.guide.noPm.0": "PM2.5 and PM10 are not reported by this source, so this reading is incomplete.",
-    "r.guide.noPm.1": "Check the station's full reading before opening windows or planning time outdoors."
+    "r.guide.noPm.1": "Check the station's full reading before opening windows or planning time outdoors.",
+    "ui.stations.pillTitle": "Show the stations behind this range",
+    "ui.stations.titleStations": "Stations behind this median",
+    "ui.stations.titleMonitors": "Monitors behind this median",
+    "ui.stations.note": "Not your exact address — each monitor measures its own site.",
+    "ui.stations.kindOfficial": "official monitor",
+    "ui.stations.kindNearby": "nearby monitor"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1069,7 +1075,13 @@
     "ui.complete.title": "स्रोत ने बताया",
     "ui.complete.missing": "नहीं बताया गया",
     "r.guide.noPm.0": "इस स्रोत ने PM2.5 और PM10 नहीं बताए हैं, इसलिए यह रीडिंग अधूरी है।",
-    "r.guide.noPm.1": "खिड़कियाँ खोलने या बाहर समय बिताने की योजना से पहले स्टेशन की पूरी रीडिंग देखें।"
+    "r.guide.noPm.1": "खिड़कियाँ खोलने या बाहर समय बिताने की योजना से पहले स्टेशन की पूरी रीडिंग देखें।",
+    "ui.stations.pillTitle": "इस रेंज के पीछे के स्टेशन देखें",
+    "ui.stations.titleStations": "इस माध्यक के पीछे के स्टेशन",
+    "ui.stations.titleMonitors": "इस माध्यक के पीछे के मॉनिटर",
+    "ui.stations.note": "आपका सटीक पता नहीं — हर मॉनिटर अपनी जगह मापता है।",
+    "ui.stations.kindOfficial": "आधिकारिक मॉनिटर",
+    "ui.stations.kindNearby": "निकटतम मॉनिटर"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1605,7 +1617,13 @@
     "ui.complete.title": "സ്രോതസ്സ് റിപ്പോർട്ട് ചെയ്തത്",
     "ui.complete.missing": "റിപ്പോർട്ട് ചെയ്തിട്ടില്ല",
     "r.guide.noPm.0": "ഈ സ്രോതസ്സ് PM2.5, PM10 റിപ്പോർട്ട് ചെയ്തിട്ടില്ല, അതിനാൽ ഈ വായന അപൂർണ്ണമാണ്.",
-    "r.guide.noPm.1": "ജനലുകൾ തുറക്കുകയോ പുറത്ത് സമയം ചെലവഴിക്കാൻ പ്ലാൻ ചെയ്യുകയോ ചെയ്യുന്നതിന് മുമ്പ് സ്റ്റേഷന്റെ പൂർണ്ണ വായന പരിശോധിക്കുക."
+    "r.guide.noPm.1": "ജനലുകൾ തുറക്കുകയോ പുറത്ത് സമയം ചെലവഴിക്കാൻ പ്ലാൻ ചെയ്യുകയോ ചെയ്യുന്നതിന് മുമ്പ് സ്റ്റേഷന്റെ പൂർണ്ണ വായന പരിശോധിക്കുക.",
+    "ui.stations.pillTitle": "ഈ ശ്രേണിക്ക് പിന്നിലെ സ്റ്റേഷനുകൾ കാണുക",
+    "ui.stations.titleStations": "ഈ മീഡിയന് പിന്നിലെ സ്റ്റേഷനുകൾ",
+    "ui.stations.titleMonitors": "ഈ മീഡിയന് പിന്നിലെ മോണിറ്ററുകൾ",
+    "ui.stations.note": "നിങ്ങളുടെ കൃത്യമായ വിലാസമല്ല — ഓരോ മോണിറ്ററും അതിന്റെ സ്ഥലം മാത്രമാണ് അളക്കുന്നത്.",
+    "ui.stations.kindOfficial": "ഔദ്യോഗിക മോണിറ്റർ",
+    "ui.stations.kindNearby": "അടുത്തുള്ള മോണിറ്റർ"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2141,7 +2159,13 @@
     "ui.complete.title": "மூலம் தெரிவித்தது",
     "ui.complete.missing": "தெரிவிக்கப்படவில்லை",
     "r.guide.noPm.0": "இந்த மூலம் PM2.5 மற்றும் PM10 தெரிவிக்கவில்லை, எனவே இந்த வாசிப்பு முழுமையடையாது.",
-    "r.guide.noPm.1": "ஜன்னல்களைத் திறக்கவோ வெளியில் நேரத்தைத் திட்டமிடவோ முன் நிலையத்தின் முழு வாசிப்பைச் சரிபார்க்கவும்."
+    "r.guide.noPm.1": "ஜன்னல்களைத் திறக்கவோ வெளியில் நேரத்தைத் திட்டமிடவோ முன் நிலையத்தின் முழு வாசிப்பைச் சரிபார்க்கவும்.",
+    "ui.stations.pillTitle": "இந்த வரம்புக்குப் பின்னால் உள்ள நிலையங்களைக் காட்டு",
+    "ui.stations.titleStations": "இந்த இடைநிலைக்குப் பின்னால் உள்ள நிலையங்கள்",
+    "ui.stations.titleMonitors": "இந்த இடைநிலைக்குப் பின்னால் உள்ள கண்காணிப்பாளர்கள்",
+    "ui.stations.note": "உங்கள் சரியான முகவரி அல்ல — ஒவ்வொரு கண்காணிப்பாளரும் அதன் இடத்தை மட்டுமே அளவிடுகிறது.",
+    "ui.stations.kindOfficial": "அதிகாரப்பூர்வ கண்காணிப்பாளர்",
+    "ui.stations.kindNearby": "அருகிலுள்ள கண்காணிப்பாளர்"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2677,7 +2701,13 @@
     "ui.complete.title": "మూలం తెలిపింది",
     "ui.complete.missing": "తెలపలేదు",
     "r.guide.noPm.0": "ఈ మూలం PM2.5 మరియు PM10 తెలపలేదు, కాబట్టి ఈ రీడింగ్ అసంపూర్ణం.",
-    "r.guide.noPm.1": "కిటికీలు తెరవడం లేదా బయట సమయం ప్లాన్ చేయడం ముందు స్టేషన్ పూర్తి రీడింగ్ చూడండి."
+    "r.guide.noPm.1": "కిటికీలు తెరవడం లేదా బయట సమయం ప్లాన్ చేయడం ముందు స్టేషన్ పూర్తి రీడింగ్ చూడండి.",
+    "ui.stations.pillTitle": "ఈ శ్రేణి వెనుక ఉన్న స్టేషన్లను చూపండి",
+    "ui.stations.titleStations": "ఈ మధ్యగతం వెనుక ఉన్న స్టేషన్లు",
+    "ui.stations.titleMonitors": "ఈ మధ్యగతం వెనుక ఉన్న మానిటర్లు",
+    "ui.stations.note": "ఇది మీ ఖచ్చితమైన చిరునామా కాదు — ప్రతి మానిటర్ తన ప్రదేశాన్ని మాత్రమే కొలుస్తుంది.",
+    "ui.stations.kindOfficial": "అధికారిక మానిటర్",
+    "ui.stations.kindNearby": "సమీప మానిటర్"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3213,7 +3243,13 @@
     "ui.complete.title": "ಮೂಲ ವರದಿ ಮಾಡಿದ್ದು",
     "ui.complete.missing": "ವರದಿ ಆಗಿಲ್ಲ",
     "r.guide.noPm.0": "ಈ ಮೂಲ PM2.5 ಮತ್ತು PM10 ವರದಿ ಮಾಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಓದು ಅಪೂರ್ಣವಾಗಿದೆ.",
-    "r.guide.noPm.1": "ಕಿಟಕಿ ತೆರೆಯುವ ಅಥವಾ ಹೊರಗೆ ಸಮಯ ಯೋಜಿಸುವ ಮೊದಲು ಕೇಂದ್ರದ ಪೂರ್ಣ ಓದನ್ನು ಪರಿಶೀಲಿಸಿ."
+    "r.guide.noPm.1": "ಕಿಟಕಿ ತೆರೆಯುವ ಅಥವಾ ಹೊರಗೆ ಸಮಯ ಯೋಜಿಸುವ ಮೊದಲು ಕೇಂದ್ರದ ಪೂರ್ಣ ಓದನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "ui.stations.pillTitle": "ಈ ಶ್ರೇಣಿಯ ಹಿಂದಿನ ಕೇಂದ್ರಗಳನ್ನು ತೋರಿಸಿ",
+    "ui.stations.titleStations": "ಈ ಮಧ್ಯಮದ ಹಿಂದಿನ ಕೇಂದ್ರಗಳು",
+    "ui.stations.titleMonitors": "ಈ ಮಧ್ಯಮದ ಹಿಂದಿನ ಮಾನಿಟರ್ಗಳು",
+    "ui.stations.note": "ಇದು ನಿಮ್ಮ ನಿಖರ ವಿಳಾಸವಲ್ಲ — ಪ್ರತಿ ಮಾನಿಟರ್ ತನ್ನ ಸ್ಥಳವನ್ನಷ್ಟೇ ಅಳೆಯುತ್ತದೆ.",
+    "ui.stations.kindOfficial": "ಅಧಿಕೃತ ಮಾನಿಟರ್",
+    "ui.stations.kindNearby": "ಹತ್ತಿರದ ಮಾನಿಟರ್"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -3749,7 +3785,13 @@
     "ui.complete.title": "स्रोताने सांगितले",
     "ui.complete.missing": "सांगितलेले नाही",
     "r.guide.noPm.0": "या स्रोताने PM2.5 आणि PM10 सांगितले नाहीत, त्यामुळे हे रीडिंग अपूर्ण आहे.",
-    "r.guide.noPm.1": "खिडक्या उघडण्यापूर्वी किंवा बाहेर वेळ ठरवण्यापूर्वी स्टेशनचे संपूर्ण रीडिंग तपासा."
+    "r.guide.noPm.1": "खिडक्या उघडण्यापूर्वी किंवा बाहेर वेळ ठरवण्यापूर्वी स्टेशनचे संपूर्ण रीडिंग तपासा.",
+    "ui.stations.pillTitle": "या श्रेणीमागील स्टेशन पहा",
+    "ui.stations.titleStations": "या मध्यकामागील स्टेशन",
+    "ui.stations.titleMonitors": "या मध्यकामागील मॉनिटर",
+    "ui.stations.note": "हे तुमचा नेमका पत्ता नाही — प्रत्येक मॉनिटर त्याच्या जागेचे मोजमाप करतो.",
+    "ui.stations.kindOfficial": "अधिकृत मॉनिटर",
+    "ui.stations.kindNearby": "जवळचा मॉनिटर"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4285,7 +4327,13 @@
     "ui.complete.title": "সূত্র জানিয়েছে",
     "ui.complete.missing": "জানানো হয়নি",
     "r.guide.noPm.0": "এই সূত্র PM2.5 ও PM10 জানায়নি, তাই এই রিডিং অসম্পূর্ণ।",
-    "r.guide.noPm.1": "জানালা খোলার বা বাইরে সময় কাটানোর পরিকল্পনার আগে স্টেশনের সম্পূর্ণ রিডিং দেখুন।"
+    "r.guide.noPm.1": "জানালা খোলার বা বাইরে সময় কাটানোর পরিকল্পনার আগে স্টেশনের সম্পূর্ণ রিডিং দেখুন।",
+    "ui.stations.pillTitle": "এই সীমার পেছনের স্টেশনগুলি দেখুন",
+    "ui.stations.titleStations": "এই মধ্যকের পেছনের স্টেশনগুলি",
+    "ui.stations.titleMonitors": "এই মধ্যকের পেছনের মনিটরগুলি",
+    "ui.stations.note": "এটি আপনার সঠিক ঠিকানা নয় — প্রতিটি মনিটর কেবল তার নিজের জায়গা মাপে।",
+    "ui.stations.kindOfficial": "সরকারি মনিটর",
+    "ui.stations.kindNearby": "নিকটতম মনিটর"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -4821,7 +4869,13 @@
     "ui.complete.title": "સ્રોતે જણાવ્યું",
     "ui.complete.missing": "જણાવ્યું નથી",
     "r.guide.noPm.0": "આ સ્રોતે PM2.5 અને PM10 જણાવ્યા નથી, તેથી આ રીડિંગ અધૂરું છે.",
-    "r.guide.noPm.1": "બારી ખોલતા કે બહાર સમય ગોઠવતા પહેલાં સ્ટેશનનું પૂરું રીડિંગ તપાસો."
+    "r.guide.noPm.1": "બારી ખોલતા કે બહાર સમય ગોઠવતા પહેલાં સ્ટેશનનું પૂરું રીડિંગ તપાસો.",
+    "ui.stations.pillTitle": "આ શ્રેણી પાછળના સ્ટેશનો બતાવો",
+    "ui.stations.titleStations": "આ મધ્યક પાછળના સ્ટેશનો",
+    "ui.stations.titleMonitors": "આ મધ્યક પાછળના મોનિટર",
+    "ui.stations.note": "આ તમારું ચોક્કસ સરનામું નથી — દરેક મોનિટર પોતાના સ્થળને જ માપે છે.",
+    "ui.stations.kindOfficial": "સત્તાવાર મોનિટર",
+    "ui.stations.kindNearby": "નજીકનું મોનિટર"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5357,7 +5411,13 @@
     "ui.complete.title": "ਸਰੋਤ ਨੇ ਦੱਸਿਆ",
     "ui.complete.missing": "ਨਹੀਂ ਦੱਸਿਆ",
     "r.guide.noPm.0": "ਇਸ ਸਰੋਤ ਨੇ PM2.5 ਅਤੇ PM10 ਨਹੀਂ ਦੱਸੇ, ਇਸ ਲਈ ਇਹ ਰੀਡਿੰਗ ਅਧੂਰੀ ਹੈ।",
-    "r.guide.noPm.1": "ਖਿੜਕੀਆਂ ਖੋਲ੍ਹਣ ਜਾਂ ਬਾਹਰ ਸਮਾਂ ਤੈਅ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਟੇਸ਼ਨ ਦੀ ਪੂਰੀ ਰੀਡਿੰਗ ਵੇਖੋ।"
+    "r.guide.noPm.1": "ਖਿੜਕੀਆਂ ਖੋਲ੍ਹਣ ਜਾਂ ਬਾਹਰ ਸਮਾਂ ਤੈਅ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਟੇਸ਼ਨ ਦੀ ਪੂਰੀ ਰੀਡਿੰਗ ਵੇਖੋ।",
+    "ui.stations.pillTitle": "ਇਸ ਰੇਂਜ ਪਿੱਛੇ ਦੇ ਸਟੇਸ਼ਨ ਵੇਖੋ",
+    "ui.stations.titleStations": "ਇਸ ਮੱਧਕ ਪਿੱਛੇ ਦੇ ਸਟੇਸ਼ਨ",
+    "ui.stations.titleMonitors": "ਇਸ ਮੱਧਕ ਪਿੱਛੇ ਦੇ ਮਾਨੀਟਰ",
+    "ui.stations.note": "ਇਹ ਤੁਹਾਡਾ ਸਹੀ ਪਤਾ ਨਹੀਂ — ਹਰ ਮਾਨੀਟਰ ਆਪਣੀ ਥਾਂ ਹੀ ਮਾਪਦਾ ਹੈ।",
+    "ui.stations.kindOfficial": "ਅਧਿਕਾਰਤ ਮਾਨੀਟਰ",
+    "ui.stations.kindNearby": "ਨਜ਼ਦੀਕੀ ਮਾਨੀਟਰ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -5893,7 +5953,13 @@
     "ui.complete.title": "ସ୍ରୋତ ଜଣାଇଛି",
     "ui.complete.missing": "ଜଣାଇନାହିଁ",
     "r.guide.noPm.0": "ଏହି ସ୍ରୋତ PM2.5 ଓ PM10 ଜଣାଇନାହିଁ, ତେଣୁ ଏହି ରିଡିଂ ଅସମ୍ପୂର୍ଣ୍ଣ।",
-    "r.guide.noPm.1": "ଝରକା ଖୋଲିବା କିମ୍ବା ବାହାରେ ସମୟ ଯୋଜନା କରିବା ପୂର୍ବରୁ ଷ୍ଟେସନର ସମ୍ପୂର୍ଣ୍ଣ ରିଡିଂ ଦେଖନ୍ତୁ।"
+    "r.guide.noPm.1": "ଝରକା ଖୋଲିବା କିମ୍ବା ବାହାରେ ସମୟ ଯୋଜନା କରିବା ପୂର୍ବରୁ ଷ୍ଟେସନର ସମ୍ପୂର୍ଣ୍ଣ ରିଡିଂ ଦେଖନ୍ତୁ।",
+    "ui.stations.pillTitle": "ଏହି ପରିସର ପଛରେ ଥିବା ଷ୍ଟେସନ ଦେଖନ୍ତୁ",
+    "ui.stations.titleStations": "ଏହି ମଧ୍ୟମାନ ପଛରେ ଥିବା ଷ୍ଟେସନ",
+    "ui.stations.titleMonitors": "ଏହି ମଧ୍ୟମାନ ପଛରେ ଥିବା ମନିଟର",
+    "ui.stations.note": "ଏହା ଆପଣଙ୍କର ସଠିକ୍ ଠିକଣା ନୁହେଁ — ପ୍ରତ୍ୟେକ ମନିଟର ନିଜ ସ୍ଥାନ ମାପେ।",
+    "ui.stations.kindOfficial": "ସରକାରୀ ମନିଟର",
+    "ui.stations.kindNearby": "ନିକଟତମ ମନିଟର"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -6429,7 +6495,13 @@
     "ui.complete.title": "ذرائع نے بتایا",
     "ui.complete.missing": "نہیں بتایا گیا",
     "r.guide.noPm.0": "اس ذریعے نے PM2.5 اور PM10 نہیں بتائے، اس لیے یہ ریڈنگ نامکمل ہے۔",
-    "r.guide.noPm.1": "کھڑکیاں کھولنے یا باہر وقت کا منصوبہ بنانے سے پہلے اسٹیشن کی مکمل ریڈنگ دیکھیں۔"
+    "r.guide.noPm.1": "کھڑکیاں کھولنے یا باہر وقت کا منصوبہ بنانے سے پہلے اسٹیشن کی مکمل ریڈنگ دیکھیں۔",
+    "ui.stations.pillTitle": "اس رینج کے پیچھے اسٹیشنز دیکھیں",
+    "ui.stations.titleStations": "اس وسطانیہ کے پیچھے اسٹیشنز",
+    "ui.stations.titleMonitors": "اس وسطانیہ کے پیچھے مانیٹرز",
+    "ui.stations.note": "یہ آپ کا درست پتہ نہیں — ہر مانیٹر صرف اپنی جگہ کی پیمائش کرتا ہے۔",
+    "ui.stations.kindOfficial": "سرکاری مانیٹر",
+    "ui.stations.kindNearby": "قریبی مانیٹر"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -6965,6 +7037,12 @@
     "ui.complete.title": "উৎসই জনাইছে",
     "ui.complete.missing": "জনোৱা নহয়",
     "r.guide.noPm.0": "এই উৎসই PM2.5 আৰু PM10 জনোৱা নাই, সেয়েহে এই ৰিডিং অসম্পূৰ্ণ।",
-    "r.guide.noPm.1": "খিৰিকী খোলাৰ বা বাহিৰত সময় যোজনা কৰাৰ আগতে ষ্টেচনৰ সম্পূৰ্ণ ৰিডিং চাওক।"
+    "r.guide.noPm.1": "খিৰিকী খোলাৰ বা বাহিৰত সময় যোজনা কৰাৰ আগতে ষ্টেচনৰ সম্পূৰ্ণ ৰিডিং চাওক।",
+    "ui.stations.pillTitle": "এই পৰিসৰৰ পিছত থকা ষ্টেচনসমূহ চাওক",
+    "ui.stations.titleStations": "এই মধ্যকৰ পিছত থকা ষ্টেচনসমূহ",
+    "ui.stations.titleMonitors": "এই মধ্যকৰ পিছত থকা মনিটৰসমূহ",
+    "ui.stations.note": "এইটো আপোনাৰ সঠিক ঠিকনা নহয় — প্ৰতিটো মনিটৰে কেৱল নিজৰ স্থান জোখে।",
+    "ui.stations.kindOfficial": "চৰকাৰী মনিটৰ",
+    "ui.stations.kindNearby": "নিকটতম মনিটৰ"
   }
 }
