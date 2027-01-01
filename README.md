@@ -63,7 +63,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   the GPS button. Switching current never overwrites home, and a badge always
   says which one is on screen.
 - **Where the data comes from** is always visible: station name, distance,
-  freshness, and a `ground monitor` / `model estimate` label.
+  freshness, a `ground monitor` / `model estimate` label, a plain-language
+  reading basis (median of N official stations, nearest live monitor, or CAMS
+  model estimate) with the reading time in IST and a link to CPCB NAQI, plus
+  the CPCB category range and its official descriptor.
 - **City pages** at `/aqi/<state>/<city>` with canonical metadata and a sitemap.
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
