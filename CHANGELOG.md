@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/mrashieee/airmitra/compare/v1.0.1...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* add 24-hour CAMS forecast strip and ventilation cue on Today ([#15](https://github.com/mrashieee/airmitra/issues/15)) ([593ae3c](https://github.com/mrashieee/airmitra/commit/593ae3cef3b55265abd039b5924ce51dfb7a2f07))
+* add reading confidence badge and pollutant completeness row ([#11](https://github.com/mrashieee/airmitra/issues/11)) ([1b74c02](https://github.com/mrashieee/airmitra/commit/1b74c0299193a5332323d84101173db0c6b273fb))
+* add root OpenGraph and Twitter metadata ([#5](https://github.com/mrashieee/airmitra/issues/5)) ([0822f67](https://github.com/mrashieee/airmitra/commit/0822f67bb0d4134694346c66e227e47777b93944))
+* open stations behind the median from the Today range pill ([#13](https://github.com/mrashieee/airmitra/issues/13)) ([b23a039](https://github.com/mrashieee/airmitra/commit/b23a039d469f178f28bc138cfe5548cbddfd61b0))
+* show reading basis and CPCB category band on headlines ([#7](https://github.com/mrashieee/airmitra/issues/7)) ([0f3de67](https://github.com/mrashieee/airmitra/commit/0f3de67e4700caf25b18678d08bd2b84c4639a6d))
+* show translation provenance in picker, onboarding and footer ([#17](https://github.com/mrashieee/airmitra/issues/17)) ([fa07f08](https://github.com/mrashieee/airmitra/commit/fa07f087a190618145b8c6929af99884bc9e72fb))
+
 ## 2026-11-28 — web release
 
 - **Home and current location are separate.** Home is saved in the profile and
