@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { slugify } from "@/lib/slug";
 import { mockReading, readingFromAir } from "@/lib/aqi";
@@ -133,8 +134,18 @@ function AppShellInner({
   onLanguageChange: (language: string) => void;
 }) {
   const { t, language, native, locale } = useT();
+  const searchParams = useSearchParams();
+  // PWA shortcuts and shared links can open a specific panel.
+  const requestedTab = searchParams.get("tab");
+  const initialTab: Tab =
+    requestedTab === "today" ||
+    requestedTab === "ask" ||
+    requestedTab === "cards" ||
+    requestedTab === "settings"
+      ? requestedTab
+      : "today";
   const [target, setTarget] = useState(profile.location);
-  const [tab, setTab] = useState<Tab>("today");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [largeText, setLargeText] = useState(profile.largeText);
   const [now, setNow] = useState(() => new Date());
   const [locating, setLocating] = useState(false);
