@@ -555,7 +555,11 @@
     "lang.source": "Source language",
     "lang.reviewed": "Reviewed by a person",
     "lang.machine": "Machine-assisted",
-    "lang.fix": "Suggest a correction"
+    "lang.fix": "Suggest a correction",
+    "a11y.primaryNav": "Primary navigation",
+    "a11y.mobileNav": "Mobile navigation",
+    "a11y.rail": "Share preview and advice",
+    "a11y.sidebar": "Location and sections"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1113,7 +1117,11 @@
     "lang.source": "स्रोत भाषा",
     "lang.reviewed": "किसी व्यक्ति द्वारा समीक्षित",
     "lang.machine": "मशीन-सहायता प्राप्त",
-    "lang.fix": "सुधार सुझाएँ"
+    "lang.fix": "सुधार सुझाएँ",
+    "a11y.primaryNav": "मुख्य नेविगेशन",
+    "a11y.mobileNav": "मोबाइल नेविगेशन",
+    "a11y.rail": "शेयर पूर्वावलोकन और सलाह",
+    "a11y.sidebar": "स्थान और अनुभाग"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1671,7 +1679,11 @@
     "lang.source": "സ്രോതസ്സ് ഭാഷ",
     "lang.reviewed": "ഒരു വ്യക്തി പരിശോധിച്ചത്",
     "lang.machine": "മെഷീൻ സഹായത്തോടെ",
-    "lang.fix": "തിരുത്തൽ നിർദ്ദേശിക്കുക"
+    "lang.fix": "തിരുത്തൽ നിർദ്ദേശിക്കുക",
+    "a11y.primaryNav": "പ്രധാന നാവിഗേഷൻ",
+    "a11y.mobileNav": "മൊബൈൽ നാവിഗേഷൻ",
+    "a11y.rail": "ഷെയർ പ്രിവ്യൂവും ഉപദേശവും",
+    "a11y.sidebar": "സ്ഥലവും വിഭാഗങ്ങളും"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2229,7 +2241,11 @@
     "lang.source": "மூல மொழி",
     "lang.reviewed": "ஒருவரால் சரிபார்க்கப்பட்டது",
     "lang.machine": "இயந்திர உதவியுடன்",
-    "lang.fix": "திருத்தத்தைப் பரிந்துரைக்கவும்"
+    "lang.fix": "திருத்தத்தைப் பரிந்துரைக்கவும்",
+    "a11y.primaryNav": "முதன்மை வழிசெலுத்தல்",
+    "a11y.mobileNav": "மொபைல் வழிசெலுத்தல்",
+    "a11y.rail": "பகிர்வு முன்னோட்டம் மற்றும் ஆலோசனை",
+    "a11y.sidebar": "இடம் மற்றும் பிரிவுகள்"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2787,7 +2803,11 @@
     "lang.source": "మూల భాష",
     "lang.reviewed": "ఒక వ్యక్తి సమీక్షించారు",
     "lang.machine": "యంత్ర సహాయంతో",
-    "lang.fix": "సవరణను సూచించండి"
+    "lang.fix": "సవరణను సూచించండి",
+    "a11y.primaryNav": "ప్రధాన నావిగేషన్",
+    "a11y.mobileNav": "మొబైల్ నావిగేషన్",
+    "a11y.rail": "షేర్ ప్రివ్యూ మరియు సలహా",
+    "a11y.sidebar": "ప్రదేశం మరియు విభాగాలు"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3345,7 +3365,11 @@
     "lang.source": "ಮೂಲ ಭಾಷೆ",
     "lang.reviewed": "ವ್ಯಕ್ತಿಯಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
     "lang.machine": "ಯಂತ್ರ ಸಹಾಯದೊಂದಿಗೆ",
-    "lang.fix": "ತಿದ್ದುಪಡಿ ಸೂಚಿಸಿ"
+    "lang.fix": "ತಿದ್ದುಪಡಿ ಸೂಚಿಸಿ",
+    "a11y.primaryNav": "ಪ್ರಮುಖ ನ್ಯಾವಿಗೇಶನ್",
+    "a11y.mobileNav": "ಮೊಬೈಲ್ ನ್ಯಾವಿಗೇಶನ್",
+    "a11y.rail": "ಶೇರ್ ಪೂರ್ವವೀಕ್ಷಣೆ ಮತ್ತು ಸಲಹೆ",
+    "a11y.sidebar": "ಸ್ಥಳ ಮತ್ತು ವಿಭಾಗಗಳು"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -3903,7 +3927,11 @@
     "lang.source": "स्रोत भाषा",
     "lang.reviewed": "व्यक्तीने तपासलेले",
     "lang.machine": "यंत्र-सहाय्यित",
-    "lang.fix": "दुरुस्ती सुचवा"
+    "lang.fix": "दुरुस्ती सुचवा",
+    "a11y.primaryNav": "मुख्य नेव्हिगेशन",
+    "a11y.mobileNav": "मोबाइल नेव्हिगेशन",
+    "a11y.rail": "शेअर पूर्वावलोकन आणि सल्ला",
+    "a11y.sidebar": "स्थान आणि विभाग"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4461,7 +4489,11 @@
     "lang.source": "মূল ভাষা",
     "lang.reviewed": "একজন ব্যক্তি দ্বারা পর্যালোচিত",
     "lang.machine": "মেশিন-সহায়ক",
-    "lang.fix": "সংশোধন প্রস্তাব করুন"
+    "lang.fix": "সংশোধন প্রস্তাব করুন",
+    "a11y.primaryNav": "প্রধান নেভিগেশন",
+    "a11y.mobileNav": "মোবাইল নেভিগেশন",
+    "a11y.rail": "শেয়ার প্রিভিউ ও পরামর্শ",
+    "a11y.sidebar": "স্থান ও বিভাগ"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5019,7 +5051,11 @@
     "lang.source": "મૂળ ભાષા",
     "lang.reviewed": "વ્યક્તિ દ્વારા સમીક્ષિત",
     "lang.machine": "મશીન-સહાયિત",
-    "lang.fix": "સુધારો સૂચવો"
+    "lang.fix": "સુધારો સૂચવો",
+    "a11y.primaryNav": "મુખ્ય નેવિગેશન",
+    "a11y.mobileNav": "મોબાઇલ નેવિગેશન",
+    "a11y.rail": "શેર પૂર્વાવલોકન અને સલાહ",
+    "a11y.sidebar": "સ્થાન અને વિભાગો"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5577,7 +5613,11 @@
     "lang.source": "ਮੂਲ ਭਾਸ਼ਾ",
     "lang.reviewed": "ਕਿਸੇ ਵਿਅਕਤੀ ਵੱਲੋਂ ਸਮੀਖਿਆ",
     "lang.machine": "ਮਸ਼ੀਨ-ਸਹਾਇਤਾ ਪ੍ਰਾਪਤ",
-    "lang.fix": "ਸੁਧਾਰ ਸੁਝਾਓ"
+    "lang.fix": "ਸੁਧਾਰ ਸੁਝਾਓ",
+    "a11y.primaryNav": "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ",
+    "a11y.mobileNav": "ਮੋਬਾਈਲ ਨੈਵੀਗੇਸ਼ਨ",
+    "a11y.rail": "ਸ਼ੇਅਰ ਝਲਕ ਅਤੇ ਸਲਾਹ",
+    "a11y.sidebar": "ਟਿਕਾਣਾ ਅਤੇ ਭਾਗ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6135,7 +6175,11 @@
     "lang.source": "ମୂଳ ଭାଷା",
     "lang.reviewed": "ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ଦ୍ୱାରା ସମୀକ୍ଷିତ",
     "lang.machine": "ମସିଣ-ସହାୟିତ",
-    "lang.fix": "ସଂଶୋଧନ ପ୍ରସ୍ତାବ ଦିଅନ୍ତୁ"
+    "lang.fix": "ସଂଶୋଧନ ପ୍ରସ୍ତାବ ଦିଅନ୍ତୁ",
+    "a11y.primaryNav": "ମୁଖ୍ୟ ନାଭିଗେସନ୍",
+    "a11y.mobileNav": "ମୋବାଇଲ୍ ନାଭିଗେସନ୍",
+    "a11y.rail": "ସେୟାର ପୂର୍ବାବଲୋକନ ଓ ପରାମର୍ଶ",
+    "a11y.sidebar": "ସ୍ଥାନ ଓ ବିଭାଗ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -6693,7 +6737,11 @@
     "lang.source": "ماخذ زبان",
     "lang.reviewed": "ایک فرد نے جائزہ لیا",
     "lang.machine": "مشین کی مدد سے",
-    "lang.fix": "تصحیح تجویز کریں"
+    "lang.fix": "تصحیح تجویز کریں",
+    "a11y.primaryNav": "بنیادی نیویگیشن",
+    "a11y.mobileNav": "موبائل نیویگیشن",
+    "a11y.rail": "شیئر پیش نظارہ اور مشورہ",
+    "a11y.sidebar": "مقام اور حصے"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7251,6 +7299,10 @@
     "lang.source": "মূল ভাষা",
     "lang.reviewed": "এজন ব্যক্তিয়ে পৰ্যালোচনা কৰিছে",
     "lang.machine": "মেচিন-সহায়ক",
-    "lang.fix": "সংশোধন প্ৰস্তাৱ কৰক"
+    "lang.fix": "সংশোধন প্ৰস্তাৱ কৰক",
+    "a11y.primaryNav": "মুখ্য নেভিগেশ্যন",
+    "a11y.mobileNav": "মোবাইল নেভিগেশ্যন",
+    "a11y.rail": "শেয়াৰ পূৰ্বদৃশ্য আৰু পৰামৰ্শ",
+    "a11y.sidebar": "স্থান আৰু বিভাগসমূহ"
   }
 }

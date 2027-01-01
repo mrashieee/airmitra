@@ -222,7 +222,7 @@ export function StoryPreview({ reading }: { reading: Reading }) {
             <div className="text-[9px] font-medium">
               {t("ui.story.check")}
             </div>
-            <div className="text-[7px] text-teal-100/60">
+            <div className="text-[7px] text-teal-100/85">
               airmitra-app.vercel.app/aqi/{slugify(reading.state.name)}/
               {slugify(reading.area)}
             </div>

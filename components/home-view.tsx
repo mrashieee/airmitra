@@ -829,7 +829,7 @@ export function HomeView({
             <SparkIcon className="h-4 w-4" />
             {t("ui.section.impact")}
           </div>
-          <span className="text-[10px] text-teal-100/60">
+          <span className="text-[10px] text-teal-100/85">
             {reading.area} · AQI {reading.aqi}
           </span>
         </div>
@@ -861,7 +861,7 @@ export function HomeView({
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] leading-5 text-teal-100/70">
+        <p className="mt-3 text-[11px] leading-5 text-teal-100/85">
           {reading.impact.title}. {reading.impact.note}
         </p>
 

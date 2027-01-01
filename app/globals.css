@@ -46,6 +46,11 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 body {
   background-color: var(--paper);
   background-image:
@@ -71,6 +76,7 @@ body {
 .dark .ring-white\/60 { --tw-ring-color: rgb(255 255 255 / 0.16); }
 .dark .bg-teal-50 { background-color: rgb(94 211 182 / 0.12); }
 .dark .text-teal-700 { color: #7fe6cb; }
+.dark .text-teal-800 { color: #7fe6cb; }
 .dark .text-teal-900 { color: #d9fff4; }
 .dark .ring-teal-100,
 .dark .ring-teal-200 { --tw-ring-color: rgb(94 211 182 / 0.26); }

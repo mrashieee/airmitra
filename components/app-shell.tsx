@@ -411,7 +411,10 @@ function AppShellInner({
   return (
     <div className="min-h-dvh bg-paper">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-line bg-[color:var(--sidebar)] px-5 py-6 backdrop-blur lg:flex">
+      <aside
+        aria-label={t("a11y.sidebar")}
+        className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-line bg-[color:var(--sidebar)] px-5 py-6 backdrop-blur lg:flex"
+      >
         <Brand />
         <LocationBar
           home={profile.location}
@@ -424,7 +427,10 @@ function AppShellInner({
           onLocate={useCurrentLocation}
         />
 
-        <nav className="mt-6 space-y-1">
+        <nav
+          aria-label={t("a11y.primaryNav")}
+          className="mt-6 space-y-1"
+        >
           {NAV.map((item) => (
             <button
               key={item.tab}
@@ -546,7 +552,10 @@ function AppShellInner({
           </main>
 
           {/* Right rail */}
-          <aside className="hidden w-80 shrink-0 space-y-4 xl:block">
+          <aside
+            aria-label={t("a11y.rail")}
+            className="hidden w-80 shrink-0 space-y-4 xl:block"
+          >
             <div>
               <div className="mb-2 flex items-center gap-2 px-1 text-[11px] font-medium text-muted">
                 <ShareIcon className="h-3.5 w-3.5" />
@@ -589,7 +598,10 @@ function AppShellInner({
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav
+        aria-label={t("a11y.mobileNav")}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      >
         <div className="mx-auto grid max-w-lg grid-cols-4">
           {NAV.map((item) => (
             <button
