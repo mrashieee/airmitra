@@ -583,7 +583,8 @@
     "ui.places.saved": "Saved places",
     "ui.places.save": "Save {city}",
     "ui.places.remove": "Remove {city}",
-    "ui.places.limit": "Up to 3 saved places"
+    "ui.places.limit": "Up to 3 saved places",
+    "ui.stations.disagree": "Stations disagree: {min}–{max} across {n} monitors. The median is shown; this reflects local variation."
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1169,7 +1170,8 @@
     "ui.places.saved": "सहेजे गए स्थान",
     "ui.places.save": "{city} सहेजें",
     "ui.places.remove": "{city} हटाएँ",
-    "ui.places.limit": "अधिकतम 3 सहेजे गए स्थान"
+    "ui.places.limit": "अधिकतम 3 सहेजे गए स्थान",
+    "ui.stations.disagree": "स्टेशन असहमत हैं: {n} मॉनिटरों में {min}–{max}। माध्यक दिखाया गया है; यह स्थानीय भिन्नता दर्शाता है।"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1755,7 +1757,8 @@
     "ui.places.saved": "സേവ് ചെയ്ത സ്ഥലങ്ങൾ",
     "ui.places.save": "{city} സേവ് ചെയ്യുക",
     "ui.places.remove": "{city} നീക്കുക",
-    "ui.places.limit": "പരമാവധി 3 സേവ് ചെയ്ത സ്ഥലങ്ങൾ"
+    "ui.places.limit": "പരമാവധി 3 സേവ് ചെയ്ത സ്ഥലങ്ങൾ",
+    "ui.stations.disagree": "സ്റ്റേഷനുകൾ യോജിക്കുന്നില്ല: {n} മോണിറ്ററുകളിൽ {min}–{max}. മീഡിയൻ കാണിക്കുന്നു; ഇത് പ്രാദേശിക വ്യതിയാനമാണ്."
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2341,7 +2344,8 @@
     "ui.places.saved": "சேமித்த இடங்கள்",
     "ui.places.save": "{city} ஐச் சேமி",
     "ui.places.remove": "{city} ஐ நீக்கு",
-    "ui.places.limit": "அதிகபட்சம் 3 சேமித்த இடங்கள்"
+    "ui.places.limit": "அதிகபட்சம் 3 சேமித்த இடங்கள்",
+    "ui.stations.disagree": "நிலையங்கள் வேறுபடுகின்றன: {n} கண்காணிப்பாளர்களில் {min}–{max}. இடைநிலை காட்டப்படுகிறது; இது உள்ளூர் வேறுபாட்டைக் காட்டுகிறது."
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2927,7 +2931,8 @@
     "ui.places.saved": "సేవ్ చేసిన ప్రదేశాలు",
     "ui.places.save": "{city} ను సేవ్ చేయండి",
     "ui.places.remove": "{city} ను తొలగించండి",
-    "ui.places.limit": "గరిష్ఠంగా 3 సేవ్ చేసిన ప్రదేశాలు"
+    "ui.places.limit": "గరిష్ఠంగా 3 సేవ్ చేసిన ప్రదేశాలు",
+    "ui.stations.disagree": "స్టేషన్లు ఏకీభవించడం లేదు: {n} మానిటర్లలో {min}–{max}. మధ్యగతం చూపబడింది; ఇది స్థానిక వైవిధ్యాన్ని ప్రతిబింబిస్తుంది."
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3513,7 +3518,8 @@
     "ui.places.saved": "ಉಳಿಸಿದ ಸ್ಥಳಗಳು",
     "ui.places.save": "{city} ಉಳಿಸಿ",
     "ui.places.remove": "{city} ತೆಗೆದುಹಾಕಿ",
-    "ui.places.limit": "ಗರಿಷ್ಠ 3 ಉಳಿಸಿದ ಸ್ಥಳಗಳು"
+    "ui.places.limit": "ಗರಿಷ್ಠ 3 ಉಳಿಸಿದ ಸ್ಥಳಗಳು",
+    "ui.stations.disagree": "ಕೇಂದ್ರಗಳು ಒಪ್ಪುವುದಿಲ್ಲ: {n} ಮಾನಿಟರ್ಗಳಲ್ಲಿ {min}–{max}. ಮಧ್ಯಮ ತೋರಿಸಲಾಗಿದೆ; ಇದು ಸ್ಥಳೀಯ ವ್ಯತ್ಯಾಸವನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ."
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4099,7 +4105,8 @@
     "ui.places.saved": "सेव्ह केलेली ठिकाणे",
     "ui.places.save": "{city} सेव्ह करा",
     "ui.places.remove": "{city} काढा",
-    "ui.places.limit": "कमाल 3 सेव्ह केलेली ठिकाणे"
+    "ui.places.limit": "कमाल 3 सेव्ह केलेली ठिकाणे",
+    "ui.stations.disagree": "स्टेशन एकमत नाहीत: {n} मॉनिटरमध्ये {min}–{max}. मध्यक दाखवले आहे; हे स्थानिक बदल दर्शवते."
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4685,7 +4692,8 @@
     "ui.places.saved": "সংরক্ষিত স্থান",
     "ui.places.save": "{city} সংরক্ষণ করুন",
     "ui.places.remove": "{city} সরান",
-    "ui.places.limit": "সর্বোচ্চ 3টি সংরক্ষিত স্থান"
+    "ui.places.limit": "সর্বোচ্চ 3টি সংরক্ষিত স্থান",
+    "ui.stations.disagree": "স্টেশনগুলি একমত নয়: {n}টি মনিটরে {min}–{max}। মধ্যক দেখানো হয়েছে; এটি স্থানীয় তারতম্য বোঝায়।"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5271,7 +5279,8 @@
     "ui.places.saved": "સાચવેલાં સ્થળો",
     "ui.places.save": "{city} સાચવો",
     "ui.places.remove": "{city} દૂર કરો",
-    "ui.places.limit": "વધુમાં વધુ 3 સાચવેલાં સ્થળો"
+    "ui.places.limit": "વધુમાં વધુ 3 સાચવેલાં સ્થળો",
+    "ui.stations.disagree": "સ્ટેશનો સહમત નથી: {n} મોનિટરમાં {min}–{max}. મધ્યક બતાવાયો છે; આ સ્થાનિક વિવિધતા દર્શાવે છે."
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5857,7 +5866,8 @@
     "ui.places.saved": "ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ",
     "ui.places.save": "{city} ਸੰਭਾਲੋ",
     "ui.places.remove": "{city} ਹਟਾਓ",
-    "ui.places.limit": "ਵੱਧ ਤੋਂ ਵੱਧ 3 ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ"
+    "ui.places.limit": "ਵੱਧ ਤੋਂ ਵੱਧ 3 ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ",
+    "ui.stations.disagree": "ਸਟੇਸ਼ਨ ਸਹਿਮਤ ਨਹੀਂ: {n} ਮਾਨੀਟਰਾਂ ਵਿੱਚ {min}–{max}। ਮੱਧਕ ਦਿਖਾਇਆ ਗਿਆ ਹੈ; ਇਹ ਸਥਾਨਕ ਵੰਨ-ਸੁਵੰਨਤਾ ਦਰਸਾਉਂਦਾ ਹੈ।"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6443,7 +6453,8 @@
     "ui.places.saved": "ସଞ୍ଚିତ ସ୍ଥାନ",
     "ui.places.save": "{city} ସଞ୍ଚୟ କରନ୍ତୁ",
     "ui.places.remove": "{city} ହଟାନ୍ତୁ",
-    "ui.places.limit": "ସର୍ବାଧିକ 3 ସଞ୍ଚିତ ସ୍ଥାନ"
+    "ui.places.limit": "ସର୍ବାଧିକ 3 ସଞ୍ଚିତ ସ୍ଥାନ",
+    "ui.stations.disagree": "ଷ୍ଟେସନଗୁଡ଼ିକ ଏକମତ ନୁହେଁ: {n} ମନିଟରରେ {min}–{max}। ମଧ୍ୟମାନ ଦେଖାଯାଇଛି; ଏହା ସ୍ଥାନୀୟ ଭିନ୍ନତା ଦର୍ଶାଏ।"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -7029,7 +7040,8 @@
     "ui.places.saved": "محفوظ مقامات",
     "ui.places.save": "{city} محفوظ کریں",
     "ui.places.remove": "{city} ہٹائیں",
-    "ui.places.limit": "زیادہ سے زیادہ 3 محفوظ مقامات"
+    "ui.places.limit": "زیادہ سے زیادہ 3 محفوظ مقامات",
+    "ui.stations.disagree": "اسٹیشنز متفق نہیں: {n} مانیٹرز میں {min}–{max}۔ وسطانیہ دکھایا گیا ہے؛ یہ مقامی فرق کو ظاہر کرتا ہے۔"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7615,6 +7627,7 @@
     "ui.places.saved": "সংৰক্ষিত স্থান",
     "ui.places.save": "{city} সংৰক্ষণ কৰক",
     "ui.places.remove": "{city} আঁতৰাওক",
-    "ui.places.limit": "সৰ্বাধিক 3 সংৰক্ষিত স্থান"
+    "ui.places.limit": "সৰ্বাধিক 3 সংৰক্ষিত স্থান",
+    "ui.stations.disagree": "ষ্টেচনসমূহ একমত নহয়: {n} মনিটৰত {min}–{max}। মধ্যক দেখুওৱা হৈছে; ই স্থানীয় ভিন্নতা প্ৰকাশ কৰে।"
   }
 }
