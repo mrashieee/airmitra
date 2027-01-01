@@ -594,6 +594,15 @@ export function HomeView({
           </p>
         ) : null}
 
+        {reading.stations?.some((s) => s.flagged) ? (
+          <p className="mt-1 text-[11px] leading-5 text-muted">
+            {t("ui.stations.flaggedCount", {
+              n: reading.stations.length,
+              m: reading.stations.filter((s) => s.flagged).length,
+            })}
+          </p>
+        ) : null}
+
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (
             <button
@@ -690,6 +699,16 @@ export function HomeView({
                           ? "ui.stations.kindNearby"
                           : "ui.stations.kindOfficial",
                       )}
+                      {station.flagged ? (
+                        <>
+                          {" "}·{" "}
+                          {t(
+                            station.flagged === "impossible"
+                              ? "ui.stations.flagImpossible"
+                              : "ui.stations.flagOutlier",
+                          )}
+                        </>
+                      ) : null}
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
