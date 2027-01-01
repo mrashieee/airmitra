@@ -29,6 +29,7 @@ import {
 import {
   choiceLabel,
   LANGUAGES as LANGUAGE_OPTIONS,
+  reviewKeyFor,
   t as translate,
 } from "@/lib/i18n";
 import {
@@ -210,6 +211,14 @@ function LanguageGate({
                   )}
                 >
                   {language.name}
+                </div>
+                <div
+                  className={cn(
+                    "mt-1 text-[10px]",
+                    active ? "text-white/65" : "text-muted",
+                  )}
+                >
+                  {translate(language.name, reviewKeyFor(language.name))}
                 </div>
               </button>
             );

@@ -551,7 +551,11 @@
     "ui.forecast.badge": "CAMS · ~45 km model",
     "ui.forecast.best": "Lowest modeled AQI: {start}–{end} (average {aqi})",
     "ui.forecast.note": "CAMS global model at ~45 km, updated every 12 hours; hourly values are interpolated. Not a ground measurement and not used in the headline AQI.",
-    "ui.forecast.updated": "updated {time}"
+    "ui.forecast.updated": "updated {time}",
+    "lang.source": "Source language",
+    "lang.reviewed": "Reviewed by a person",
+    "lang.machine": "Machine-assisted",
+    "lang.fix": "Suggest a correction"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1105,7 +1109,11 @@
     "ui.forecast.badge": "CAMS · ~45 किमी मॉडल",
     "ui.forecast.best": "सबसे कम मॉडल AQI: {start}–{end} (औसत {aqi})",
     "ui.forecast.note": "CAMS वैश्विक मॉडल ~45 किमी पर, हर 12 घंटे अपडेट; घंटेवार मान इंटरपोलेट किए जाते हैं। यह ज़मीनी माप नहीं है और मुख्य AQI में उपयोग नहीं होता।",
-    "ui.forecast.updated": "अपडेट {time}"
+    "ui.forecast.updated": "अपडेट {time}",
+    "lang.source": "स्रोत भाषा",
+    "lang.reviewed": "किसी व्यक्ति द्वारा समीक्षित",
+    "lang.machine": "मशीन-सहायता प्राप्त",
+    "lang.fix": "सुधार सुझाएँ"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1659,7 +1667,11 @@
     "ui.forecast.badge": "CAMS · ~45 കി.മീ. മോഡൽ",
     "ui.forecast.best": "ഏറ്റവും കുറഞ്ഞ മോഡൽ AQI: {start}–{end} (ശരാശരി {aqi})",
     "ui.forecast.note": "CAMS ആഗോള മോഡൽ ~45 കി.മീ.യിൽ, 12 മണിക്കൂറിലൊരിക്കൽ പുതുക്കുന്നു; മണിക്കൂർ മൂല്യങ്ങൾ ഇന്റർപോളേറ്റ് ചെയ്തവയാണ്. ഇത് നിലത്തെ അളവല്ല, മുഖ്യ AQI-യിൽ ഉപയോഗിക്കുന്നുമില്ല.",
-    "ui.forecast.updated": "പുതുക്കിയത് {time}"
+    "ui.forecast.updated": "പുതുക്കിയത് {time}",
+    "lang.source": "സ്രോതസ്സ് ഭാഷ",
+    "lang.reviewed": "ഒരു വ്യക്തി പരിശോധിച്ചത്",
+    "lang.machine": "മെഷീൻ സഹായത്തോടെ",
+    "lang.fix": "തിരുത്തൽ നിർദ്ദേശിക്കുക"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2213,7 +2225,11 @@
     "ui.forecast.badge": "CAMS · ~45 கி.மீ. மாதிரி",
     "ui.forecast.best": "குறைந்த மாதிரி AQI: {start}–{end} (சராசரி {aqi})",
     "ui.forecast.note": "CAMS உலகளாவிய மாதிரி ~45 கி.மீ.யில், ஒவ்வொரு 12 மணி நேரத்திற்கும் புதுப்பிக்கப்படுகிறது; மணிநேர மதிப்புகள் இடைச்செருகலாகின்றன. இது நில அளவீடு அல்ல, முதன்மை AQI-யில் பயன்படுத்தப்படுவதில்லை.",
-    "ui.forecast.updated": "புதுப்பிக்கப்பட்டது {time}"
+    "ui.forecast.updated": "புதுப்பிக்கப்பட்டது {time}",
+    "lang.source": "மூல மொழி",
+    "lang.reviewed": "ஒருவரால் சரிபார்க்கப்பட்டது",
+    "lang.machine": "இயந்திர உதவியுடன்",
+    "lang.fix": "திருத்தத்தைப் பரிந்துரைக்கவும்"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2767,7 +2783,11 @@
     "ui.forecast.badge": "CAMS · ~45 కి.మీ. మాదిరి",
     "ui.forecast.best": "అత్యల్ప మాదిరి AQI: {start}–{end} (సగటు {aqi})",
     "ui.forecast.note": "CAMS ప్రపంచ మాదిరి ~45 కి.మీ.లో, ప్రతి 12 గంటలకు నవీకరించబడుతుంది; గంటవారీ విలువలు ఇంటర్‌పోలేట్ చేయబడతాయి. ఇది భూమి కొలత కాదు, ప్రధాన AQIలో ఉపయోగించబడదు.",
-    "ui.forecast.updated": "నవీకరించబడింది {time}"
+    "ui.forecast.updated": "నవీకరించబడింది {time}",
+    "lang.source": "మూల భాష",
+    "lang.reviewed": "ఒక వ్యక్తి సమీక్షించారు",
+    "lang.machine": "యంత్ర సహాయంతో",
+    "lang.fix": "సవరణను సూచించండి"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3321,7 +3341,11 @@
     "ui.forecast.badge": "CAMS · ~45 ಕಿ.ಮೀ. ಮಾದರಿ",
     "ui.forecast.best": "ಕನಿಷ್ಠ ಮಾದರಿ AQI: {start}–{end} (ಸರಾಸರಿ {aqi})",
     "ui.forecast.note": "CAMS ಜಾಗತಿಕ ಮಾದರಿ ~45 ಕಿ.ಮೀ.ನಲ್ಲಿ, ಪ್ರತಿ 12 ಗಂಟೆಗಳಿಗೆ ನವೀಕರಿಸಲಾಗುತ್ತದೆ; ಗಂಟೆವಾರು ಮೌಲ್ಯಗಳು ಇಂಟರ್ಪೋಲೇಟ್ ಆಗಿವೆ. ಇದು ನೆಲದ ಅಳತೆಯಲ್ಲ ಮತ್ತು ಮುಖ್ಯ AQI ಯಲ್ಲಿ ಬಳಸುವುದಿಲ್ಲ.",
-    "ui.forecast.updated": "ನವೀಕರಿಸಲಾಗಿದೆ {time}"
+    "ui.forecast.updated": "ನವೀಕರಿಸಲಾಗಿದೆ {time}",
+    "lang.source": "ಮೂಲ ಭಾಷೆ",
+    "lang.reviewed": "ವ್ಯಕ್ತಿಯಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+    "lang.machine": "ಯಂತ್ರ ಸಹಾಯದೊಂದಿಗೆ",
+    "lang.fix": "ತಿದ್ದುಪಡಿ ಸೂಚಿಸಿ"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -3875,7 +3899,11 @@
     "ui.forecast.badge": "CAMS · ~45 किमी मॉडेल",
     "ui.forecast.best": "सर्वात कमी मॉडेल AQI: {start}–{end} (सरासरी {aqi})",
     "ui.forecast.note": "CAMS जागतिक मॉडेल ~45 किमीवर, दर 12 तासांनी अपडेट होते; तासवार मूल्ये इंटरपोलेट केलेली आहेत. हे जमिनीवरील मोजमाप नाही आणि मुख्य AQI मध्ये वापरले जात नाही.",
-    "ui.forecast.updated": "अपडेट {time}"
+    "ui.forecast.updated": "अपडेट {time}",
+    "lang.source": "स्रोत भाषा",
+    "lang.reviewed": "व्यक्तीने तपासलेले",
+    "lang.machine": "यंत्र-सहाय्यित",
+    "lang.fix": "दुरुस्ती सुचवा"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4429,7 +4457,11 @@
     "ui.forecast.badge": "CAMS · ~45 কিমি মডেল",
     "ui.forecast.best": "সর্বনিম্ন মডেল AQI: {start}–{end} (গড় {aqi})",
     "ui.forecast.note": "CAMS বৈশ্বিক মডেল ~45 কিমিতে, প্রতি 12 ঘণ্টায় হালনাগাদ হয়; ঘণ্টাভিত্তিক মান ইন্টারপোলেট করা। এটি মাটির মাপ নয় এবং মূল AQI-তে ব্যবহার হয় না।",
-    "ui.forecast.updated": "হালনাগাদ {time}"
+    "ui.forecast.updated": "হালনাগাদ {time}",
+    "lang.source": "মূল ভাষা",
+    "lang.reviewed": "একজন ব্যক্তি দ্বারা পর্যালোচিত",
+    "lang.machine": "মেশিন-সহায়ক",
+    "lang.fix": "সংশোধন প্রস্তাব করুন"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -4983,7 +5015,11 @@
     "ui.forecast.badge": "CAMS · ~45 કિમી મોડેલ",
     "ui.forecast.best": "સૌથી નીચું મોડેલ AQI: {start}–{end} (સરેરાશ {aqi})",
     "ui.forecast.note": "CAMS વૈશ્વિક મોડેલ ~45 કિમી પર, દર 12 કલાકે અપડેટ થાય છે; કલાકવાર મૂલ્યો ઇન્ટરપોલેટ કરેલા છે. આ જમીનનું માપ નથી અને મુખ્ય AQIમાં વપરાતું નથી.",
-    "ui.forecast.updated": "અપડેટ {time}"
+    "ui.forecast.updated": "અપડેટ {time}",
+    "lang.source": "મૂળ ભાષા",
+    "lang.reviewed": "વ્યક્તિ દ્વારા સમીક્ષિત",
+    "lang.machine": "મશીન-સહાયિત",
+    "lang.fix": "સુધારો સૂચવો"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5537,7 +5573,11 @@
     "ui.forecast.badge": "CAMS · ~45 ਕਿਮੀ ਮਾਡਲ",
     "ui.forecast.best": "ਸਭ ਤੋਂ ਘੱਟ ਮਾਡਲ AQI: {start}–{end} (ਔਸਤ {aqi})",
     "ui.forecast.note": "CAMS ਵਿਸ਼ਵ ਮਾਡਲ ~45 ਕਿਮੀ 'ਤੇ, ਹਰ 12 ਘੰਟਿਆਂ ਬਾਅਦ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ; ਘੰਟੇਵਾਰ ਮੁੱਲ ਇੰਟਰਪੋਲੇਟ ਕੀਤੇ ਹਨ। ਇਹ ਜ਼ਮੀਨੀ ਮਾਪ ਨਹੀਂ ਹੈ ਅਤੇ ਮੁੱਖ AQI ਵਿੱਚ ਵਰਤਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
-    "ui.forecast.updated": "ਅੱਪਡੇਟ {time}"
+    "ui.forecast.updated": "ਅੱਪਡੇਟ {time}",
+    "lang.source": "ਮੂਲ ਭਾਸ਼ਾ",
+    "lang.reviewed": "ਕਿਸੇ ਵਿਅਕਤੀ ਵੱਲੋਂ ਸਮੀਖਿਆ",
+    "lang.machine": "ਮਸ਼ੀਨ-ਸਹਾਇਤਾ ਪ੍ਰਾਪਤ",
+    "lang.fix": "ਸੁਧਾਰ ਸੁਝਾਓ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6091,7 +6131,11 @@
     "ui.forecast.badge": "CAMS · ~45 କିମି ମଡେଲ୍",
     "ui.forecast.best": "ସର୍ବନିମ୍ନ ମଡେଲ୍ AQI: {start}–{end} (ହାରାହାରି {aqi})",
     "ui.forecast.note": "CAMS ବିଶ୍ୱ ମଡେଲ୍ ~45 କିମିରେ, ପ୍ରତି 12 ଘଣ୍ଟାରେ ଅଦ୍ୟତନ ହୁଏ; ଘଣ୍ଟାଭିତ୍ତିକ ମୂଲ୍ୟ ଇଣ୍ଟରପୋଲେଟ୍ ହୋଇଛି। ଏହା ଭୂମି ମାପ ନୁହେଁ ଏବଂ ମୁଖ୍ୟ AQIରେ ବ୍ୟବହାର ହୁଏ ନାହିଁ।",
-    "ui.forecast.updated": "ଅଦ୍ୟତନ {time}"
+    "ui.forecast.updated": "ଅଦ୍ୟତନ {time}",
+    "lang.source": "ମୂଳ ଭାଷା",
+    "lang.reviewed": "ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ଦ୍ୱାରା ସମୀକ୍ଷିତ",
+    "lang.machine": "ମସିଣ-ସହାୟିତ",
+    "lang.fix": "ସଂଶୋଧନ ପ୍ରସ୍ତାବ ଦିଅନ୍ତୁ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -6645,7 +6689,11 @@
     "ui.forecast.badge": "CAMS · ~45 کلومیٹر ماڈل",
     "ui.forecast.best": "کم ترین ماڈل AQI: {start}–{end} (اوسط {aqi})",
     "ui.forecast.note": "CAMS عالمی ماڈل ~45 کلومیٹر پر، ہر 12 گھنٹے بعد اپ ڈیٹ ہوتا ہے؛ گھنٹہ وار اقدار انٹرپولیٹ کی گئی ہیں۔ یہ زمینی پیمائش نہیں اور مرکزی AQI میں استعمال نہیں ہوتا۔",
-    "ui.forecast.updated": "اپ ڈیٹ {time}"
+    "ui.forecast.updated": "اپ ڈیٹ {time}",
+    "lang.source": "ماخذ زبان",
+    "lang.reviewed": "ایک فرد نے جائزہ لیا",
+    "lang.machine": "مشین کی مدد سے",
+    "lang.fix": "تصحیح تجویز کریں"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7199,6 +7247,10 @@
     "ui.forecast.badge": "CAMS · ~45 কিমি মডেল",
     "ui.forecast.best": "সৰ্বনিম্ন মডেল AQI: {start}–{end} (গড় {aqi})",
     "ui.forecast.note": "CAMS বিশ্ব মডেল ~45 কিমিত, প্ৰতি 12 ঘণ্টাত আপডেট হয়; ঘণ্টাভিত্তিক মান ইন্টাৰপোলেট কৰা। এইটো মাটিৰ জোখ নহয় আৰু মূল AQIত ব্যৱহাৰ নহয়।",
-    "ui.forecast.updated": "আপডেট {time}"
+    "ui.forecast.updated": "আপডেট {time}",
+    "lang.source": "মূল ভাষা",
+    "lang.reviewed": "এজন ব্যক্তিয়ে পৰ্যালোচনা কৰিছে",
+    "lang.machine": "মেচিন-সহায়ক",
+    "lang.fix": "সংশোধন প্ৰস্তাৱ কৰক"
   }
 }

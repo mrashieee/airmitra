@@ -18,7 +18,12 @@ import {
 } from "@/lib/profile";
 import { Onboarding } from "./onboarding";
 import { LanguageProvider, useT } from "./language-provider";
-import { optionLabel, stationLabel } from "@/lib/i18n";
+import {
+  optionLabel,
+  reviewKeyFor,
+  stationLabel,
+  TRANSLATION_FEEDBACK_URL,
+} from "@/lib/i18n";
 import type { Tab } from "@/lib/nav";
 import { cn } from "@/lib/ui";
 import { BrandMark } from "./brand-mark";
@@ -516,7 +521,21 @@ function AppShellInner({
             {content}
 
             <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
-              <span>{t("ui.footer.disclaimer")}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>{t("ui.footer.disclaimer")}</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {native} · {t(reviewKeyFor(language))} ·{" "}
+                  <a
+                    href={TRANSLATION_FEEDBACK_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                  >
+                    {t("lang.fix")} ↗
+                  </a>
+                </span>
+              </span>
               <Link
                 href={`/aqi/${slugify(state.name)}/${slugify(city.name)}?lang=${locale}`}
                 className="font-medium text-brand hover:underline"

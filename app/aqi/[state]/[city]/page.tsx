@@ -16,7 +16,15 @@ import { PinIcon, SparkIcon, WindIcon } from "@/components/icons";
 import { BrandMark } from "@/components/brand-mark";
 import { WeatherScene } from "@/components/weather-scene";
 import { AqiNumber } from "@/components/aqi-number";
-import { bandLabel, languageOption, stationLabel, t, weatherLabelFor } from "@/lib/i18n";
+import {
+  bandLabel,
+  languageOption,
+  reviewKeyFor,
+  stationLabel,
+  t,
+  TRANSLATION_FEEDBACK_URL,
+  weatherLabelFor,
+} from "@/lib/i18n";
 
 type Params = {
   params: Promise<{ state: string; city: string }>;
@@ -592,7 +600,16 @@ export default async function CityPage({ params, searchParams }: Params) {
                   km: reading.source.distanceKm,
                 })
               : t(language, "ui.city.measured")}{" "}
-          {t(language, "ui.city.notMedical")}
+          {t(language, "ui.city.notMedical")}{" "}
+          {languageInfo.native} · {t(language, reviewKeyFor(language))} ·{" "}
+          <a
+            href={TRANSLATION_FEEDBACK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {t(language, "lang.fix")} ↗
+          </a>
         </p>
       </main>
     </div>
