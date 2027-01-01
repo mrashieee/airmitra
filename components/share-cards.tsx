@@ -23,9 +23,23 @@ function useWeekLine(reading: Reading): string | null {
     best: `${fmt(summary.best.date)} ${summary.best.aqi}`,
     worst: `${fmt(summary.worst.date)} ${summary.worst.aqi}`,
   });
-  return summary.prevAvg !== null
-    ? `${range} · ${t("ui.share.weekCompare", { avg: summary.avg, prev: summary.prevAvg })}`
-    : range;
+  const fmtHour = (d: Date) =>
+    new Intl.DateTimeFormat(localeTag(language), {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(d);
+  const hours = t("ui.share.weekHours", {
+    best: `${fmtHour(summary.bestHour.date)} ${summary.bestHour.aqi}`,
+    worst: `${fmtHour(summary.worstHour.date)} ${summary.worstHour.aqi}`,
+  });
+  const compare =
+    summary.prevAvg !== null
+      ? t("ui.share.weekCompare", { avg: summary.avg, prev: summary.prevAvg })
+      : null;
+  return [range, compare, hours].filter(Boolean).join(" · ");
 }
 
 export function ShareCardPreview({ reading }: { reading: Reading }) {

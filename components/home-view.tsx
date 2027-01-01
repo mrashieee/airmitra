@@ -40,6 +40,7 @@ import { istClock } from "@/lib/time";
 import {
   clearHistory,
   historyKeyFor,
+  hourlySeries,
   recordReading,
   useReadingHistory,
 } from "@/lib/history";
@@ -310,6 +311,8 @@ export function HomeView({
     ...historyDays.map((day) => day.latest?.aqi ?? 0),
   );
   const hasHistory = historyDays.some((day) => day.latest);
+  const hourly = hourlySeries(history);
+  const hourlyMax = Math.max(50, ...hourly.map((slot) => slot.entry?.aqi ?? 0));
   const pollutantOrder = ["PM2.5", "PM10", "NO₂", "SO₂", "O₃", "NH₃"];
   const displayPollutants = [...reading.pollutants]
     .filter((p) => p.label !== "CO")
@@ -875,6 +878,45 @@ export function HomeView({
                 </div>
               );
             })}
+          </div>
+          <div className="mt-4">
+            <div className="text-[11px] font-medium text-ink">
+              {t("ui.history.hoursTitle")}
+            </div>
+            <div className="mt-1.5 flex items-end gap-0.5" aria-hidden="true">
+              {hourly.map((slot) => {
+                const entry = slot.entry;
+                const pointStyle = entry ? BAND_STYLES[entry.band] : null;
+                const heightPct = entry
+                  ? Math.max(12, Math.round((entry.aqi / hourlyMax) * 100))
+                  : 0;
+                return (
+                  <div
+                    key={slot.hourStart.toISOString()}
+                    className="flex min-w-0 flex-1 flex-col items-center"
+                    title={`${slot.label} · ${
+                      entry ? `AQI ${entry.aqi}` : t("ui.history.gap")
+                    }`}
+                  >
+                    <div className="flex h-14 w-full items-end overflow-hidden rounded-sm bg-paper ring-1 ring-line">
+                      {entry && pointStyle ? (
+                        <div
+                          className={cn("w-full rounded-sm", pointStyle.dot)}
+                          style={{ height: `${heightPct}%` }}
+                        />
+                      ) : (
+                        <div className="h-full w-full border-b border-dashed border-line" />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="mt-1 flex justify-between text-[9px] text-muted">
+              <span>{hourly[0]?.label}</span>
+              <span>{hourly[12]?.label}</span>
+              <span>{hourly[23]?.label}</span>
+            </div>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] leading-4 text-muted">
             <span className="max-w-[70%]">{t("ui.history.note")}</span>

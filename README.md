@@ -113,6 +113,7 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Time-aware guidance** — the GenAI brief refreshes hourly, “Do now” and
   “If you must go out” change by morning / afternoon / evening / night, and the
   give-back idea rotates daily. The server caches each hour's brief.
+- **Last 24 hours (hourly)** — the history card also draws the last 24 IST clock hours from the same hourly snapshots (hollow slots for missing hours), and share cards name the week's best and worst saved hour alongside best/worst day.
 - **Your 7-day watch** — Today keeps one local snapshot per hour per place in
   `localStorage` (max 7 days / 168 entries), draws 7 IST-day bars with hollow
   slots for days without a saved reading, shows source in each bar's title

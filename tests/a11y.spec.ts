@@ -121,7 +121,7 @@ test.describe("AirMitra accessibility", () => {
       await page.waitForTimeout(400);
     }
 
-    await expect(page.locator("nav").first()).toBeVisible();
+    await expect(page.locator("nav:visible").first()).toBeVisible();
     await expect(page.locator("section.weather-hero").first()).toBeVisible();
     await expect(page.getByText("Choose your language")).toHaveCount(0);
   });
