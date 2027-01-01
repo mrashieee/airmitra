@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/mrashieee/airmitra/compare/v1.4.0...v1.5.0) (2027-01-01)
+
+
+### Features
+
+* add conservative station sanity guard with exclusion disclosure ([#64](https://github.com/mrashieee/airmitra/issues/64)) ([29ec2a9](https://github.com/mrashieee/airmitra/commit/29ec2a935a3206b3990b4c35021edbe264aef489))
+* add deterministic pollutant explainer sheet on Today ([#56](https://github.com/mrashieee/airmitra/issues/56)) ([83018fa](https://github.com/mrashieee/airmitra/commit/83018fa1d43d184d410b3d012abbc0d91c0b293e))
+* add first-run why-numbers-differ note to onboarding ([#60](https://github.com/mrashieee/airmitra/issues/60)) ([d8077b6](https://github.com/mrashieee/airmitra/commit/d8077b65f6f57d390df2f9ef15680107be518828))
+* add weekly best/worst and week comparison to share cards ([#62](https://github.com/mrashieee/airmitra/issues/62)) ([d61ef3e](https://github.com/mrashieee/airmitra/commit/d61ef3e016a1e420e5064a990bc8d7fe7b09133a))
+* explain wide official-station ranges on Today and city pages ([#53](https://github.com/mrashieee/airmitra/issues/53)) ([19d8bd5](https://github.com/mrashieee/airmitra/commit/19d8bd5a4682ec85a1e5573206f4a9b469f6eedc))
+* link Delhi readings out to CAQM GRAP check ([#66](https://github.com/mrashieee/airmitra/issues/66)) ([03c32cf](https://github.com/mrashieee/airmitra/commit/03c32cf1de70dbb74ddf7fd0adaa2a051752ecf7))
+* show per-category station counts in station sheet and city list ([#58](https://github.com/mrashieee/airmitra/issues/58)) ([1dfb5b5](https://github.com/mrashieee/airmitra/commit/1dfb5b5e398708a9c243e81068f33042952152cb))
+
 ## [1.4.0](https://github.com/mrashieee/airmitra/compare/v1.3.0...v1.4.0) (2027-01-01)
 
 
