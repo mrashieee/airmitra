@@ -6,11 +6,15 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "AirMitra",
     description:
       "What your family should do about the air today — for your people, your home, and your routine.",
+    id: "/",
     start_url: "/",
+    scope: "/",
+    lang: "en",
+    dir: "ltr",
     display: "standalone",
     orientation: "portrait",
     background_color: "#f5f2e9",
-    theme_color: "#0c5b4c",
+    theme_color: "#0B3B36",
     categories: ["health", "weather", "lifestyle"],
     icons: [
       {
