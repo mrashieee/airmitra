@@ -73,6 +73,11 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   "open up" advice. The station range pill on Today opens the stations behind
   the median (name, AQI, distance, age, monitor type) with a "not your exact
   address" note; city pages list the same stations in full.
+- **Planning (model, clearly separate)** — Today adds a deterministic
+  ventilation cue ("Windows: open now" / "Windows: keep closed" with reason and
+  "based on outdoor data — no indoor sensor") and a next-24-hour CAMS forecast
+  strip (CAMS ~45 km model, hourly-interpolated, best 3-hour daytime window,
+  never mixed into or used for the measured headline AQI).
 - **City pages** at `/aqi/<state>/<city>` with canonical metadata and a sitemap.
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
