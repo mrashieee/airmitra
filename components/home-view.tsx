@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   bandFor,
   bestForecastWindow,
@@ -26,7 +26,12 @@ import {
 } from "./icons";
 import { WeatherScene } from "./weather-scene";
 import { shortStationName } from "@/lib/format";
-import { bandLabel, localeTag, weatherLabelFor } from "@/lib/i18n";
+import {
+  bandLabel,
+  languageOption,
+  localeTag,
+  weatherLabelFor,
+} from "@/lib/i18n";
 import { istClock } from "@/lib/time";
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
@@ -84,6 +89,123 @@ function SectionCard({
   );
 }
 
+function speechText(parts: string[]): string {
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => (/[.!?।]$/.test(part) ? part : `${part}.`))
+    .join(" ");
+}
+
+function ListenButton({ text }: { text: string }) {
+  const { t, language } = useT();
+  const [speaking, setSpeaking] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+  useEffect(() => {
+    return () => {
+      utteranceRef.current = null;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (
+        typeof window === "undefined" ||
+        !("speechSynthesis" in window) ||
+        !utteranceRef.current
+      ) {
+        return;
+      }
+      if (document.hidden) window.speechSynthesis.pause();
+      else window.speechSynthesis.resume();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  function toggle() {
+    setNotice(null);
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window) ||
+      typeof SpeechSynthesisUtterance === "undefined"
+    ) {
+      setNotice(t("ui.listen.unsupported"));
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    if (speaking) {
+      synth.cancel();
+      utteranceRef.current = null;
+      setSpeaking(false);
+      return;
+    }
+
+    if (!text.trim()) return;
+
+    const option = languageOption(language);
+    const prefix = option.code.toLowerCase();
+    const voices = synth.getVoices();
+    const voice =
+      voices.find((entry) => entry.lang.toLowerCase() === option.tag.toLowerCase()) ??
+      voices.find((entry) => {
+        const lang = entry.lang.toLowerCase().replace("_", "-");
+        return lang === prefix || lang.startsWith(`${prefix}-`);
+      });
+
+    if (!voice) {
+      setNotice(t("ui.listen.noVoice"));
+      return;
+    }
+
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = option.tag;
+    utterance.voice = voice;
+    utterance.onend = () => {
+      utteranceRef.current = null;
+      setSpeaking(false);
+    };
+    utterance.onerror = () => {
+      utteranceRef.current = null;
+      setSpeaking(false);
+      setNotice(t("ui.listen.noVoice"));
+    };
+    utteranceRef.current = utterance;
+    setSpeaking(true);
+    synth.speak(utterance);
+  }
+
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={speaking}
+        className={cn(
+          "rounded-full px-2.5 py-1 text-[10px] font-medium ring-1 transition",
+          speaking
+            ? "bg-ink text-white ring-ink"
+            : "bg-paper text-muted ring-line hover:text-ink",
+        )}
+      >
+        {speaking ? t("ui.listen.stop") : t("ui.listen.button")}
+      </button>
+      {notice ? (
+        <span role="status" className="text-[10px] leading-4 text-muted">
+          {notice}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export function HomeView({
   reading,
   onNavigate,
@@ -124,6 +246,14 @@ export function HomeView({
         minute: "2-digit",
       })
     : null;
+  const briefSpeech = brief
+    ? speechText([
+        brief.directive,
+        brief.why,
+        `${t("ui.brief.mustGoLabel")} ${brief.mustGoOut}`,
+        ...brief.doNow.slice(0, 3),
+      ])
+    : "";
 
   return (
     <div className="space-y-6">
@@ -639,15 +769,18 @@ export function HomeView({
                 ? t("ui.brief.updated", { time: briefTime })
                 : null}
             </span>
-            {onRefreshBrief ? (
-              <button
-                type="button"
-                onClick={onRefreshBrief}
-                className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
-              >
-                {t("ui.brief.refresh")}
-              </button>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              <ListenButton text={briefSpeech} />
+              {onRefreshBrief ? (
+                <button
+                  type="button"
+                  onClick={onRefreshBrief}
+                  className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
+                >
+                  {t("ui.brief.refresh")}
+                </button>
+              ) : null}
+            </div>
           </div>
         </SectionCard>
       ) : (
@@ -669,9 +802,12 @@ export function HomeView({
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11px] text-muted">
-            {t("ui.guideline.disclaimer")}
-          </p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
+            <p className="text-[11px] text-muted">
+              {t("ui.guideline.disclaimer")}
+            </p>
+            <ListenButton text={speechText(reading.guidelines.slice(0, 3))} />
+          </div>
         </SectionCard>
       )}
 
