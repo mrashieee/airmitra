@@ -6,12 +6,14 @@ import {
   bestForecastWindow,
   completenessFor,
   confidenceFor,
+  CPCB_NAQI_URL,
   forecastPointsFor,
   readingBasisFor,
   stationSpreadFor,
   ventilationCueFor,
   type Reading,
 } from "@/lib/aqi";
+import { subIndex, type PollutantKey } from "@/lib/air/naqi";
 import type { Brief } from "@/lib/ai/types";
 import { BAND_STYLES, cn } from "@/lib/ui";
 import type { Tab } from "@/lib/nav";
@@ -43,6 +45,18 @@ import {
 import { AqiNumber } from "./aqi-number";
 import { useT } from "./language-provider";
 import { stationLabel } from "@/lib/i18n";
+
+type PollutantItem = Reading["pollutants"][number];
+
+const POLLUTANT_KEY_BY_LABEL: Record<string, PollutantKey> = {
+  "PM2.5": "pm25",
+  PM10: "pm10",
+  "NO₂": "no2",
+  "SO₂": "so2",
+  "O₃": "o3",
+  CO: "co",
+  "NH₃": "nh3",
+};
 
 type Props = {
   reading: Reading;
@@ -223,6 +237,8 @@ export function HomeView({
 }: Props) {
   const { t, language } = useT();
   const [showStations, setShowStations] = useState(false);
+  const [selectedPollutant, setSelectedPollutant] =
+    useState<PollutantItem | null>(null);
   const styles = BAND_STYLES[reading.band.key];
   const basisLine = readingBasisFor(reading);
   const confidenceLine = confidenceFor(reading);
@@ -240,6 +256,25 @@ export function HomeView({
   );
   const forecastWindow = bestForecastWindow(reading);
   const forecastFetched = istClock(reading.forecast?.fetchedAt);
+  const selectedKey = selectedPollutant
+    ? POLLUTANT_KEY_BY_LABEL[selectedPollutant.label]
+    : undefined;
+  const selectedSub =
+    selectedPollutant && selectedKey
+      ? subIndex(selectedKey, selectedPollutant.value)
+      : null;
+  const selectedBand =
+    selectedSub !== null ? bandFor(selectedSub) : reading.band;
+
+  useEffect(() => {
+    if (!selectedPollutant) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedPollutant(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedPollutant]);
+
   const history = useReadingHistory(reading);
   useEffect(() => {
     recordReading(reading);
@@ -559,21 +594,28 @@ export function HomeView({
 
         <div className="pollutant-grid mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {displayPollutants.map((p) => (
-            <div
+            <button
               key={p.label}
+              type="button"
+              onClick={() => setSelectedPollutant(p)}
+              aria-haspopup="dialog"
               className={cn(
-                "rounded-xl px-2.5 py-2 ring-1 backdrop-blur-sm",
+                "block rounded-xl px-2.5 py-2 text-left ring-1 backdrop-blur-sm transition hover:ring-line",
                 p.label === "PM2.5"
                   ? cn(styles.soft, styles.ring)
                   : "bg-white/55 ring-white/60",
               )}
             >
-              <div className="text-[10px] font-medium uppercase tracking-wide text-muted">{p.label}</div>
-              <div className="tabular mt-1 text-sm font-semibold text-ink">
+              <span className="block text-[10px] font-medium uppercase tracking-wide text-muted">
+                {p.label}
+              </span>
+              <span className="tabular mt-1 block text-sm font-semibold text-ink">
                 {p.value}
-                <span className="ml-1 text-[9px] font-normal text-muted">{p.unit}</span>
-              </div>
-            </div>
+                <span className="ml-1 text-[9px] font-normal text-muted">
+                  {p.unit}
+                </span>
+              </span>
+            </button>
           ))}
         </div>
 
@@ -1135,6 +1177,101 @@ export function HomeView({
           {t("ui.action.ask")}
         </button>
       </div>
+
+      {selectedPollutant ? (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center"
+          onClick={() => setSelectedPollutant(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pollutant-sheet-title"
+            className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-card p-5 shadow-xl ring-1 ring-line"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2
+                  id="pollutant-sheet-title"
+                  className="font-display text-lg font-semibold text-ink"
+                >
+                  {t("ui.pollutant.title", {
+                    pollutant: selectedPollutant.label,
+                  })}
+                </h2>
+                <p className="mt-0.5 text-xs text-muted">
+                  <span className="font-medium text-ink">
+                    {t("ui.pollutant.fullName")}:
+                  </span>{" "}
+                  {selectedKey
+                    ? t(`pollutant.${selectedKey}.name`)
+                    : selectedPollutant.label}
+                </p>
+              </div>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setSelectedPollutant(null)}
+                className="shrink-0 rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-muted ring-1 ring-line transition hover:text-ink"
+              >
+                {t("ui.pollutant.close")}
+              </button>
+            </div>
+
+            <div className="mt-4 rounded-xl bg-paper p-3 ring-1 ring-line">
+              <div className="text-[10px] font-medium uppercase tracking-wide text-muted">
+                {t(
+                  reading.source.type === "model"
+                    ? "ui.pollutant.modeled"
+                    : "ui.pollutant.measured",
+                )}
+              </div>
+              <div className="tabular mt-1 text-2xl font-semibold text-ink">
+                {selectedPollutant.value}
+                <span className="ml-1 text-xs font-normal text-muted">
+                  {selectedPollutant.unit}
+                </span>
+              </div>
+              {selectedSub !== null ? (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-0.5 text-[10px] font-semibold ring-1",
+                      BAND_STYLES[selectedBand.key].soft,
+                      BAND_STYLES[selectedBand.key].text,
+                      BAND_STYLES[selectedBand.key].ring,
+                    )}
+                  >
+                    {bandLabel(language, selectedBand.key)} ·{" "}
+                    {selectedBand.min}–{selectedBand.max}
+                  </span>
+                  <span className="text-[10px] text-muted">
+                    CPCB NAQI {selectedSub}
+                  </span>
+                </div>
+              ) : null}
+            </div>
+
+            <p className="mt-3 text-[11px] leading-5 text-muted">
+              {t("ui.band.official", {
+                text: t(`band.desc.${selectedBand.key}`),
+              })}
+            </p>
+            <p className="mt-2 text-[11px] leading-5 text-muted">
+              {t("ui.pollutant.breakpointNote")}
+            </p>
+            <a
+              href={CPCB_NAQI_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-block text-[11px] font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+            >
+              {t("ui.basis.cpcbLink")} ↗
+            </a>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

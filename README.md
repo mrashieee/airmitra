@@ -110,6 +110,10 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   slots for days without a saved reading, shows source in each bar's title
   (ground / approximate / model), and offers Clear local history. Nothing is
   sent to the server.
+- **Pollutant sheet** — tapping a pollutant chip on Today opens a deterministic
+  dialog with the full pollutant name, measured/modelled concentration,
+  CPCB NAQI sub-index band, official CPCB category descriptor, the 24-hour
+  breakpoint caveat and a CPCB link. No AI, no extra network call.
 - **Listen (on-device)** — Today's brief or guidelines card has an opt-in
   Listen/Stop button using the browser's own `speechSynthesis` voice for the
   selected language; no autoplay, no upload, text stays visible, pauses when
