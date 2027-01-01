@@ -92,6 +92,7 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   strip (CAMS ~45 km model, hourly-interpolated, best 3-hour daytime window,
   never mixed into or used for the measured headline AQI).
 - **City pages** at `/aqi/<state>/<city>` with canonical metadata and a sitemap.
+- **Why numbers differ** — the final onboarding step explains CPCB NAQI vs the US scale, the station median with range, and source/freshness labels, so first-run readings that differ from other apps make sense.
 - **Language first** — 13 Indian languages (English, Hindi, Malayalam, Tamil,
   Telugu, Kannada, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Assamese).
   Hindi and Malayalam are hand-checked; the other packs are machine-assisted.

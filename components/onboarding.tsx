@@ -1344,6 +1344,19 @@ export function Onboarding({
                   {draft.language}
                 </div>
               </div>
+
+              <div className="rounded-xl border border-line bg-card p-3">
+                <div className="text-[11px] font-semibold text-ink">
+                  {translate(draft.language, "ui.city.scale")}
+                </div>
+                <p className="mt-1 text-[11px] leading-5 text-muted">
+                  {translate(draft.language, "ui.city.scaleBody")}{" "}
+                  {translate(draft.language, "ui.city.scaleNote")}
+                </p>
+                <p className="mt-1 text-[11px] leading-5 text-muted">
+                  {translate(draft.language, "ui.onboarding.whySource")}
+                </p>
+              </div>
             </div>
           ) : null}
         </div>
