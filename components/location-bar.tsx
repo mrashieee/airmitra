@@ -12,6 +12,12 @@ export type LocationPoint = {
   lon: number;
 };
 
+export type NearbyPlace = {
+  point: LocationPoint;
+  stateName: string;
+  km: number;
+};
+
 export function LocationBar({
   home,
   current,
@@ -21,6 +27,7 @@ export function LocationBar({
   onSelectLocation,
   onHome,
   onLocate,
+  nearbyPlaces = [],
   compact = false,
 }: {
   home: LocationPoint;
@@ -31,6 +38,7 @@ export function LocationBar({
   onSelectLocation: (location: LocationPoint) => void;
   onHome: () => void;
   onLocate: () => void;
+  nearbyPlaces?: NearbyPlace[];
   compact?: boolean;
 }) {
   const { t } = useT();
@@ -95,6 +103,25 @@ export function LocationBar({
         onSelectLocation={onSelectLocation}
         className="mt-2"
       />
+
+      {nearbyPlaces.length ? (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-muted">
+          <span className="font-medium text-ink">
+            {t("ui.places.notHere")}:
+          </span>
+          {nearbyPlaces.map((place) => (
+            <button
+              key={`${place.point.stateCode}:${place.point.city}`}
+              type="button"
+              onClick={() => onSelectLocation(place.point)}
+              title={`${place.point.city}, ${place.stateName}`}
+              className="rounded-full bg-card px-2 py-0.5 ring-1 ring-line transition hover:text-ink"
+            >
+              {place.point.city} · {place.km} km
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

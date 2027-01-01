@@ -30,7 +30,11 @@ import type { Tab } from "@/lib/nav";
 import { cn } from "@/lib/ui";
 import { BrandMark } from "./brand-mark";
 import { HomeView, TodaySkeleton } from "./home-view";
-import { LocationBar, type LocationPoint } from "./location-bar";
+import {
+  LocationBar,
+  type LocationPoint,
+  type NearbyPlace,
+} from "./location-bar";
 import { AskPanel, CardsPanel } from "./panels";
 import { SettingsPanel } from "./settings-panel";
 import { ShareCardPreview } from "./share-cards";
@@ -167,6 +171,31 @@ function AppShellInner({
   const code = target.stateCode;
   const city = { name: target.city, lat: target.lat, lon: target.lon };
   const state = useMemo(() => findState(code), [code]);
+  const nearbyPlaces = useMemo<NearbyPlace[]>(() => {
+    const rows: NearbyPlace[] = [];
+    for (const entry of ALL_STATES) {
+      for (const candidate of citiesFor(entry.code)) {
+        if (entry.code === code && candidate.name === city.name) continue;
+        const distance = distanceKm(
+          { lat: target.lat, lon: target.lon },
+          { lat: candidate.lat, lon: candidate.lon },
+        );
+        if (distance > 0 && distance <= 60) {
+          rows.push({
+            point: {
+              stateCode: entry.code,
+              city: candidate.name,
+              lat: candidate.lat,
+              lon: candidate.lon,
+            },
+            stateName: entry.name,
+            km: Math.round(distance * 10) / 10,
+          });
+        }
+      }
+    }
+    return rows.sort((a, b) => a.km - b.km).slice(0, 3);
+  }, [code, city.name, target.lat, target.lon]);
 
   const { data, error, loading, savedAt, retry } = useAirReading(
     code,
@@ -455,6 +484,7 @@ function AppShellInner({
           onSelectLocation={changeTarget}
           onHome={goHome}
           onLocate={useCurrentLocation}
+          nearbyPlaces={nearbyPlaces}
         />
 
         <nav
@@ -515,6 +545,7 @@ function AppShellInner({
             onSelectLocation={changeTarget}
             onHome={goHome}
             onLocate={useCurrentLocation}
+            nearbyPlaces={nearbyPlaces}
             compact
           />
         </header>
