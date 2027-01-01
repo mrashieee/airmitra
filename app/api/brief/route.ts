@@ -16,6 +16,7 @@ import { templateBrief } from "@/lib/ai/fallback";
 import { keyFor } from "@/lib/ai/cache-key";
 import type { Brief } from "@/lib/ai/types";
 import type { Profile } from "@/lib/profile";
+import { loadLocale, localeFor } from "@/lib/i18n";
 
 type Body = {
   profile?: Profile;
@@ -40,6 +41,7 @@ export async function POST(request: NextRequest) {
   }
 
   const profile = sanitizeProfile(body.profile);
+  await loadLocale(localeFor(profile?.language ?? "English"));
   if (!profile) {
     return Response.json({ error: "Missing profile" }, { status: 400 });
   }
