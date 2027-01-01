@@ -6,6 +6,12 @@ import Link from "next/link";
 import { slugify } from "@/lib/slug";
 import { mockReading, readingFromAir } from "@/lib/aqi";
 import { useAirReading } from "@/lib/air/use-reading";
+import {
+  addSavedPlace,
+  MAX_SAVED_PLACES,
+  removeSavedPlace,
+  useSavedPlaces,
+} from "@/lib/saved-places";
 import { useBrief } from "@/lib/ai/use-brief";
 import { citiesFor, findState, ALL_STATES } from "@/lib/states";
 import { distanceKm } from "@/lib/air/geo";
@@ -150,6 +156,7 @@ function AppShellInner({
       ? requestedTab
       : "today";
   const [target, setTarget] = useState(profile.location);
+  const savedPlaces = useSavedPlaces();
   const [tab, setTab] = useState<Tab>(initialTab);
   const [largeText, setLargeText] = useState(profile.largeText);
   const [now, setNow] = useState(() => new Date());
@@ -347,6 +354,13 @@ function AppShellInner({
   const isHome =
     target.stateCode === profile.location.stateCode &&
     target.city === profile.location.city;
+  const canSaveCurrent =
+    !isHome &&
+    savedPlaces.length < MAX_SAVED_PLACES &&
+    !savedPlaces.some(
+      (place) =>
+        place.stateCode === target.stateCode && place.city === target.city,
+    );
 
   function changeLanguage(next: string) {
     onLanguageChange(next);
@@ -485,6 +499,11 @@ function AppShellInner({
           onHome={goHome}
           onLocate={useCurrentLocation}
           nearbyPlaces={nearbyPlaces}
+          savedPlaces={savedPlaces}
+          canSaveCurrent={canSaveCurrent}
+          onSaveCurrent={() => addSavedPlace(target)}
+          onSelectSaved={(place) => setCurrent(place)}
+          onRemoveSaved={(place) => removeSavedPlace(place)}
         />
 
         <nav
@@ -546,6 +565,11 @@ function AppShellInner({
             onHome={goHome}
             onLocate={useCurrentLocation}
             nearbyPlaces={nearbyPlaces}
+            savedPlaces={savedPlaces}
+            canSaveCurrent={canSaveCurrent}
+            onSaveCurrent={() => addSavedPlace(target)}
+            onSelectSaved={(place) => setCurrent(place)}
+            onRemoveSaved={(place) => removeSavedPlace(place)}
             compact
           />
         </header>
