@@ -61,7 +61,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
 - **Home and current location are separate.** Home is saved in the profile and
   edited in Settings; current is set from the header, the state/city search, or
   the GPS button. Switching current never overwrites home, and a badge always
-  says which one is on screen.
+  says which one is on screen. When other cities are within 60 km, a compact
+  "Not here? Nearby" row lets you correct Current to one of the three closest
+  places (with distance) without touching Home.
 - **Last-known fallback** — each successful reading is saved locally per
   place; if the live request fails, Today shows it with a
   "Last saved · … · not live" banner and a Retry button (never sent to the
