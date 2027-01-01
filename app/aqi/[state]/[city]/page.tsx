@@ -529,7 +529,9 @@ export default async function CityPage({ params, searchParams }: Params) {
                             language,
                             station.flagged === "impossible"
                               ? "ui.stations.flagImpossible"
-                              : "ui.stations.flagOutlier",
+                              : station.flagged === "stuck"
+                                ? "ui.stations.flagStuck"
+                                : "ui.stations.flagOutlier",
                           )}
                         </>
                       ) : null}{" "}

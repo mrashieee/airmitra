@@ -88,7 +88,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   shown; this reflects local variation. A conservative sanity check flags
   physically impossible readings (zero/negative PM or AQI) and consensus
   outliers (>=150 AQI from the median of 3+ agreeing stations), holds only those
-  out of the median, and always shows them with raw value and reason.
+  out of the median, and always shows them with raw value and reason. A
+  station whose timestamp is unchanged across 3 consecutive saved readings is
+  additionally labelled stuck on Today (client-side; the median is unchanged)..
 - **Planning (model, clearly separate)** — Today adds a deterministic
   ventilation cue ("Windows: open now" / "Windows: keep closed" with reason and
   "based on outdoor data — no indoor sensor") and a next-24-hour CAMS forecast

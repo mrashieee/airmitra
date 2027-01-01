@@ -607,7 +607,8 @@
     "ui.stations.flagOutlier": "flagged: far from other stations",
     "ui.grap.check": "Check today's GRAP stage at CAQM",
     "ui.history.hoursTitle": "Last 24 hours",
-    "ui.share.weekHours": "best hour {best} · worst hour {worst}"
+    "ui.share.weekHours": "best hour {best} · worst hour {worst}",
+    "ui.stations.flagStuck": "flagged: same reading for 3 checks"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1217,7 +1218,8 @@
     "ui.stations.flagOutlier": "चिह्नित: अन्य स्टेशनों से बहुत अलग",
     "ui.grap.check": "आज का GRAP चरण CAQM पर देखें",
     "ui.history.hoursTitle": "पिछले 24 घंटे",
-    "ui.share.weekHours": "सर्वोत्तम घंटा {best} · सबसे खराब घंटा {worst}"
+    "ui.share.weekHours": "सर्वोत्तम घंटा {best} · सबसे खराब घंटा {worst}",
+    "ui.stations.flagStuck": "चिह्नित: 3 जाँचों तक एक ही रीडिंग"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1827,7 +1829,8 @@
     "ui.stations.flagOutlier": "ഫ്ലാഗ് ചെയ്തു: മറ്റ് സ്റ്റേഷനുകളിൽ നിന്ന് വളരെ അകലെ",
     "ui.grap.check": "ഇന്നത്തെ GRAP ഘട്ടം CAQM-ൽ പരിശോധിക്കുക",
     "ui.history.hoursTitle": "കഴിഞ്ഞ 24 മണിക്കൂർ",
-    "ui.share.weekHours": "മികച്ച മണിക്കൂർ {best} · മോശമായ മണിക്കൂർ {worst}"
+    "ui.share.weekHours": "മികച്ച മണിക്കൂർ {best} · മോശമായ മണിക്കൂർ {worst}",
+    "ui.stations.flagStuck": "ഫ്ലാഗ് ചെയ്തു: 3 പരിശോധനകളിൽ ഒരേ വായന"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2437,7 +2440,8 @@
     "ui.stations.flagOutlier": "குறிக்கப்பட்டது: மற்ற நிலையங்களிலிருந்து வெகு தொலைவில்",
     "ui.grap.check": "இன்றைய GRAP நிலையை CAQM-இல் சரிபார்க்கவும்",
     "ui.history.hoursTitle": "கடந்த 24 மணி நேரம்",
-    "ui.share.weekHours": "சிறந்த மணி {best} · மோசமான மணி {worst}"
+    "ui.share.weekHours": "சிறந்த மணி {best} · மோசமான மணி {worst}",
+    "ui.stations.flagStuck": "குறிக்கப்பட்டது: 3 சோதனைகளில் அதே வாசிப்பு"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -3047,7 +3051,8 @@
     "ui.stations.flagOutlier": "ఫ్లాగ్ చేయబడింది: ఇతర స్టేషన్ల నుండి చాలా దూరం",
     "ui.grap.check": "నేటి GRAP దశను CAQMలో తనిఖీ చేయండి",
     "ui.history.hoursTitle": "గత 24 గంటలు",
-    "ui.share.weekHours": "ఉత్తమ గంట {best} · చెడ్డ గంట {worst}"
+    "ui.share.weekHours": "ఉత్తమ గంట {best} · చెడ్డ గంట {worst}",
+    "ui.stations.flagStuck": "ఫ్లాగ్ చేయబడింది: 3 తనిఖీలలో అదే రీడింగ్"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3657,7 +3662,8 @@
     "ui.stations.flagOutlier": "ಫ್ಲಾಗ್ ಆಗಿದೆ: ಇತರ ಕೇಂದ್ರಗಳಿಂದ ಬಹಳ ದೂರ",
     "ui.grap.check": "ಇಂದಿನ GRAP ಹಂತವನ್ನು CAQM ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ",
     "ui.history.hoursTitle": "ಕಳೆದ 24 ಗಂಟೆಗಳು",
-    "ui.share.weekHours": "ಉತ್ತಮ ಗಂಟೆ {best} · ಕೆಟ್ಟ ಗಂಟೆ {worst}"
+    "ui.share.weekHours": "ಉತ್ತಮ ಗಂಟೆ {best} · ಕೆಟ್ಟ ಗಂಟೆ {worst}",
+    "ui.stations.flagStuck": "ಫ್ಲಾಗ್ ಆಗಿದೆ: 3 ತಪಾಸಣೆಗಳಲ್ಲಿ ಅದೇ ಓದು"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4267,7 +4273,8 @@
     "ui.stations.flagOutlier": "फ्लॅग केले: इतर स्टेशनांपासून खूप दूर",
     "ui.grap.check": "आजचा GRAP टप्पा CAQM वर तपासा",
     "ui.history.hoursTitle": "मागील 24 तास",
-    "ui.share.weekHours": "सर्वोत्तम तास {best} · सर्वात वाईट तास {worst}"
+    "ui.share.weekHours": "सर्वोत्तम तास {best} · सर्वात वाईट तास {worst}",
+    "ui.stations.flagStuck": "फ्लॅग केले: 3 तपासण्यांमध्ये तेच रीडिंग"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4877,7 +4884,8 @@
     "ui.stations.flagOutlier": "চিহ্নিত: অন্য স্টেশন থেকে অনেক দূরে",
     "ui.grap.check": "আজকের GRAP পর্যায় CAQM-এ দেখুন",
     "ui.history.hoursTitle": "শেষ 24 ঘণ্টা",
-    "ui.share.weekHours": "সেরা ঘণ্টা {best} · সবচেয়ে খারাপ ঘণ্টা {worst}"
+    "ui.share.weekHours": "সেরা ঘণ্টা {best} · সবচেয়ে খারাপ ঘণ্টা {worst}",
+    "ui.stations.flagStuck": "চিহ্নিত: 3টি পরীক্ষায় একই রিডিং"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5487,7 +5495,8 @@
     "ui.stations.flagOutlier": "ફ્લેગ: અન્ય સ્ટેશનોથી ઘણું દૂર",
     "ui.grap.check": "આજનો GRAP તબક્કો CAQM પર તપાસો",
     "ui.history.hoursTitle": "છેલ્લા 24 કલાક",
-    "ui.share.weekHours": "શ્રેષ્ઠ કલાક {best} · સૌથી ખરાબ કલાક {worst}"
+    "ui.share.weekHours": "શ્રેષ્ઠ કલાક {best} · સૌથી ખરાબ કલાક {worst}",
+    "ui.stations.flagStuck": "ફ્લેગ: 3 તપાસમાં એક જ રીડિંગ"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -6097,7 +6106,8 @@
     "ui.stations.flagOutlier": "ਫਲੈਗ ਕੀਤਾ: ਹੋਰ ਸਟੇਸ਼ਨਾਂ ਤੋਂ ਬਹੁਤ ਦੂਰ",
     "ui.grap.check": "ਅੱਜ ਦਾ GRAP ਪੜਾਅ CAQM 'ਤੇ ਵੇਖੋ",
     "ui.history.hoursTitle": "ਪਿਛਲੇ 24 ਘੰਟੇ",
-    "ui.share.weekHours": "ਵਧੀਆ ਘੰਟਾ {best} · ਸਭ ਤੋਂ ਮਾੜਾ ਘੰਟਾ {worst}"
+    "ui.share.weekHours": "ਵਧੀਆ ਘੰਟਾ {best} · ਸਭ ਤੋਂ ਮਾੜਾ ਘੰਟਾ {worst}",
+    "ui.stations.flagStuck": "ਫਲੈਗ ਕੀਤਾ: 3 ਜਾਂਚਾਂ ਵਿੱਚ ਇੱਕੋ ਰੀਡਿੰਗ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6707,7 +6717,8 @@
     "ui.stations.flagOutlier": "ଫ୍ଲାଗ୍: ଅନ୍ୟ ଷ୍ଟେସନଠାରୁ ବହୁତ ଦୂର",
     "ui.grap.check": "ଆଜିର GRAP ପର୍ଯ୍ୟାୟ CAQMରେ ଯାଞ୍ଚ କରନ୍ତୁ",
     "ui.history.hoursTitle": "ଗତ 24 ଘଣ୍ଟା",
-    "ui.share.weekHours": "ସର୍ବୋତ୍ତମ ଘଣ୍ଟା {best} · ସର୍ବାଧିକ ଖରାପ ଘଣ୍ଟା {worst}"
+    "ui.share.weekHours": "ସର୍ବୋତ୍ତମ ଘଣ୍ଟା {best} · ସର୍ବାଧିକ ଖରାପ ଘଣ୍ଟା {worst}",
+    "ui.stations.flagStuck": "ଫ୍ଲାଗ୍: 3 ଯାଞ୍ଚରେ ସମାନ ରିଡିଂ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -7317,7 +7328,8 @@
     "ui.stations.flagOutlier": "نشان زد: دیگر اسٹیشنز سے بہت دور",
     "ui.grap.check": "آج کا GRAP مرحلہ CAQM پر دیکھیں",
     "ui.history.hoursTitle": "پچھلے 24 گھنٹے",
-    "ui.share.weekHours": "بہترین گھنٹہ {best} · بدترین گھنٹہ {worst}"
+    "ui.share.weekHours": "بہترین گھنٹہ {best} · بدترین گھنٹہ {worst}",
+    "ui.stations.flagStuck": "نشان زد: 3 جانچوں میں ایک ہی ریڈنگ"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7927,6 +7939,7 @@
     "ui.stations.flagOutlier": "চিহ্নিত: আন ষ্টেচনৰ পৰা বহু দূৰত",
     "ui.grap.check": "আজিৰ GRAP পৰ্যায় CAQMত চাওক",
     "ui.history.hoursTitle": "যোৱা 24 ঘণ্টা",
-    "ui.share.weekHours": "শ্ৰেষ্ঠ ঘণ্টা {best} · সৰ্ববেয়া ঘণ্টা {worst}"
+    "ui.share.weekHours": "শ্ৰেষ্ঠ ঘণ্টা {best} · সৰ্ববেয়া ঘণ্টা {worst}",
+    "ui.stations.flagStuck": "চিহ্নিত: 3 পৰীক্ষাত একে ৰিডিং"
   }
 }
