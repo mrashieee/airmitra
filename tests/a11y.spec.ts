@@ -1,6 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, seedProfile, test, waitForReading } from "./fixtures";
 
+// Audit the settled UI: entrance animations use opacity and would otherwise
+// be sampled mid-fade on slower CI machines.
+test.use({ reducedMotion: "reduce" });
+
 async function blockingViolations(page: import("@playwright/test").Page) {
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
