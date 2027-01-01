@@ -63,7 +63,9 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   the GPS button. Switching current never overwrites home, and a badge always
   says which one is on screen. When other cities are within 60 km, a compact
   "Not here? Nearby" row lets you correct Current to one of the three closest
-  places (with distance) without touching Home.
+  places (with distance) without touching Home. Up to three other places can
+  be saved locally ("Save {city}"); saved chips switch Current and can be
+  removed, stored only in this browser (`airmitra.saved-places.v1`).
 - **Last-known fallback** — each successful reading is saved locally per
   place; if the live request fails, Today shows it with a
   "Last saved · … · not live" banner and a Retry button (never sent to the

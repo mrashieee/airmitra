@@ -579,7 +579,11 @@
     "ui.history.gap": "No saved reading",
     "ui.history.note": "Each filled bar is the latest reading saved that day; hollow slots have no saved reading. Stored only in this browser.",
     "ui.history.clear": "Clear local history",
-    "ui.places.notHere": "Not here? Nearby"
+    "ui.places.notHere": "Not here? Nearby",
+    "ui.places.saved": "Saved places",
+    "ui.places.save": "Save {city}",
+    "ui.places.remove": "Remove {city}",
+    "ui.places.limit": "Up to 3 saved places"
   },
   "hi": {
     "ui.brand.tagline": "घरेलू वायु कोच",
@@ -1161,7 +1165,11 @@
     "ui.history.gap": "कोई सहेजी गई रीडिंग नहीं",
     "ui.history.note": "हर भरा हुआ बार उस दिन की अंतिम सहेजी गई रीडिंग है; खाली खानों में कोई सहेजी गई रीडिंग नहीं है। केवल इसी ब्राउज़र में संग्रहीत।",
     "ui.history.clear": "स्थानीय इतिहास साफ़ करें",
-    "ui.places.notHere": "यहाँ नहीं? आस-पास"
+    "ui.places.notHere": "यहाँ नहीं? आस-पास",
+    "ui.places.saved": "सहेजे गए स्थान",
+    "ui.places.save": "{city} सहेजें",
+    "ui.places.remove": "{city} हटाएँ",
+    "ui.places.limit": "अधिकतम 3 सहेजे गए स्थान"
   },
   "ml": {
     "ui.brand.tagline": "വീട്ടിലെ വായു കോച്ച്",
@@ -1743,7 +1751,11 @@
     "ui.history.gap": "സേവ് ചെയ്ത വായനയില്ല",
     "ui.history.note": "ഓരോ നിറഞ്ഞ ബാറും ആ ദിവസം സേവ് ചെയ്ത അവസാന വായനയാണ്; ശൂന്യമായ കളങ്ങളിൽ സേവ് ചെയ്ത വായനയില്ല. ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു.",
     "ui.history.clear": "ലോക്കൽ ചരിത്രം മായ്ക്കുക",
-    "ui.places.notHere": "ഇവിടെയല്ലേ? അടുത്തുള്ളവ"
+    "ui.places.notHere": "ഇവിടെയല്ലേ? അടുത്തുള്ളവ",
+    "ui.places.saved": "സേവ് ചെയ്ത സ്ഥലങ്ങൾ",
+    "ui.places.save": "{city} സേവ് ചെയ്യുക",
+    "ui.places.remove": "{city} നീക്കുക",
+    "ui.places.limit": "പരമാവധി 3 സേവ് ചെയ്ത സ്ഥലങ്ങൾ"
   },
   "ta": {
     "ui.brand.tagline": "வீட்டு காற்று வழிகாட்டி",
@@ -2325,7 +2337,11 @@
     "ui.history.gap": "சேமிக்கப்பட்ட வாசிப்பு இல்லை",
     "ui.history.note": "நிரப்பப்பட்ட ஒவ்வொரு பட்டியும் அந்த நாளில் சேமிக்கப்பட்ட கடைசி வாசிப்பு; காலியான இடங்களில் சேமிக்கப்பட்ட வாசிப்பு இல்லை. இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.",
     "ui.history.clear": "உள்ளூர் வரலாற்றை அழி",
-    "ui.places.notHere": "இங்கே இல்லையா? அருகில்"
+    "ui.places.notHere": "இங்கே இல்லையா? அருகில்",
+    "ui.places.saved": "சேமித்த இடங்கள்",
+    "ui.places.save": "{city} ஐச் சேமி",
+    "ui.places.remove": "{city} ஐ நீக்கு",
+    "ui.places.limit": "அதிகபட்சம் 3 சேமித்த இடங்கள்"
   },
   "te": {
     "ui.brand.tagline": "గృహ ఎయిర్ కోచ్",
@@ -2907,7 +2923,11 @@
     "ui.history.gap": "సేవ్ చేసిన రీడింగ్ లేదు",
     "ui.history.note": "నిండిన ప్రతి బార్ ఆ రోజు సేవ్ చేసిన చివరి రీడింగ్; ఖాళీ స్థానాల్లో సేవ్ చేసిన రీడింగ్ లేదు. ఈ బ్రౌజర్‌లో మాత్రమే నిల్వ ఉంటుంది.",
     "ui.history.clear": "లోకల్ హిస్టరీని క్లియర్ చేయండి",
-    "ui.places.notHere": "ఇక్కడ కాదా? సమీపంలో"
+    "ui.places.notHere": "ఇక్కడ కాదా? సమీపంలో",
+    "ui.places.saved": "సేవ్ చేసిన ప్రదేశాలు",
+    "ui.places.save": "{city} ను సేవ్ చేయండి",
+    "ui.places.remove": "{city} ను తొలగించండి",
+    "ui.places.limit": "గరిష్ఠంగా 3 సేవ్ చేసిన ప్రదేశాలు"
   },
   "kn": {
     "ui.brand.tagline": "ಹೌಸ್ಹೋಲ್ಡ್ ಏರ್ ಕೋಚ್",
@@ -3489,7 +3509,11 @@
     "ui.history.gap": "ಉಳಿಸಿದ ಓದು ಇಲ್ಲ",
     "ui.history.note": "ತುಂಬಿದ ಪ್ರತಿ ಬಾರ್ ಆ ದಿನ ಉಳಿಸಿದ ಕೊನೆಯ ಓದು; ಖಾಲಿ ಜಾಗಗಳಲ್ಲಿ ಉಳಿಸಿದ ಓದು ಇಲ್ಲ. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಸಂಗ್ರಹ.",
     "ui.history.clear": "ಸ್ಥಳೀಯ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ",
-    "ui.places.notHere": "ಇಲ್ಲಿ ಅಲ್ಲವೇ? ಹತ್ತಿರದಲ್ಲಿ"
+    "ui.places.notHere": "ಇಲ್ಲಿ ಅಲ್ಲವೇ? ಹತ್ತಿರದಲ್ಲಿ",
+    "ui.places.saved": "ಉಳಿಸಿದ ಸ್ಥಳಗಳು",
+    "ui.places.save": "{city} ಉಳಿಸಿ",
+    "ui.places.remove": "{city} ತೆಗೆದುಹಾಕಿ",
+    "ui.places.limit": "ಗರಿಷ್ಠ 3 ಉಳಿಸಿದ ಸ್ಥಳಗಳು"
   },
   "mr": {
     "ui.brand.tagline": "घरगुती हवाई प्रशिक्षक",
@@ -4071,7 +4095,11 @@
     "ui.history.gap": "सेव्ह केलेले रीडिंग नाही",
     "ui.history.note": "प्रत्येक भरलेला बार त्या दिवशी सेव्ह केलेले शेवटचे रीडिंग आहे; रिकाम्या जागांमध्ये सेव्ह केलेले रीडिंग नाही. फक्त या ब्राउझरमध्ये साठवले जाते.",
     "ui.history.clear": "स्थानिक इतिहास साफ करा",
-    "ui.places.notHere": "इथे नाही? जवळपास"
+    "ui.places.notHere": "इथे नाही? जवळपास",
+    "ui.places.saved": "सेव्ह केलेली ठिकाणे",
+    "ui.places.save": "{city} सेव्ह करा",
+    "ui.places.remove": "{city} काढा",
+    "ui.places.limit": "कमाल 3 सेव्ह केलेली ठिकाणे"
   },
   "bn": {
     "ui.brand.tagline": "পরিবারের এয়ার কোচ",
@@ -4653,7 +4681,11 @@
     "ui.history.gap": "সংরক্ষিত রিডিং নেই",
     "ui.history.note": "প্রতিটি ভরা বার ওই দিনে সংরক্ষিত শেষ রিডিং; ফাঁকা ঘরে সংরক্ষিত রিডিং নেই। শুধু এই ব্রাউজারে রাখা হয়।",
     "ui.history.clear": "স্থানীয় ইতিহাস মুছুন",
-    "ui.places.notHere": "এখানে নয়? কাছাকাছি"
+    "ui.places.notHere": "এখানে নয়? কাছাকাছি",
+    "ui.places.saved": "সংরক্ষিত স্থান",
+    "ui.places.save": "{city} সংরক্ষণ করুন",
+    "ui.places.remove": "{city} সরান",
+    "ui.places.limit": "সর্বোচ্চ 3টি সংরক্ষিত স্থান"
   },
   "gu": {
     "ui.brand.tagline": "ઘરેલું એર કોચ",
@@ -5235,7 +5267,11 @@
     "ui.history.gap": "કોઈ સાચવેલું રીડિંગ નથી",
     "ui.history.note": "દરેક ભરેલી બાર તે દિવસે સાચવેલું છેલ્લું રીડિંગ છે; ખાલી જગ્યાઓમાં સાચવેલું રીડિંગ નથી. ફક્ત આ બ્રાઉઝરમાં સંગ્રહ.",
     "ui.history.clear": "સ્થાનિક ઇતિહાસ સાફ કરો",
-    "ui.places.notHere": "અહીં નથી? નજીકમાં"
+    "ui.places.notHere": "અહીં નથી? નજીકમાં",
+    "ui.places.saved": "સાચવેલાં સ્થળો",
+    "ui.places.save": "{city} સાચવો",
+    "ui.places.remove": "{city} દૂર કરો",
+    "ui.places.limit": "વધુમાં વધુ 3 સાચવેલાં સ્થળો"
   },
   "pa": {
     "ui.brand.tagline": "ਘਰੇਲੂ ਹਵਾਈ ਕੋਚ",
@@ -5817,7 +5853,11 @@
     "ui.history.gap": "ਕੋਈ ਸੰਭਾਲੀ ਰੀਡਿੰਗ ਨਹੀਂ",
     "ui.history.note": "ਹਰ ਭਰੀ ਬਾਰ ਉਸ ਦਿਨ ਦੀ ਆਖਰੀ ਸੰਭਾਲੀ ਰੀਡਿੰਗ ਹੈ; ਖਾਲੀ ਥਾਵਾਂ ਵਿੱਚ ਕੋਈ ਸੰਭਾਲੀ ਰੀਡਿੰਗ ਨਹੀਂ। ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ।",
     "ui.history.clear": "ਸਥਾਨਕ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰੋ",
-    "ui.places.notHere": "ਇੱਥੇ ਨਹੀਂ? ਨੇੜੇ"
+    "ui.places.notHere": "ਇੱਥੇ ਨਹੀਂ? ਨੇੜੇ",
+    "ui.places.saved": "ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ",
+    "ui.places.save": "{city} ਸੰਭਾਲੋ",
+    "ui.places.remove": "{city} ਹਟਾਓ",
+    "ui.places.limit": "ਵੱਧ ਤੋਂ ਵੱਧ 3 ਸੰਭਾਲੀਆਂ ਥਾਵਾਂ"
   },
   "or": {
     "ui.brand.tagline": "ଘରୋଇ ଏୟାର କୋଚ୍ |",
@@ -6399,7 +6439,11 @@
     "ui.history.gap": "କୌଣସି ସଞ୍ଚିତ ରିଡିଂ ନାହିଁ",
     "ui.history.note": "ପ୍ରତ୍ୟେକ ଭରା ବାର୍ ସେହି ଦିନର ଶେଷ ସଞ୍ଚିତ ରିଡିଂ; ଖାଲି ସ୍ଥାନରେ ସଞ୍ଚିତ ରିଡିଂ ନାହିଁ। କେବଳ ଏହି ବ୍ରାଉଜରରେ ସଞ୍ଚିତ।",
     "ui.history.clear": "ସ୍ଥାନୀୟ ଇତିହାସ ସଫା କରନ୍ତୁ",
-    "ui.places.notHere": "ଏଠାରେ ନୁହେଁ? ନିକଟରେ"
+    "ui.places.notHere": "ଏଠାରେ ନୁହେଁ? ନିକଟରେ",
+    "ui.places.saved": "ସଞ୍ଚିତ ସ୍ଥାନ",
+    "ui.places.save": "{city} ସଞ୍ଚୟ କରନ୍ତୁ",
+    "ui.places.remove": "{city} ହଟାନ୍ତୁ",
+    "ui.places.limit": "ସର୍ବାଧିକ 3 ସଞ୍ଚିତ ସ୍ଥାନ"
   },
   "ur": {
     "ui.brand.tagline": "گھریلو ایئر کوچ",
@@ -6981,7 +7025,11 @@
     "ui.history.gap": "کوئی محفوظ ریڈنگ نہیں",
     "ui.history.note": "ہر بھرا بار اسی دن کی آخری محفوظ ریڈنگ ہے؛ خالی جگہوں میں کوئی محفوظ ریڈنگ نہیں۔ صرف اسی براؤزر میں محفوظ۔",
     "ui.history.clear": "مقامی تاریخ صاف کریں",
-    "ui.places.notHere": "یہاں نہیں؟ قریبی"
+    "ui.places.notHere": "یہاں نہیں؟ قریبی",
+    "ui.places.saved": "محفوظ مقامات",
+    "ui.places.save": "{city} محفوظ کریں",
+    "ui.places.remove": "{city} ہٹائیں",
+    "ui.places.limit": "زیادہ سے زیادہ 3 محفوظ مقامات"
   },
   "as": {
     "ui.brand.tagline": "ঘৰুৱা এয়াৰ কোচ",
@@ -7563,6 +7611,10 @@
     "ui.history.gap": "কোনো সংৰক্ষিত ৰিডিং নাই",
     "ui.history.note": "প্ৰতিটো ভৰা বাৰ সেই দিনটোৰ শেষ সংৰক্ষিত ৰিডিং; খালী ঠাইত সংৰক্ষিত ৰিডিং নাই। কেৱল এই ব্ৰাউজাৰত সংৰক্ষিত।",
     "ui.history.clear": "স্থানীয় ইতিহাস মচক",
-    "ui.places.notHere": "ইয়াত নহয়? ওচৰত"
+    "ui.places.notHere": "ইয়াত নহয়? ওচৰত",
+    "ui.places.saved": "সংৰক্ষিত স্থান",
+    "ui.places.save": "{city} সংৰক্ষণ কৰক",
+    "ui.places.remove": "{city} আঁতৰাওক",
+    "ui.places.limit": "সৰ্বাধিক 3 সংৰক্ষিত স্থান"
   }
 }
