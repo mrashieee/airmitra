@@ -20,6 +20,7 @@ import {
 import { Onboarding } from "./onboarding";
 import { LanguageProvider, useT } from "./language-provider";
 import {
+  localeTag,
   optionLabel,
   reviewKeyFor,
   stationLabel,
@@ -167,12 +168,30 @@ function AppShellInner({
   const city = { name: target.city, lat: target.lat, lon: target.lon };
   const state = useMemo(() => findState(code), [code]);
 
-  const { data, error, loading } = useAirReading(
+  const { data, error, loading, savedAt, retry } = useAirReading(
     code,
     city.lat,
     city.lon,
     city.name,
   );
+  const savedAgo = savedAt
+    ? (() => {
+        const savedTime = Date.parse(savedAt);
+        if (!Number.isFinite(savedTime)) return null;
+        const minutes = Math.max(
+          0,
+          Math.round((now.getTime() - savedTime) / 60_000),
+        );
+        if (minutes < 1) return t("time.justNow");
+        if (minutes < 60) return t("time.minAgo", { n: minutes });
+        const hours = Math.round(minutes / 60);
+        if (hours < 24) return t("time.hoursAgo", { n: hours });
+        return new Date(savedAt).toLocaleDateString(localeTag(language), {
+          day: "numeric",
+          month: "short",
+        });
+      })()
+    : null;
   const reading = useMemo(
     () =>
       data
@@ -515,9 +534,11 @@ function AppShellInner({
                 <p className="text-xs text-muted">
                   {loading && !error
                     ? t("ui.header.loading")
-                    : reading.demo
-                      ? t("ui.header.demo")
-                      : t("ui.header.live")}
+                    : reading.stale
+                      ? t("ui.status.cached")
+                      : reading.demo
+                        ? t("ui.header.demo")
+                        : t("ui.header.live")}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -534,6 +555,26 @@ function AppShellInner({
                 </span>
               </div>
             </div>
+
+            {savedAt && error ? (
+              <div
+                role="status"
+                className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800"
+              >
+                <span>
+                  {t("ui.offline.saved", {
+                    time: savedAgo ?? t("time.recently"),
+                  })}
+                </span>
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="rounded-full bg-card px-3 py-1.5 text-[11px] font-medium text-ink ring-1 ring-line transition hover:bg-white"
+                >
+                  {t("ui.offline.retry")}
+                </button>
+              </div>
+            ) : null}
 
             {content}
 

@@ -72,7 +72,12 @@ export function ShareCardPreview({ reading }: { reading: Reading }) {
             ·{" "}
             {stationLabel(language, reading.source.station)}
           </span>
-          <span>{t("ui.share.via")}</span>
+          <span className="text-right">
+            {t("ui.share.via")}
+            <span className="block text-[9px] text-muted">
+              airmitra-app.vercel.app
+            </span>
+          </span>
         </div>
       </div>
     </div>
