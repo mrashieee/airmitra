@@ -121,6 +121,7 @@ CPCB/OpenAQ · Open-Meteo CAMS · Vercel
   Listen/Stop button using the browser's own `speechSynthesis` voice for the
   selected language; no autoplay, no upload, text stays visible, pauses when
   the tab is hidden, and shows a plain message when no voice is installed.
+- **Share week line** — share cards add a line from on-device history: “7-day watch: best … · worst …” plus “This week avg … vs last week …” when last-week data exists (history is retained 14 days locally; the strip shows 7).
 - **Status / story cards** — high-quality story image with time windows,
   actions, the impact payoff and one give-back idea (plant a native tree,
   compost, or leave the car), shareable to WhatsApp, X, Telegram, Facebook,

@@ -12,8 +12,8 @@ export type HistoryEntry = {
 };
 
 const PREFIX = "airmitra.history.v1:";
-const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-const MAX_ENTRIES = 168;
+const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+const MAX_ENTRIES = 336;
 const BAND_KEYS = new Set([
   "good",
   "satisfactory",
@@ -104,6 +104,65 @@ export function recordReading(reading: Reading): void {
   if (sameHour) current[current.length - 1] = entry;
   else current.push(entry);
   persist(key, current.slice(-MAX_ENTRIES));
+}
+
+export type WeeklySummary = {
+  best: { date: Date; aqi: number };
+  worst: { date: Date; aqi: number };
+  avg: number;
+  prevAvg: number | null;
+  days: number;
+};
+
+const IST_DAY = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function weeklySummary(
+  entries: HistoryEntry[],
+  now: Date = new Date(),
+): WeeklySummary | null {
+  const latestByDay = new Map<string, HistoryEntry>();
+  for (const entry of entries) {
+    const time = Date.parse(entry.at);
+    if (!Number.isFinite(time)) continue;
+    const key = IST_DAY.format(new Date(time));
+    const previous = latestByDay.get(key);
+    if (!previous || Date.parse(previous.at) <= time) {
+      latestByDay.set(key, entry);
+    }
+  }
+  const keyForOffset = (offsetDays: number) =>
+    IST_DAY.format(new Date(now.getTime() - offsetDays * 86400000));
+  const collect = (offsets: number[]): HistoryEntry[] => {
+    const rows: HistoryEntry[] = [];
+    for (const offset of offsets) {
+      const entry = latestByDay.get(keyForOffset(offset));
+      if (entry) rows.push(entry);
+    }
+    return rows;
+  };
+  const thisWeek = collect([6, 5, 4, 3, 2, 1, 0]);
+  if (thisWeek.length < 2) return null;
+  const lastWeek = collect([13, 12, 11, 10, 9, 8, 7]);
+  const average = (rows: HistoryEntry[]) =>
+    Math.round(rows.reduce((sum, row) => sum + row.aqi, 0) / rows.length);
+  let best = thisWeek[0];
+  let worst = thisWeek[0];
+  for (const row of thisWeek) {
+    if (row.aqi < best.aqi) best = row;
+    if (row.aqi > worst.aqi) worst = row;
+  }
+  return {
+    best: { date: new Date(best.at), aqi: best.aqi },
+    worst: { date: new Date(worst.at), aqi: worst.aqi },
+    avg: average(thisWeek),
+    prevAvg: lastWeek.length ? average(lastWeek) : null,
+    days: thisWeek.length,
+  };
 }
 
 export function clearHistory(key: string): void {
